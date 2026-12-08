@@ -1,21 +1,26 @@
 # Microship Schematic Notation
 
-Microship Schematic Notation (MSN) is the declarative language for authoring Microship Protocol (MSP) schematics and rendering them to deterministic SVG diagrams.
+Microship Schematic Notation (MSN) is the declarative language for authoring Microship Protocol (MSP) schematics and rendering them to deterministic, multi-scale SVG diagrams.
 
-**MSN 0.1.0 · Public beta** (aligned with MSP 0.1.1 and `msn-engine` v0.1.0)
+**MSN 0.2.0 · Public beta** (aligned with MSP 0.1.1 and `msn-engine` v0.2.0)
 
-The [specification](msd/intro.md) documents the lexical structure, component kinds, grid layout geometry, MSP 0.1.1 flow traces, controller wrappers, color palettes, validation diagnostics, and formal EBNF grammar.
+The [specification](msd/intro.md) documents the `msn "x.y.z"` version directive, lexical structure, component kinds, classic and fractal scaled grid geometry (`scale: iso | aniso | expand`), sparse `1000×1000` fabrics, MSP 0.1.1 flow traces, controller wrappers, color palettes, validation diagnostics, and formal EBNF grammar.
 
 ## Build
 
-Run `msd dist` from this repository with [MSD](https://github.com/microships/msd) installed:
+Regenerate the schematic figures directly from `msn-engine` (`inherited` palette):
 
 ```sh
-msd dist
-msd pdf --hide-ui -o msd/dist/msn.pdf
+node scripts/render-assets.mjs
 ```
 
-The self-contained HTML is written to `msd/dist/index.html` and the printable PDF to `msd/dist/msn.pdf`. The edition opens in `copper-dark` and includes `copper-light` in the theme selector. All schematic figures in `msd/assets/` are generated directly from `msn-engine` using the `inherited` palette so they adapt cleanly to both themes.
+Build the multi-version documentation catalog (`v0.2.0` + historical tagged editions like `v0.1.0`) using [MSD](https://github.com/microships/msd):
+
+```sh
+node scripts/build-versions.mjs
+```
+
+This writes the current self-contained HTML and PDF to `msd/dist/` and the versioned catalog to `msd/dist/versions/{versions.json, v0.1.0/, v0.2.0/}` (mirroring the `engine/vX.Y.Z/` layout).
 
 ## License
 

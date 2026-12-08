@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 288 198" width="288" height="198" role="img" aria-label="Minimal mship" data-routing="rounded" data-board="pcb" style="display:block;margin:auto;max-width:100%;height:auto">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 288 198" width="288" height="198" role="img" aria-label="Minimal mship" data-engine-version="0.2.0" data-routing="rounded" data-board="pcb" style="display:block;margin:auto;max-width:100%;height:auto">
 <title>Minimal mship</title>
 <defs>
 <pattern id="msn-dot-matrix" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="0.85" fill="var(--border, currentColor)" fill-opacity="0.45"/></pattern>
@@ -16,8 +16,8 @@
 <circle cx="277.0" cy="187.0" r="2.6" stroke="var(--accent, currentColor)" stroke-opacity="0.55" stroke-width="1"/>
 <circle cx="277.0" cy="187.0" r="0.9" fill="var(--accent, currentColor)" fill-opacity="0.7" stroke="none"/>
 </g>
-<g class="msn-grid" data-name="hello" data-depth="0">
-<rect x="22.00" y="22.00" width="244.00" height="154.00" rx="10" fill="var(--surface, transparent)" fill-opacity="0.88" stroke="var(--border, currentColor)" stroke-width="1.2"/>
+<g class="msn-grid" data-name="hello" data-depth="0" data-shape="2x1">
+<rect x="22.00" y="22.00" width="244.00" height="154.00" rx="10" fill="var(--surface, transparent)" fill-opacity="0.90" stroke="var(--border, currentColor)" stroke-width="1.2"/>
 <line x1="32.00" y1="55.00" x2="256.00" y2="55.00" stroke="var(--border, currentColor)" stroke-opacity="0.4" stroke-width="1" aria-hidden="true"/>
 <g fill="none" stroke="var(--border, currentColor)" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="3 4" aria-hidden="true">
 <path d="M 144.00 58.00 v 100.00"/>
@@ -26,7 +26,7 @@
 <g class="msn-trace" data-from="entry" data-to="flow" data-kind="-&gt;">
 <title>entry -&gt; flow</title>
 <path fill="none" stroke="var(--text, currentColor)" stroke-width="1.90" stroke-linejoin="round" d="M 108.00 102.75 L 173.16 102.75"/>
-<circle cx="108.00" cy="102.75" r="2.3" fill="var(--text, currentColor)" stroke="var(--background, transparent)" stroke-width="1"/>
+<circle cx="108.00" cy="102.75" r="2.30" fill="var(--text, currentColor)" stroke="var(--background, transparent)" stroke-width="1.00"/>
 <polygon fill="var(--text, currentColor)" points="180.00,102.75 170.50,107.03 173.16,102.75 170.50,98.47"/>
 </g>
 <g class="msn-node" data-name="entry" data-kind="i" transform="translate(92.00 102.75)">
