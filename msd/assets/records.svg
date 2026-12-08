@@ -1,153 +1,215 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 672 344" width="672" height="344" role="img" aria-label="Records mship" style="display:block;margin:auto;max-width:100%;height:auto">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 712 446" width="712" height="446" role="img" aria-label="Records mship" data-routing="rounded" data-board="pcb" style="display:block;margin:auto;max-width:100%;height:auto">
 <title>Records mship</title>
-<rect x="0.00" y="0.00" width="672.00" height="344.00" rx="12" fill="var(--background, transparent)" stroke="none"/>
-<g class="msn-grid" data-name="records">
-<rect x="16.00" y="16.00" width="640.00" height="312.00" rx="8" fill="var(--surface, transparent)" stroke="var(--border, currentColor)"/>
-<text x="30.00" y="38.00" fill="var(--muted, currentColor)" font-family="ui-monospace, monospace" font-size="13" font-weight="600">Records mship</text>
-<g fill="none" stroke="var(--border, currentColor)" stroke-opacity="0.55" aria-hidden="true">
-<path d="M 234.00 50.00 v 264.00"/>
-<path d="M 438.00 50.00 v 264.00"/>
-<path d="M 30.00 182.00 h 612.00"/>
+<defs>
+<pattern id="msn-dot-matrix" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="0.85" fill="var(--border, currentColor)" fill-opacity="0.45"/></pattern>
+</defs>
+<rect x="0.00" y="0.00" width="712.00" height="446.00" rx="14" fill="var(--background, transparent)" stroke="none"/>
+<rect x="0" y="0" width="712" height="446" rx="14" fill="url(#msn-dot-matrix)" aria-hidden="true"/>
+<g fill="none" stroke="var(--border, currentColor)" aria-hidden="true">
+<rect x="1.5" y="1.5" width="709.0" height="443.0" rx="13" stroke-opacity="0.55" stroke-width="1"/>
+<circle cx="11.0" cy="11.0" r="2.6" stroke="var(--accent, currentColor)" stroke-opacity="0.55" stroke-width="1"/>
+<circle cx="11.0" cy="11.0" r="0.9" fill="var(--accent, currentColor)" fill-opacity="0.7" stroke="none"/>
+<circle cx="701.0" cy="11.0" r="2.6" stroke="var(--accent, currentColor)" stroke-opacity="0.55" stroke-width="1"/>
+<circle cx="701.0" cy="11.0" r="0.9" fill="var(--accent, currentColor)" fill-opacity="0.7" stroke="none"/>
+<circle cx="11.0" cy="435.0" r="2.6" stroke="var(--accent, currentColor)" stroke-opacity="0.55" stroke-width="1"/>
+<circle cx="11.0" cy="435.0" r="0.9" fill="var(--accent, currentColor)" fill-opacity="0.7" stroke="none"/>
+<circle cx="701.0" cy="435.0" r="2.6" stroke="var(--accent, currentColor)" stroke-opacity="0.55" stroke-width="1"/>
+<circle cx="701.0" cy="435.0" r="0.9" fill="var(--accent, currentColor)" fill-opacity="0.7" stroke="none"/>
 </g>
-<g class="msn-grid" data-name="input">
-<rect x="36.00" y="56.00" width="192.00" height="120.00" rx="8" fill="var(--surface, transparent)" stroke="var(--border, currentColor)"/>
-<text x="50.00" y="78.00" fill="var(--muted, currentColor)" font-family="ui-monospace, monospace" font-size="13" font-weight="600">IN</text>
-<g fill="none" stroke="var(--border, currentColor)" stroke-opacity="0.55" aria-hidden="true">
-<path d="M 132.00 90.00 v 72.00"/>
+<g class="msn-grid" data-name="records" data-depth="0">
+<rect x="22.00" y="22.00" width="668.00" height="402.00" rx="10" fill="var(--surface, transparent)" fill-opacity="0.88" stroke="var(--border, currentColor)" stroke-width="1.2"/>
+<line x1="32.00" y1="55.00" x2="680.00" y2="55.00" stroke="var(--border, currentColor)" stroke-opacity="0.4" stroke-width="1" aria-hidden="true"/>
+<g fill="none" stroke="var(--border, currentColor)" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="3 4" aria-hidden="true">
+<path d="M 304.00 58.00 v 348.00"/>
+<path d="M 488.00 58.00 v 348.00"/>
+<path d="M 40.00 232.00 h 632.00"/>
+</g>
+<g class="msn-grid" data-name="input" data-depth="1">
+<rect x="50.00" y="68.00" width="244.00" height="154.00" rx="8" fill="var(--background, transparent)" fill-opacity="0.88" stroke="var(--border, currentColor)" stroke-width="1.2"/>
+<line x1="60.00" y1="101.00" x2="284.00" y2="101.00" stroke="var(--border, currentColor)" stroke-opacity="0.4" stroke-width="1" aria-hidden="true"/>
+<g fill="none" stroke="var(--border, currentColor)" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="3 4" aria-hidden="true">
+<path d="M 172.00 104.00 v 100.00"/>
 </g>
 </g>
-<g class="msn-grid" data-name="core">
-<rect x="240.00" y="56.00" width="396.00" height="120.00" rx="8" fill="var(--surface, transparent)" stroke="var(--border, currentColor)"/>
-<text x="254.00" y="78.00" fill="var(--muted, currentColor)" font-family="ui-monospace, monospace" font-size="13" font-weight="600">CORE</text>
-<g fill="none" stroke="var(--border, currentColor)" stroke-opacity="0.55" aria-hidden="true">
-<path d="M 376.67 90.00 v 72.00"/>
-<path d="M 499.33 90.00 v 72.00"/>
+<g class="msn-grid" data-name="core" data-depth="1">
+<rect x="314.00" y="68.00" width="348.00" height="154.00" rx="8" fill="var(--background, transparent)" fill-opacity="0.88" stroke="var(--border, currentColor)" stroke-width="1.2"/>
+<line x1="324.00" y1="101.00" x2="652.00" y2="101.00" stroke="var(--border, currentColor)" stroke-opacity="0.4" stroke-width="1" aria-hidden="true"/>
+<g fill="none" stroke="var(--border, currentColor)" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="3 4" aria-hidden="true">
+<path d="M 436.00 104.00 v 100.00"/>
+<path d="M 540.00 104.00 v 100.00"/>
 </g>
 </g>
-<g class="msn-grid" data-name="output">
-<rect x="36.00" y="188.00" width="600.00" height="120.00" rx="8" fill="var(--surface, transparent)" stroke="var(--border, currentColor)"/>
-<text x="50.00" y="210.00" fill="var(--muted, currentColor)" font-family="ui-monospace, monospace" font-size="13" font-weight="600">OUT</text>
-<g fill="none" stroke="var(--border, currentColor)" stroke-opacity="0.55" aria-hidden="true">
-<path d="M 164.40 222.00 v 72.00"/>
-<path d="M 278.80 222.00 v 72.00"/>
-<path d="M 393.20 222.00 v 72.00"/>
-<path d="M 507.60 222.00 v 72.00"/>
+<g class="msn-grid" data-name="output" data-depth="1">
+<rect x="50.00" y="242.00" width="612.00" height="154.00" rx="8" fill="var(--background, transparent)" fill-opacity="0.88" stroke="var(--border, currentColor)" stroke-width="1.2"/>
+<line x1="60.00" y1="275.00" x2="652.00" y2="275.00" stroke="var(--border, currentColor)" stroke-opacity="0.4" stroke-width="1" aria-hidden="true"/>
+<g fill="none" stroke="var(--border, currentColor)" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="3 4" aria-hidden="true">
+<path d="M 183.20 278.00 v 100.00"/>
+<path d="M 298.40 278.00 v 100.00"/>
+<path d="M 413.60 278.00 v 100.00"/>
+<path d="M 528.80 278.00 v 100.00"/>
 </g>
 </g>
 </g>
 <g class="msn-trace" data-from="handler" data-to="read" data-kind="-&gt;">
 <title>handler -&gt; read</title>
-<path fill="none" stroke="var(--text, currentColor)" stroke-width="2" stroke-linejoin="round" d="M 99.00 126.00 L 149.00 126.00"/>
-<polygon fill="var(--text, currentColor)" points="157.00,126.00 149.00,130.00 149.00,122.00"/>
+<path fill="none" stroke="var(--text, currentColor)" stroke-width="1.90" stroke-linejoin="round" d="M 128.00 148.75 L 201.16 148.75"/>
+<circle cx="128.00" cy="148.75" r="2.3" fill="var(--text, currentColor)" stroke="var(--background, transparent)" stroke-width="1"/>
+<polygon fill="var(--text, currentColor)" points="208.00,148.75 198.50,153.03 201.16,148.75 198.50,144.47"/>
 </g>
 <g class="msn-trace" data-from="read" data-to="timeout" data-kind="-&gt;">
 <title>read -&gt; timeout</title>
-<path fill="none" stroke="var(--text, currentColor)" stroke-width="2" stroke-linejoin="round" d="M 189.00 126.00 L 291.33 126.00"/>
-<polygon fill="var(--text, currentColor)" points="299.33,126.00 291.33,130.00 291.33,122.00"/>
+<path fill="none" stroke="var(--text, currentColor)" stroke-width="1.90" stroke-linejoin="round" d="M 240.00 148.75 L 361.16 148.75"/>
+<circle cx="240.00" cy="148.75" r="2.3" fill="var(--text, currentColor)" stroke="var(--background, transparent)" stroke-width="1"/>
+<polygon fill="var(--text, currentColor)" points="368.00,148.75 358.50,153.03 361.16,148.75 358.50,144.47"/>
 </g>
 <g class="msn-trace" data-from="readFlow" data-to="rules" data-kind="-&gt;">
 <title>readFlow -&gt; rules</title>
-<path fill="none" stroke="var(--text, currentColor)" stroke-width="2" stroke-linejoin="round" d="M 454.00 126.00 L 536.67 126.00"/>
-<polygon fill="var(--text, currentColor)" points="544.67,126.00 536.67,130.00 536.67,122.00"/>
+<path fill="none" stroke="var(--text, currentColor)" stroke-width="1.90" stroke-linejoin="round" d="M 504.00 148.75 L 569.16 148.75"/>
+<circle cx="504.00" cy="148.75" r="2.3" fill="var(--text, currentColor)" stroke="var(--background, transparent)" stroke-width="1"/>
+<polygon fill="var(--text, currentColor)" points="576.00,148.75 566.50,153.03 569.16,148.75 566.50,144.47"/>
 </g>
 <g class="msn-trace" data-from="readFlow" data-to="store" data-kind="-&gt;">
 <title>readFlow -&gt; store</title>
-<path fill="none" stroke="var(--text, currentColor)" stroke-width="2" stroke-linejoin="round" d="M 438.00 142.00 L 438.00 182.00 Q 438.00 192.00 428.00 192.00 L 117.20 192.00 Q 107.20 192.00 107.20 202.00 L 107.20 234.00"/>
-<polygon fill="var(--text, currentColor)" points="107.20,242.00 103.20,234.00 111.20,234.00"/>
+<path fill="none" stroke="var(--text, currentColor)" stroke-width="1.90" stroke-linejoin="round" d="M 484.00 164.75 L 484.00 270.00 Q 484.00 280.00 474.00 280.00 L 135.08 280.00 Q 125.60 280.00 125.60 289.48 L 125.60 299.91"/>
+<circle cx="484.00" cy="164.75" r="2.3" fill="var(--text, currentColor)" stroke="var(--background, transparent)" stroke-width="1"/>
+<polygon fill="var(--text, currentColor)" points="125.60,306.75 121.32,297.25 125.60,299.91 129.88,297.25"/>
 </g>
 <g class="msn-trace" data-from="store" data-to="sql" data-kind="-&gt;">
 <title>store -&gt; sql</title>
-<path fill="none" stroke="var(--text, currentColor)" stroke-width="2" stroke-linejoin="round" d="M 123.20 258.00 L 205.60 258.00"/>
-<polygon fill="var(--text, currentColor)" points="213.60,258.00 205.60,262.00 205.60,254.00"/>
+<path fill="none" stroke="var(--text, currentColor)" stroke-width="1.90" stroke-linejoin="round" d="M 141.60 322.75 L 225.96 322.75"/>
+<circle cx="141.60" cy="322.75" r="2.3" fill="var(--text, currentColor)" stroke="var(--background, transparent)" stroke-width="1"/>
+<polygon fill="var(--text, currentColor)" points="232.80,322.75 223.30,327.02 225.96,322.75 223.30,318.48"/>
 </g>
 <g class="msn-trace" data-from="sql" data-to="sqlClient" data-kind="-&gt;">
 <title>sql -&gt; sqlClient</title>
-<path fill="none" stroke="var(--text, currentColor)" stroke-width="2" stroke-linejoin="round" d="M 229.60 258.00 L 312.00 258.00"/>
-<polygon fill="var(--text, currentColor)" points="320.00,258.00 312.00,262.00 312.00,254.00"/>
+<path fill="none" stroke="var(--text, currentColor)" stroke-width="1.90" stroke-linejoin="round" d="M 248.80 322.75 L 333.16 322.75"/>
+<circle cx="248.80" cy="322.75" r="2.3" fill="var(--text, currentColor)" stroke="var(--background, transparent)" stroke-width="1"/>
+<polygon fill="var(--text, currentColor)" points="340.00,322.75 330.50,327.02 333.16,322.75 330.50,318.48"/>
 </g>
 <g class="msn-trace" data-from="readFlow" data-to="events" data-kind="..&gt;">
 <title>readFlow ..&gt; events</title>
-<path fill="none" stroke="var(--text, currentColor)" stroke-width="2" stroke-linejoin="round" stroke-dasharray="1 6" stroke-linecap="round" d="M 438.00 142.00 L 438.00 185.80 Q 438.00 192.00 444.20 192.00 L 444.20 192.00 Q 450.40 192.00 450.40 198.20 L 450.40 234.00"/>
-<polygon fill="var(--text, currentColor)" points="450.40,242.00 446.40,234.00 454.40,234.00"/>
+<path fill="none" stroke="var(--muted, currentColor)" stroke-width="1.90" stroke-linejoin="round" stroke-dasharray="1 6" stroke-linecap="round" d="M 492.00 164.75 L 492.00 285.85 Q 492.00 295.75 482.10 295.75 L 473.18 295.75 Q 471.20 295.75 471.20 297.73 L 471.20 299.91"/>
+<circle cx="492.00" cy="164.75" r="2.3" fill="var(--muted, currentColor)" stroke="var(--background, transparent)" stroke-width="1"/>
+<polygon fill="var(--muted, currentColor)" points="471.20,306.75 466.92,297.25 471.20,299.91 475.47,297.25"/>
 </g>
 <g class="msn-trace" data-from="events" data-to="mq" data-kind="..&gt;">
 <title>events ..&gt; mq</title>
-<path fill="none" stroke="var(--text, currentColor)" stroke-width="2" stroke-linejoin="round" stroke-dasharray="1 6" stroke-linecap="round" d="M 466.40 258.00 L 548.80 258.00"/>
-<polygon fill="var(--text, currentColor)" points="556.80,258.00 548.80,262.00 548.80,254.00"/>
+<path fill="none" stroke="var(--muted, currentColor)" stroke-width="1.90" stroke-linejoin="round" stroke-dasharray="1 6" stroke-linecap="round" d="M 487.20 322.75 L 571.56 322.75"/>
+<circle cx="487.20" cy="322.75" r="2.3" fill="var(--muted, currentColor)" stroke="var(--background, transparent)" stroke-width="1"/>
+<polygon fill="var(--muted, currentColor)" points="578.40,322.75 568.90,327.02 571.56,322.75 568.90,318.48"/>
 </g>
 <g class="msn-wrap" data-from="timeout" data-to="readFlow">
 <title>timeout wraps readFlow</title>
-<path fill="none" stroke="var(--accent, currentColor)" stroke-width="1.6" stroke-linejoin="round" d="M 331.33 126.00 L 415.00 126.00"/>
-<polygon fill="var(--accent, currentColor)" points="422.00,126.00 415.00,129.50 415.00,122.50"/>
+<path fill="none" stroke="var(--accent, currentColor)" stroke-width="1.75" stroke-linejoin="round" stroke-dasharray="6 3" d="M 400.00 148.75 L 465.88 148.75"/>
+<circle cx="400.00" cy="148.75" r="2.7" fill="var(--background, transparent)" stroke="var(--accent, currentColor)" stroke-width="1.4"/>
+<polygon fill="var(--accent, currentColor)" points="472.00,148.75 463.50,152.57 465.88,148.75 463.50,144.93"/>
 </g>
-<g class="msn-node" data-name="handler" data-kind="a" transform="translate(91.00 126.00)">
+<g class="msn-node" data-name="handler" data-kind="a" transform="translate(120.00 148.75)">
 <title>handler</title>
 <g fill="var(--background, transparent)" stroke="var(--text, currentColor)" stroke-width="2" stroke-linejoin="round">
 <polygon points="0,-16 16,16 -16,16"/>
 </g>
-<text y="4" fill="var(--text, currentColor)" font-family="ui-monospace, monospace" font-size="11" text-anchor="middle" dominant-baseline="central">h</text>
+<text y="4" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="11.0" font-weight="650" text-anchor="middle" dominant-baseline="central">h</text>
+<text y="29" fill="var(--muted, currentColor)" stroke="var(--background, transparent)" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="9.5" font-weight="550" text-anchor="middle">handler</text>
 </g>
-<g class="msn-node" data-name="read" data-kind="i" transform="translate(173.00 126.00)">
+<g class="msn-node" data-name="read" data-kind="i" transform="translate(224.00 148.75)">
 <title>read</title>
 <g fill="var(--background, transparent)" stroke="var(--text, currentColor)" stroke-width="2" stroke-linejoin="round">
 <circle r="16"/>
 </g>
-<text y="0" fill="var(--text, currentColor)" font-family="ui-monospace, monospace" font-size="13" text-anchor="middle" dominant-baseline="central">I</text>
+<text y="0" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="12.5" font-weight="650" text-anchor="middle" dominant-baseline="central">I</text>
+<text y="29" fill="var(--muted, currentColor)" stroke="var(--background, transparent)" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="9.5" font-weight="550" text-anchor="middle">read</text>
 </g>
-<g class="msn-node" data-name="timeout" data-kind="ct" transform="translate(315.33 126.00)">
+<g class="msn-node" data-name="timeout" data-kind="ct" transform="translate(384.00 148.75)">
 <title>timeout</title>
-<g fill="var(--background, transparent)" stroke="var(--text, currentColor)" stroke-width="2" stroke-linejoin="round">
+<g fill="var(--background, transparent)" stroke="var(--accent, currentColor)" stroke-width="2" stroke-linejoin="round">
 <polygon points="0,-16 16,0 0,16 -16,0"/>
 </g>
-<text y="0" fill="var(--text, currentColor)" font-family="ui-monospace, monospace" font-size="13" text-anchor="middle" dominant-baseline="central">T</text>
+<polygon fill="none" stroke="var(--accent, currentColor)" stroke-opacity="0.32" stroke-width="1" points="0,-12 12,0 0,12 -12,0" aria-hidden="true"/>
+<text y="0" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="12.5" font-weight="650" text-anchor="middle" dominant-baseline="central">T</text>
+<text y="29" fill="var(--muted, currentColor)" stroke="var(--background, transparent)" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="9.5" font-weight="550" text-anchor="middle">timeout</text>
 </g>
-<g class="msn-node" data-name="readFlow" data-kind="c" transform="translate(438.00 126.00)">
+<g class="msn-node" data-name="readFlow" data-kind="c" transform="translate(488.00 148.75)">
 <title>readFlow</title>
+<g fill="none" stroke="var(--accent, currentColor)" stroke-opacity="0.45" stroke-width="1.25" stroke-dasharray="3 2.5" aria-hidden="true">
+<rect x="-21" y="-21" width="42" height="42" rx="6"/>
+</g>
 <g fill="var(--background, transparent)" stroke="var(--text, currentColor)" stroke-width="2" stroke-linejoin="round">
-<rect x="-16" y="-16" width="32" height="32"/>
+<rect x="-16" y="-16" width="32" height="32" rx="4"/>
 </g>
-<text y="0" fill="var(--text, currentColor)" font-family="ui-monospace, monospace" font-size="13" text-anchor="middle" dominant-baseline="central">fl</text>
+<text y="0" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="12.5" font-weight="650" text-anchor="middle" dominant-baseline="central">fl</text>
+<text y="29" fill="var(--muted, currentColor)" stroke="var(--background, transparent)" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="9.5" font-weight="550" text-anchor="middle">readFlow</text>
 </g>
-<g class="msn-node" data-name="rules" data-kind="c" transform="translate(560.67 126.00)">
+<g class="msn-node" data-name="rules" data-kind="c" transform="translate(592.00 148.75)">
 <title>rules</title>
 <g fill="var(--background, transparent)" stroke="var(--text, currentColor)" stroke-width="2" stroke-linejoin="round">
-<rect x="-16" y="-16" width="32" height="32"/>
+<rect x="-16" y="-16" width="32" height="32" rx="4"/>
 </g>
-<text y="0" fill="var(--text, currentColor)" font-family="ui-monospace, monospace" font-size="13" text-anchor="middle" dominant-baseline="central">cr</text>
+<text y="0" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="12.5" font-weight="650" text-anchor="middle" dominant-baseline="central">cr</text>
+<text y="29" fill="var(--muted, currentColor)" stroke="var(--background, transparent)" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="9.5" font-weight="550" text-anchor="middle">rules</text>
 </g>
-<g class="msn-node" data-name="store" data-kind="i" transform="translate(107.20 258.00)">
+<g class="msn-node" data-name="store" data-kind="i" transform="translate(125.60 322.75)">
 <title>store</title>
 <g fill="var(--background, transparent)" stroke="var(--text, currentColor)" stroke-width="2" stroke-linejoin="round">
 <circle r="16"/>
 </g>
-<text y="0" fill="var(--text, currentColor)" font-family="ui-monospace, monospace" font-size="13" text-anchor="middle" dominant-baseline="central">O</text>
+<text y="0" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="12.5" font-weight="650" text-anchor="middle" dominant-baseline="central">O</text>
+<text y="29" fill="var(--muted, currentColor)" stroke="var(--background, transparent)" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="9.5" font-weight="550" text-anchor="middle">store</text>
 </g>
-<g class="msn-node" data-name="sql" data-kind="a" transform="translate(221.60 258.00)">
+<g class="msn-node" data-name="sql" data-kind="a" transform="translate(240.80 322.75)">
 <title>sql</title>
 <g fill="var(--background, transparent)" stroke="var(--text, currentColor)" stroke-width="2" stroke-linejoin="round">
 <polygon points="0,-16 16,16 -16,16"/>
 </g>
-<text y="4" fill="var(--text, currentColor)" font-family="ui-monospace, monospace" font-size="11" text-anchor="middle" dominant-baseline="central">a</text>
+<text y="4" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="11.0" font-weight="650" text-anchor="middle" dominant-baseline="central">a</text>
+<text y="29" fill="var(--muted, currentColor)" stroke="var(--background, transparent)" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="9.5" font-weight="550" text-anchor="middle">sql</text>
 </g>
-<g class="msn-node" data-name="sqlClient" data-kind="i" transform="translate(336.00 258.00)">
+<g class="msn-node" data-name="sqlClient" data-kind="i" transform="translate(356.00 322.75)">
 <title>sqlClient</title>
 <g fill="var(--background, transparent)" stroke="var(--text, currentColor)" stroke-width="2" stroke-linejoin="round">
 <circle r="16"/>
 </g>
-<text y="0" fill="var(--text, currentColor)" font-family="ui-monospace, monospace" font-size="13" text-anchor="middle" dominant-baseline="central">S</text>
+<text y="0" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="12.5" font-weight="650" text-anchor="middle" dominant-baseline="central">S</text>
+<text y="29" fill="var(--muted, currentColor)" stroke="var(--background, transparent)" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="9.5" font-weight="550" text-anchor="middle">sqlClient</text>
 </g>
-<g class="msn-node" data-name="events" data-kind="i" transform="translate(450.40 258.00)">
+<g class="msn-node" data-name="events" data-kind="i" transform="translate(471.20 322.75)">
 <title>events</title>
 <g fill="var(--background, transparent)" stroke="var(--text, currentColor)" stroke-width="2" stroke-linejoin="round">
 <circle r="16"/>
 </g>
-<text y="0" fill="var(--text, currentColor)" font-family="ui-monospace, monospace" font-size="13" text-anchor="middle" dominant-baseline="central">E</text>
+<text y="0" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="12.5" font-weight="650" text-anchor="middle" dominant-baseline="central">E</text>
+<text y="29" fill="var(--muted, currentColor)" stroke="var(--background, transparent)" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="9.5" font-weight="550" text-anchor="middle">events</text>
 </g>
-<g class="msn-node" data-name="mq" data-kind="a" transform="translate(564.80 258.00)">
+<g class="msn-node" data-name="mq" data-kind="a" transform="translate(586.40 322.75)">
 <title>mq</title>
 <g fill="var(--background, transparent)" stroke="var(--text, currentColor)" stroke-width="2" stroke-linejoin="round">
 <polygon points="0,-16 16,16 -16,16"/>
 </g>
-<text y="4" fill="var(--text, currentColor)" font-family="ui-monospace, monospace" font-size="11" text-anchor="middle" dominant-baseline="central">R</text>
+<text y="4" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="11.0" font-weight="650" text-anchor="middle" dominant-baseline="central">R</text>
+<text y="29" fill="var(--muted, currentColor)" stroke="var(--background, transparent)" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="9.5" font-weight="550" text-anchor="middle">mq</text>
+</g>
+<g class="msn-grid-header" data-name="records">
+<circle cx="42.00" cy="41.00" r="2.6" fill="var(--accent, currentColor)" stroke="var(--surface, transparent)" stroke-width="1.5" aria-hidden="true"/>
+<text x="50.00" y="45.00" fill="var(--muted, currentColor)" stroke="var(--surface, transparent)" stroke-width="4" paint-order="stroke" stroke-linejoin="round" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="12" font-weight="650" letter-spacing="0.03em">Records mship</text>
+</g>
+<g class="msn-grid-header" data-name="input">
+<circle cx="70.00" cy="87.00" r="2.6" fill="var(--accent, currentColor)" stroke="var(--background, transparent)" stroke-width="1.5" aria-hidden="true"/>
+<text x="78.00" y="91.00" fill="var(--muted, currentColor)" stroke="var(--background, transparent)" stroke-width="4" paint-order="stroke" stroke-linejoin="round" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="12" font-weight="650" letter-spacing="0.03em">IN</text>
+</g>
+<g class="msn-grid-header" data-name="core">
+<circle cx="334.00" cy="87.00" r="2.6" fill="var(--accent, currentColor)" stroke="var(--background, transparent)" stroke-width="1.5" aria-hidden="true"/>
+<text x="342.00" y="91.00" fill="var(--muted, currentColor)" stroke="var(--background, transparent)" stroke-width="4" paint-order="stroke" stroke-linejoin="round" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="12" font-weight="650" letter-spacing="0.03em">CORE</text>
+</g>
+<g class="msn-grid-header" data-name="output">
+<circle cx="70.00" cy="261.00" r="2.6" fill="var(--accent, currentColor)" stroke="var(--background, transparent)" stroke-width="1.5" aria-hidden="true"/>
+<text x="78.00" y="265.00" fill="var(--muted, currentColor)" stroke="var(--background, transparent)" stroke-width="4" paint-order="stroke" stroke-linejoin="round" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="12" font-weight="650" letter-spacing="0.03em">OUT</text>
+</g>
+<g class="msn-trace-label" data-from="readFlow" data-to="store">
+<rect x="291.40" y="272.75" width="26.80" height="14.50" rx="4" fill="var(--background, transparent)" stroke="var(--border, currentColor)" stroke-width="1"/>
+<text x="304.80" y="280.50" fill="var(--muted, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="8.5" font-weight="600" text-anchor="middle" dominant-baseline="central">SQL</text>
+</g>
+<g class="msn-trace-label" data-from="readFlow" data-to="events">
+<rect x="473.00" y="223.00" width="38.00" height="14.50" rx="4" fill="var(--background, transparent)" stroke="var(--border, currentColor)" stroke-width="1"/>
+<text x="492.00" y="230.75" fill="var(--muted, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="8.5" font-weight="600" text-anchor="middle" dominant-baseline="central">event</text>
 </g>
 </svg>

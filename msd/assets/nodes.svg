@@ -1,55 +1,83 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 306 224" width="306" height="224" role="img" aria-label="Component kinds" style="display:block;margin:auto;max-width:100%;height:auto">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 392 298" width="392" height="298" role="img" aria-label="Component kinds" data-routing="rounded" data-board="pcb" style="display:block;margin:auto;max-width:100%;height:auto">
 <title>Component kinds</title>
-<rect x="0.00" y="0.00" width="306.00" height="224.00" rx="12" fill="var(--background, transparent)" stroke="none"/>
-<g class="msn-grid" data-name="toolkit">
-<rect x="16.00" y="16.00" width="274.00" height="192.00" rx="8" fill="var(--surface, transparent)" stroke="var(--border, currentColor)"/>
-<text x="30.00" y="38.00" fill="var(--muted, currentColor)" font-family="ui-monospace, monospace" font-size="13" font-weight="600">Component kinds</text>
-<g fill="none" stroke="var(--border, currentColor)" stroke-opacity="0.55" aria-hidden="true">
-<path d="M 112.00 50.00 v 144.00"/>
-<path d="M 194.00 50.00 v 144.00"/>
-<path d="M 30.00 122.00 h 246.00"/>
+<defs>
+<pattern id="msn-dot-matrix" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="0.85" fill="var(--border, currentColor)" fill-opacity="0.45"/></pattern>
+</defs>
+<rect x="0.00" y="0.00" width="392.00" height="298.00" rx="14" fill="var(--background, transparent)" stroke="none"/>
+<rect x="0" y="0" width="392" height="298" rx="14" fill="url(#msn-dot-matrix)" aria-hidden="true"/>
+<g fill="none" stroke="var(--border, currentColor)" aria-hidden="true">
+<rect x="1.5" y="1.5" width="389.0" height="295.0" rx="13" stroke-opacity="0.55" stroke-width="1"/>
+<circle cx="11.0" cy="11.0" r="2.6" stroke="var(--accent, currentColor)" stroke-opacity="0.55" stroke-width="1"/>
+<circle cx="11.0" cy="11.0" r="0.9" fill="var(--accent, currentColor)" fill-opacity="0.7" stroke="none"/>
+<circle cx="381.0" cy="11.0" r="2.6" stroke="var(--accent, currentColor)" stroke-opacity="0.55" stroke-width="1"/>
+<circle cx="381.0" cy="11.0" r="0.9" fill="var(--accent, currentColor)" fill-opacity="0.7" stroke="none"/>
+<circle cx="11.0" cy="287.0" r="2.6" stroke="var(--accent, currentColor)" stroke-opacity="0.55" stroke-width="1"/>
+<circle cx="11.0" cy="287.0" r="0.9" fill="var(--accent, currentColor)" fill-opacity="0.7" stroke="none"/>
+<circle cx="381.0" cy="287.0" r="2.6" stroke="var(--accent, currentColor)" stroke-opacity="0.55" stroke-width="1"/>
+<circle cx="381.0" cy="287.0" r="0.9" fill="var(--accent, currentColor)" fill-opacity="0.7" stroke="none"/>
+</g>
+<g class="msn-grid" data-name="toolkit" data-depth="0">
+<rect x="22.00" y="22.00" width="348.00" height="254.00" rx="10" fill="var(--surface, transparent)" fill-opacity="0.88" stroke="var(--border, currentColor)" stroke-width="1.2"/>
+<line x1="32.00" y1="55.00" x2="360.00" y2="55.00" stroke="var(--border, currentColor)" stroke-opacity="0.4" stroke-width="1" aria-hidden="true"/>
+<g fill="none" stroke="var(--border, currentColor)" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="3 4" aria-hidden="true">
+<path d="M 144.00 58.00 v 200.00"/>
+<path d="M 248.00 58.00 v 200.00"/>
+<path d="M 40.00 158.00 h 312.00"/>
 </g>
 </g>
-<g class="msn-node" data-name="port" data-kind="i" transform="translate(71.00 86.00)">
+<g class="msn-node" data-name="port" data-kind="i" transform="translate(92.00 102.75)">
 <title>port</title>
 <g fill="var(--background, transparent)" stroke="var(--text, currentColor)" stroke-width="2" stroke-linejoin="round">
 <circle r="16"/>
 </g>
-<text y="0" fill="var(--text, currentColor)" font-family="ui-monospace, monospace" font-size="13" text-anchor="middle" dominant-baseline="central">i</text>
+<text y="0" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="12.5" font-weight="650" text-anchor="middle" dominant-baseline="central">i</text>
+<text y="29" fill="var(--muted, currentColor)" stroke="var(--background, transparent)" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="9.5" font-weight="550" text-anchor="middle">Port</text>
 </g>
-<g class="msn-node" data-name="impl" data-kind="c" transform="translate(153.00 86.00)">
+<g class="msn-node" data-name="impl" data-kind="c" transform="translate(196.00 102.75)">
 <title>impl</title>
 <g fill="var(--background, transparent)" stroke="var(--text, currentColor)" stroke-width="2" stroke-linejoin="round">
-<rect x="-16" y="-16" width="32" height="32"/>
+<rect x="-16" y="-16" width="32" height="32" rx="4"/>
 </g>
-<text y="0" fill="var(--text, currentColor)" font-family="ui-monospace, monospace" font-size="13" text-anchor="middle" dominant-baseline="central">c</text>
+<text y="0" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="12.5" font-weight="650" text-anchor="middle" dominant-baseline="central">c</text>
+<text y="29" fill="var(--muted, currentColor)" stroke="var(--background, transparent)" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="9.5" font-weight="550" text-anchor="middle">Concrete</text>
 </g>
-<g class="msn-node" data-name="adapter" data-kind="a" transform="translate(235.00 86.00)">
+<g class="msn-node" data-name="adapter" data-kind="a" transform="translate(300.00 102.75)">
 <title>adapter</title>
 <g fill="var(--background, transparent)" stroke="var(--text, currentColor)" stroke-width="2" stroke-linejoin="round">
 <polygon points="0,-16 16,16 -16,16"/>
 </g>
-<text y="4" fill="var(--text, currentColor)" font-family="ui-monospace, monospace" font-size="11" text-anchor="middle" dominant-baseline="central">a</text>
+<text y="4" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="11.0" font-weight="650" text-anchor="middle" dominant-baseline="central">a</text>
+<text y="29" fill="var(--muted, currentColor)" stroke="var(--background, transparent)" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="9.5" font-weight="550" text-anchor="middle">Adapter</text>
 </g>
-<g class="msn-node" data-name="ctrl" data-kind="ct" transform="translate(71.00 158.00)">
+<g class="msn-node" data-name="ctrl" data-kind="ct" transform="translate(92.00 202.75)">
 <title>ctrl</title>
-<g fill="var(--background, transparent)" stroke="var(--text, currentColor)" stroke-width="2" stroke-linejoin="round">
+<g fill="var(--background, transparent)" stroke="var(--accent, currentColor)" stroke-width="2" stroke-linejoin="round">
 <polygon points="0,-16 16,0 0,16 -16,0"/>
 </g>
-<text y="0" fill="var(--text, currentColor)" font-family="ui-monospace, monospace" font-size="13" text-anchor="middle" dominant-baseline="central">ct</text>
+<polygon fill="none" stroke="var(--accent, currentColor)" stroke-opacity="0.32" stroke-width="1" points="0,-12 12,0 0,12 -12,0" aria-hidden="true"/>
+<text y="0" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="12.5" font-weight="650" text-anchor="middle" dominant-baseline="central">ct</text>
+<text y="29" fill="var(--muted, currentColor)" stroke="var(--background, transparent)" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="9.5" font-weight="550" text-anchor="middle">Controller</text>
 </g>
-<g class="msn-node" data-name="factory" data-kind="f" transform="translate(153.00 158.00)">
+<g class="msn-node" data-name="factory" data-kind="f" transform="translate(196.00 202.75)">
 <title>factory</title>
 <g fill="var(--background, transparent)" stroke="var(--text, currentColor)" stroke-width="2" stroke-linejoin="round">
-<rect x="-16" y="-16" width="32" height="32"/>
+<rect x="-16" y="-16" width="32" height="32" rx="4"/>
 </g>
-<text y="0" fill="var(--text, currentColor)" font-family="ui-monospace, monospace" font-size="13" text-anchor="middle" dominant-baseline="central">f</text>
+<circle cx="11" cy="-11" r="2" fill="var(--accent, currentColor)" fill-opacity="0.8" aria-hidden="true"/>
+<text y="0" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="12.5" font-weight="650" text-anchor="middle" dominant-baseline="central">f</text>
+<text y="29" fill="var(--muted, currentColor)" stroke="var(--background, transparent)" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="9.5" font-weight="550" text-anchor="middle">Factory</text>
 </g>
-<g class="msn-node" data-name="builder" data-kind="b" transform="translate(235.00 158.00)">
+<g class="msn-node" data-name="builder" data-kind="b" transform="translate(300.00 202.75)">
 <title>builder</title>
 <g fill="var(--background, transparent)" stroke="var(--text, currentColor)" stroke-width="2" stroke-linejoin="round">
-<rect x="-16" y="-16" width="32" height="32"/>
+<rect x="-16" y="-16" width="32" height="32" rx="4"/>
 </g>
-<text y="0" fill="var(--text, currentColor)" font-family="ui-monospace, monospace" font-size="13" text-anchor="middle" dominant-baseline="central">b</text>
+<circle cx="11" cy="-11" r="2" fill="var(--accent, currentColor)" fill-opacity="0.8" aria-hidden="true"/>
+<text y="0" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="12.5" font-weight="650" text-anchor="middle" dominant-baseline="central">b</text>
+<text y="29" fill="var(--muted, currentColor)" stroke="var(--background, transparent)" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="9.5" font-weight="550" text-anchor="middle">Builder</text>
+</g>
+<g class="msn-grid-header" data-name="toolkit">
+<circle cx="42.00" cy="41.00" r="2.6" fill="var(--accent, currentColor)" stroke="var(--surface, transparent)" stroke-width="1.5" aria-hidden="true"/>
+<text x="50.00" y="45.00" fill="var(--muted, currentColor)" stroke="var(--surface, transparent)" stroke-width="4" paint-order="stroke" stroke-linejoin="round" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="12" font-weight="650" letter-spacing="0.03em">Component kinds</text>
 </g>
 </svg>
