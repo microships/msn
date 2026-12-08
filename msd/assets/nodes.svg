@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 306 224" width="306" height="224" role="img" aria-label="Component kinds" style="display:block;margin:auto;max-width:100%;height:auto">
+<title>Component kinds</title>
+<rect x="0.00" y="0.00" width="306.00" height="224.00" rx="12" fill="var(--background, transparent)" stroke="none"/>
+<g class="msn-grid" data-name="toolkit">
+<rect x="16.00" y="16.00" width="274.00" height="192.00" rx="8" fill="var(--surface, transparent)" stroke="var(--border, currentColor)"/>
+<text x="30.00" y="38.00" fill="var(--muted, currentColor)" font-family="ui-monospace, monospace" font-size="13" font-weight="600">Component kinds</text>
+<g fill="none" stroke="var(--border, currentColor)" stroke-opacity="0.55" aria-hidden="true">
+<path d="M 112.00 50.00 v 144.00"/>
+<path d="M 194.00 50.00 v 144.00"/>
+<path d="M 30.00 122.00 h 246.00"/>
+</g>
+</g>
+<g class="msn-node" data-name="port" data-kind="i" transform="translate(71.00 86.00)">
+<title>port</title>
+<g fill="var(--background, transparent)" stroke="var(--text, currentColor)" stroke-width="2" stroke-linejoin="round">
+<circle r="16"/>
+</g>
+<text y="0" fill="var(--text, currentColor)" font-family="ui-monospace, monospace" font-size="13" text-anchor="middle" dominant-baseline="central">i</text>
+</g>
+<g class="msn-node" data-name="impl" data-kind="c" transform="translate(153.00 86.00)">
+<title>impl</title>
+<g fill="var(--background, transparent)" stroke="var(--text, currentColor)" stroke-width="2" stroke-linejoin="round">
+<rect x="-16" y="-16" width="32" height="32"/>
+</g>
+<text y="0" fill="var(--text, currentColor)" font-family="ui-monospace, monospace" font-size="13" text-anchor="middle" dominant-baseline="central">c</text>
+</g>
+<g class="msn-node" data-name="adapter" data-kind="a" transform="translate(235.00 86.00)">
+<title>adapter</title>
+<g fill="var(--background, transparent)" stroke="var(--text, currentColor)" stroke-width="2" stroke-linejoin="round">
+<polygon points="0,-16 16,16 -16,16"/>
+</g>
+<text y="4" fill="var(--text, currentColor)" font-family="ui-monospace, monospace" font-size="11" text-anchor="middle" dominant-baseline="central">a</text>
+</g>
+<g class="msn-node" data-name="ctrl" data-kind="ct" transform="translate(71.00 158.00)">
+<title>ctrl</title>
+<g fill="var(--background, transparent)" stroke="var(--text, currentColor)" stroke-width="2" stroke-linejoin="round">
+<polygon points="0,-16 16,0 0,16 -16,0"/>
+</g>
+<text y="0" fill="var(--text, currentColor)" font-family="ui-monospace, monospace" font-size="13" text-anchor="middle" dominant-baseline="central">ct</text>
+</g>
+<g class="msn-node" data-name="factory" data-kind="f" transform="translate(153.00 158.00)">
+<title>factory</title>
+<g fill="var(--background, transparent)" stroke="var(--text, currentColor)" stroke-width="2" stroke-linejoin="round">
+<rect x="-16" y="-16" width="32" height="32"/>
+</g>
+<text y="0" fill="var(--text, currentColor)" font-family="ui-monospace, monospace" font-size="13" text-anchor="middle" dominant-baseline="central">f</text>
+</g>
+<g class="msn-node" data-name="builder" data-kind="b" transform="translate(235.00 158.00)">
+<title>builder</title>
+<g fill="var(--background, transparent)" stroke="var(--text, currentColor)" stroke-width="2" stroke-linejoin="round">
+<rect x="-16" y="-16" width="32" height="32"/>
+</g>
+<text y="0" fill="var(--text, currentColor)" font-family="ui-monospace, monospace" font-size="13" text-anchor="middle" dominant-baseline="central">b</text>
+</g>
+</svg>

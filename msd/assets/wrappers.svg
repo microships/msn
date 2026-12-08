@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 438 152" width="438" height="152" role="img" aria-label="Controller wrappers T[L[c]]" style="display:block;margin:auto;max-width:100%;height:auto">
+<title>Controller wrappers T[L[c]]</title>
+<rect x="0.00" y="0.00" width="438.00" height="152.00" rx="12" fill="var(--background, transparent)" stroke="none"/>
+<g class="msn-grid" data-name="wrapperChain">
+<rect x="16.00" y="16.00" width="406.00" height="120.00" rx="8" fill="var(--surface, transparent)" stroke="var(--border, currentColor)"/>
+<text x="30.00" y="38.00" fill="var(--muted, currentColor)" font-family="ui-monospace, monospace" font-size="13" font-weight="600">Controller wrappers T[L[c]]</text>
+<g fill="none" stroke="var(--border, currentColor)" stroke-opacity="0.55" aria-hidden="true">
+<path d="M 156.00 50.00 v 72.00"/>
+<path d="M 282.00 50.00 v 72.00"/>
+</g>
+</g>
+<g class="msn-wrap" data-from="timeout" data-to="limiter">
+<title>timeout wraps limiter</title>
+<path fill="none" stroke="var(--accent, currentColor)" stroke-width="1.6" stroke-linejoin="round" d="M 109.00 86.00 L 196.00 86.00"/>
+<polygon fill="var(--accent, currentColor)" points="203.00,86.00 196.00,89.50 196.00,82.50"/>
+</g>
+<g class="msn-wrap" data-from="limiter" data-to="store">
+<title>limiter wraps store</title>
+<path fill="none" stroke="var(--accent, currentColor)" stroke-width="1.6" stroke-linejoin="round" d="M 235.00 86.00 L 322.00 86.00"/>
+<polygon fill="var(--accent, currentColor)" points="329.00,86.00 322.00,89.50 322.00,82.50"/>
+</g>
+<g class="msn-node" data-name="timeout" data-kind="ct" transform="translate(93.00 86.00)">
+<title>timeout</title>
+<g fill="var(--background, transparent)" stroke="var(--text, currentColor)" stroke-width="2" stroke-linejoin="round">
+<polygon points="0,-16 16,0 0,16 -16,0"/>
+</g>
+<text y="0" fill="var(--text, currentColor)" font-family="ui-monospace, monospace" font-size="13" text-anchor="middle" dominant-baseline="central">T</text>
+</g>
+<g class="msn-node" data-name="limiter" data-kind="ct" transform="translate(219.00 86.00)">
+<title>limiter</title>
+<g fill="var(--background, transparent)" stroke="var(--text, currentColor)" stroke-width="2" stroke-linejoin="round">
+<polygon points="0,-16 16,0 0,16 -16,0"/>
+</g>
+<text y="0" fill="var(--text, currentColor)" font-family="ui-monospace, monospace" font-size="13" text-anchor="middle" dominant-baseline="central">L</text>
+</g>
+<g class="msn-node" data-name="store" data-kind="c" transform="translate(345.00 86.00)">
+<title>store</title>
+<g fill="var(--background, transparent)" stroke="var(--text, currentColor)" stroke-width="2" stroke-linejoin="round">
+<rect x="-16" y="-16" width="32" height="32"/>
+</g>
+<text y="0" fill="var(--text, currentColor)" font-family="ui-monospace, monospace" font-size="13" text-anchor="middle" dominant-baseline="central">c</text>
+</g>
+</svg>

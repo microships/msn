@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 242 152" width="242" height="152" role="img" aria-label="Minimal mship" style="display:block;margin:auto;max-width:100%;height:auto">
+<title>Minimal mship</title>
+<rect x="0.00" y="0.00" width="242.00" height="152.00" rx="12" fill="var(--background, transparent)" stroke="none"/>
+<g class="msn-grid" data-name="hello">
+<rect x="16.00" y="16.00" width="210.00" height="120.00" rx="8" fill="var(--surface, transparent)" stroke="var(--border, currentColor)"/>
+<text x="30.00" y="38.00" fill="var(--muted, currentColor)" font-family="ui-monospace, monospace" font-size="13" font-weight="600">Minimal mship</text>
+<g fill="none" stroke="var(--border, currentColor)" stroke-opacity="0.55" aria-hidden="true">
+<path d="M 121.00 50.00 v 72.00"/>
+</g>
+</g>
+<g class="msn-trace" data-from="entry" data-to="flow" data-kind="-&gt;">
+<title>entry -&gt; flow</title>
+<path fill="none" stroke="var(--text, currentColor)" stroke-width="2" stroke-linejoin="round" d="M 91.50 86.00 L 142.50 86.00"/>
+<polygon fill="var(--text, currentColor)" points="150.50,86.00 142.50,90.00 142.50,82.00"/>
+</g>
+<g class="msn-node" data-name="entry" data-kind="i" transform="translate(75.50 86.00)">
+<title>entry</title>
+<g fill="var(--background, transparent)" stroke="var(--text, currentColor)" stroke-width="2" stroke-linejoin="round">
+<circle r="16"/>
+</g>
+<text y="0" fill="var(--text, currentColor)" font-family="ui-monospace, monospace" font-size="13" text-anchor="middle" dominant-baseline="central">I</text>
+</g>
+<g class="msn-node" data-name="flow" data-kind="c" transform="translate(166.50 86.00)">
+<title>flow</title>
+<g fill="var(--background, transparent)" stroke="var(--text, currentColor)" stroke-width="2" stroke-linejoin="round">
+<rect x="-16" y="-16" width="32" height="32"/>
+</g>
+<text y="0" fill="var(--text, currentColor)" font-family="ui-monospace, monospace" font-size="13" text-anchor="middle" dominant-baseline="central">fl</text>
+</g>
+</svg>
