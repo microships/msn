@@ -1,26 +1,31 @@
 # Microship Schematic Notation
 
-Microship Schematic Notation (MSN) is the declarative language for authoring Microship Protocol (MSP) schematics and rendering them to deterministic, multi-scale SVG diagrams.
+**MSN 0.4.0 · Public beta · ICF + GSF** — reference implementation: [msn-engine v0.4.0](https://github.com/microships/msn-engine/tree/v0.4.0).
 
-**MSN 0.2.0 · Public beta** (aligned with MSP 0.1.1 and `msn-engine` v0.2.0)
+MSN is a declarative language for designing software as circuitry. Its [specification](msd/intro.md) describes functional nodes (Interface, Concrete, Flow Control), communication edges, structural areas (Grid, Ship, Family), IO pins, semantic annotations, wrappers, composite and atomic-sized micro-composite geometry, fractal scales, packet channels, capacity analysis and validation.
 
-The [specification](msd/intro.md) documents the `msn "x.y.z"` version directive, lexical structure, component kinds, classic and fractal scaled grid geometry (`scale: iso | aniso | expand`), sparse `1000×1000` fabrics, MSP 0.1.1 flow traces, controller wrappers, color palettes, validation diagnostics, and formal EBNF grammar.
+MSP 0.1.1 remains the historical protocol baseline; the new ontology is documented here against the released engine, pending separate MSP formalization.
 
 ## Build
 
-Regenerate the schematic figures directly from `msn-engine` (`inherited` palette):
-
-```sh
-node scripts/render-assets.mjs
-```
-
-Build the multi-version documentation catalog (`v0.2.0` + historical tagged editions like `v0.1.0`) using [MSD](https://github.com/microships/msd):
+From the sibling `msn-engine` checkout at v0.4.0, build the WASM catalog:
 
 ```sh
 node scripts/build-versions.mjs
 ```
 
-This writes the current self-contained HTML and PDF to `msd/dist/` and the versioned catalog to `msd/dist/versions/{versions.json, v0.1.0/, v0.2.0/}` (mirroring the `engine/vX.Y.Z/` layout).
+Then in this repository:
+
+```sh
+node scripts/render-assets.mjs
+node scripts/build-versions.mjs
+```
+
+The figure generator requires the exact engine version and produces inherited-palette SVGs in `msd/assets/`. Commit the regenerated figures with the specification before tagging the documentation edition. The version builder compiles the current edition and existing local documentation tags with [MSD](https://github.com/microships/msd) into `msd/dist/` and `msd/dist/versions/`. HTML/PDF build outputs are ignored by Git.
+
+The documentation catalog is independent of engine tags. Fetch tags before building; historical documentation tags are immutable. The v0.3.0 engine exists but does not currently have a matching published MSN documentation edition.
+
+Studio Site imports the generated documentation catalog using `npm run sync:docs` (or `MSN_DOCS_REBUILD=1 npm run sync:docs` to rebuild). No D1 migration or private R2 engine publication is needed for a documentation-only deploy.
 
 ## License
 

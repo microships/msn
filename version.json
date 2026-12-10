@@ -1,5 +1,6 @@
 {
-  "version": "0.2.0",
-  "label": "MSN 0.2.0 · Fractal Scales",
-  "msp": "0.1.1"
+  "version": "0.4.0",
+  "label": "MSN 0.4.0 · ICF + GSF",
+  "msp": "0.1.1",
+  "mspStatus": "Historical baseline; v0.4.0 ontology pending separate MSP formalization"
 }
