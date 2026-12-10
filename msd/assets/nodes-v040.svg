@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 398" width="496" height="398" role="img" aria-label="nodes" data-engine-version="0.4.0" data-routing="rounded" data-board="pcb" style="display:block;margin:auto;max-width:100%;height:auto">
+<title>nodes</title>
+<defs>
+<pattern id="msn-dot-matrix" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="0.85" fill="var(--border, currentColor)" fill-opacity="0.45"/></pattern>
+</defs>
+<rect x="0.00" y="0.00" width="496.00" height="398.00" rx="14" fill="var(--background, transparent)" stroke="none"/>
+<rect x="0" y="0" width="496" height="398" rx="14" fill="url(#msn-dot-matrix)" aria-hidden="true"/>
+<g fill="none" stroke="var(--border, currentColor)" aria-hidden="true">
+<rect x="1.5" y="1.5" width="493.0" height="395.0" rx="13" stroke-opacity="0.55" stroke-width="1"/>
+<circle cx="11.0" cy="11.0" r="2.6" stroke="var(--accent, currentColor)" stroke-opacity="0.55" stroke-width="1"/>
+<circle cx="11.0" cy="11.0" r="0.9" fill="var(--accent, currentColor)" fill-opacity="0.7" stroke="none"/>
+<circle cx="485.0" cy="11.0" r="2.6" stroke="var(--accent, currentColor)" stroke-opacity="0.55" stroke-width="1"/>
+<circle cx="485.0" cy="11.0" r="0.9" fill="var(--accent, currentColor)" fill-opacity="0.7" stroke="none"/>
+<circle cx="11.0" cy="387.0" r="2.6" stroke="var(--accent, currentColor)" stroke-opacity="0.55" stroke-width="1"/>
+<circle cx="11.0" cy="387.0" r="0.9" fill="var(--accent, currentColor)" fill-opacity="0.7" stroke="none"/>
+<circle cx="485.0" cy="387.0" r="2.6" stroke="var(--accent, currentColor)" stroke-opacity="0.55" stroke-width="1"/>
+<circle cx="485.0" cy="387.0" r="0.9" fill="var(--accent, currentColor)" fill-opacity="0.7" stroke="none"/>
+</g>
+<g class="msn-grid" data-name="nodes" data-depth="0" data-shape="4x3" data-path="nodes" data-family="grid">
+<rect x="22.00" y="22.00" width="452.00" height="354.00" rx="2" fill="var(--accent, currentColor)" fill-opacity="0.025" stroke="var(--accent, currentColor)" stroke-opacity="0.58" stroke-width="1.1"/>
+<g fill="none" stroke="var(--accent, currentColor)" stroke-opacity="0.52" stroke-width="1" aria-hidden="true">
+<path d="M 144.00 58.00 v 300.00"/>
+<path d="M 248.00 58.00 v 300.00"/>
+<path d="M 352.00 58.00 v 300.00"/>
+<path d="M 40.00 158.00 h 416.00"/>
+<path d="M 40.00 258.00 h 416.00"/>
+</g>
+</g>
+<g class="msn-node" data-name="repository" data-path="repository" data-family="interface" data-kind="repository" data-effect="r" data-entity="User" transform="translate(92.00 102.75)">
+<title>repository (interface · repository) · effect:r · entity:User</title>
+<circle r="30.0" fill="var(--background, transparent)" stroke="none"/>
+<circle r="30.0" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6"/>
+<text x="0" y="0.6" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="18.5" font-weight="650" text-anchor="middle" dominant-baseline="central">Rp</text>
+<text x="18.6" y="-16.8" fill="var(--accent, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="9.2" font-weight="600" text-anchor="end">r</text>
+<text x="0.0" y="21.6" fill="var(--accent, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="8.8" font-weight="550" text-anchor="middle">User</text>
+</g>
+<g class="msn-node" data-name="client" data-path="client" data-family="interface" data-kind="client" transform="translate(196.00 102.75)">
+<title>client (interface · client)</title>
+<circle r="25.0" fill="var(--background, transparent)" stroke="none"/>
+<circle r="25.0" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6"/>
+<text x="0" y="0.6" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="17.0" font-weight="650" text-anchor="middle" dominant-baseline="central">Cl</text>
+</g>
+<g class="msn-node" data-name="command" data-path="command" data-family="interface" data-kind="command" transform="translate(300.00 102.75)">
+<title>command (interface · command)</title>
+<circle r="25.0" fill="var(--background, transparent)" stroke="none"/>
+<circle r="25.0" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6"/>
+<text x="0" y="0.6" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="17.0" font-weight="650" text-anchor="middle" dominant-baseline="central">Cm</text>
+</g>
+<g class="msn-node" data-name="event" data-path="event" data-family="interface" data-kind="event" transform="translate(404.00 102.75)">
+<title>event (interface · event)</title>
+<circle r="25.0" fill="var(--background, transparent)" stroke="none"/>
+<circle r="25.0" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6"/>
+<text x="0" y="0.6" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="17.0" font-weight="650" text-anchor="middle" dominant-baseline="central">Ev</text>
+</g>
+<g class="msn-node" data-name="handler" data-path="handler" data-family="concrete" data-kind="handler" data-effect="rx" transform="translate(92.00 202.75)">
+<title>handler (concrete · handler) · effect:rx</title>
+<rect x="-30.0" y="-30.0" width="60.0" height="60.0" rx="2" fill="var(--background, transparent)" stroke="none"/>
+<rect x="-30.0" y="-30.0" width="60.0" height="60.0" rx="2" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6"/>
+<text x="0" y="0.6" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="18.5" font-weight="650" text-anchor="middle" dominant-baseline="central">Hd</text>
+<text x="25.0" y="-19.5" fill="var(--accent, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="9.2" font-weight="600" text-anchor="end">rx</text>
+</g>
+<g class="msn-node" data-name="service" data-path="service" data-family="concrete" data-kind="service" data-effect="rwx" data-entity="Order" transform="translate(196.00 202.75)">
+<title>service (concrete · service) · effect:rwx · entity:Order</title>
+<rect x="-30.0" y="-30.0" width="60.0" height="60.0" rx="2" fill="var(--background, transparent)" stroke="none"/>
+<rect x="-30.0" y="-30.0" width="60.0" height="60.0" rx="2" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6"/>
+<text x="0" y="0.6" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="18.5" font-weight="650" text-anchor="middle" dominant-baseline="central">Sv</text>
+<text x="25.0" y="-19.5" fill="var(--accent, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="9.2" font-weight="600" text-anchor="end">rwx</text>
+<text x="25.0" y="24.5" fill="var(--accent, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="8.8" font-weight="550" text-anchor="end">Order</text>
+</g>
+<g class="msn-node" data-name="rule" data-path="rule" data-family="concrete" data-kind="rule" data-effect="x" transform="translate(300.00 202.75)">
+<title>rule (concrete · rule) · effect:x</title>
+<rect x="-30.0" y="-30.0" width="60.0" height="60.0" rx="2" fill="var(--background, transparent)" stroke="none"/>
+<rect x="-30.0" y="-30.0" width="60.0" height="60.0" rx="2" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6"/>
+<text x="0" y="0.6" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="18.5" font-weight="650" text-anchor="middle" dominant-baseline="central">R</text>
+<text x="25.0" y="-19.5" fill="var(--accent, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="9.2" font-weight="600" text-anchor="end">x</text>
+</g>
+<g class="msn-node" data-name="adapter" data-path="adapter" data-family="concrete" data-kind="adapter" data-effect="rw" transform="translate(404.00 202.75)">
+<title>adapter (concrete · adapter) · effect:rw</title>
+<rect x="-30.0" y="-30.0" width="60.0" height="60.0" rx="2" fill="var(--background, transparent)" stroke="none"/>
+<rect x="-30.0" y="-30.0" width="60.0" height="60.0" rx="2" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6"/>
+<text x="0" y="0.6" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="18.5" font-weight="650" text-anchor="middle" dominant-baseline="central">Ad</text>
+<text x="25.0" y="-19.5" fill="var(--accent, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="9.2" font-weight="600" text-anchor="end">rw</text>
+</g>
+<g class="msn-node" data-name="timeout" data-path="timeout" data-family="flow_control" data-kind="timeout" transform="translate(92.00 302.75)">
+<title>timeout (flow_control · timeout)</title>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--background, transparent)" stroke="none"/>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="0" y="0.6" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="17.0" font-weight="650" text-anchor="middle" dominant-baseline="central">To</text>
+</g>
+<g class="msn-node" data-name="retry" data-path="retry" data-family="flow_control" data-kind="retry" transform="translate(196.00 302.75)">
+<title>retry (flow_control · retry)</title>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--background, transparent)" stroke="none"/>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="0" y="0.6" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="17.0" font-weight="650" text-anchor="middle" dominant-baseline="central">Rt</text>
+</g>
+<g class="msn-node" data-name="router" data-path="router" data-family="flow_control" data-kind="router" transform="translate(300.00 302.75)">
+<title>router (flow_control · router)</title>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--background, transparent)" stroke="none"/>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="0" y="0.6" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="17.0" font-weight="650" text-anchor="middle" dominant-baseline="central">Ro</text>
+</g>
+<g class="msn-node" data-name="limiter" data-path="limiter" data-family="flow_control" data-kind="rate_limiter" transform="translate(404.00 302.75)">
+<title>limiter (flow_control · rate_limiter)</title>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--background, transparent)" stroke="none"/>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="0" y="0.6" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="17.0" font-weight="650" text-anchor="middle" dominant-baseline="central">Rl</text>
+</g>
+<g class="msn-grid-header" data-name="nodes">
+<text x="248.00" y="43.50" fill="var(--accent, currentColor)" stroke="var(--background, transparent)" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="11.0" font-weight="650" letter-spacing="0.06em" text-anchor="middle">NODES · 4×3</text>
+</g>
+</svg>
