@@ -1,0 +1,206 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 298" width="496" height="298" role="img" aria-label="Checkout API · Flow" data-engine-version="1.2.0" data-routing="rounded" data-board="pcb" style="display:block;margin:auto;max-width:100%;height:auto">
+<title>Checkout API · Flow</title>
+<defs>
+<pattern id="msn-dot-matrix" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="0.85" fill="var(--border, currentColor)" fill-opacity="0.45"/></pattern>
+</defs>
+<rect x="0.00" y="0.00" width="496.00" height="298.00" rx="14" fill="var(--background, transparent)" stroke="none"/>
+<rect x="0" y="0" width="496" height="298" rx="14" fill="url(#msn-dot-matrix)" aria-hidden="true"/>
+<g fill="none" stroke="var(--border, currentColor)" aria-hidden="true">
+<rect x="1.5" y="1.5" width="493.0" height="295.0" rx="13" stroke-opacity="0.55" stroke-width="1"/>
+<circle cx="11.0" cy="11.0" r="2.6" stroke="var(--accent, currentColor)" stroke-opacity="0.55" stroke-width="1"/>
+<circle cx="11.0" cy="11.0" r="0.9" fill="var(--accent, currentColor)" fill-opacity="0.7" stroke="none"/>
+<circle cx="485.0" cy="11.0" r="2.6" stroke="var(--accent, currentColor)" stroke-opacity="0.55" stroke-width="1"/>
+<circle cx="485.0" cy="11.0" r="0.9" fill="var(--accent, currentColor)" fill-opacity="0.7" stroke="none"/>
+<circle cx="11.0" cy="287.0" r="2.6" stroke="var(--accent, currentColor)" stroke-opacity="0.55" stroke-width="1"/>
+<circle cx="11.0" cy="287.0" r="0.9" fill="var(--accent, currentColor)" fill-opacity="0.7" stroke="none"/>
+<circle cx="485.0" cy="287.0" r="2.6" stroke="var(--accent, currentColor)" stroke-opacity="0.55" stroke-width="1"/>
+<circle cx="485.0" cy="287.0" r="0.9" fill="var(--accent, currentColor)" fill-opacity="0.7" stroke="none"/>
+</g>
+<g class="msn-grid msn-ship" data-name="checkout" data-depth="0" data-shape="3x2" data-path="checkout" data-family="ship">
+<rect x="52.00" y="22.00" width="392.00" height="254.00" rx="4" fill="var(--background, transparent)" fill-opacity="0.92" stroke="none"/>
+<rect x="52.00" y="22.00" width="392.00" height="254.00" rx="4" fill="var(--accent, currentColor)" fill-opacity="0.03" stroke="var(--accent, currentColor)" stroke-width="1.8"/>
+</g>
+<g class="msn-trace" data-from="web" data-to="ingress" data-kind="-&gt;" data-id="e0" data-state="unspecified">
+<title>web -&gt; ingress</title>
+<path fill="none" stroke="var(--text, currentColor)" stroke-width="1.90" stroke-linejoin="round" d="M 63.00 102.75 L 105.62 102.75 Q 108.00 102.75 108.00 100.37 L 108.00 99.73 Q 108.00 97.75 109.98 97.75 L 112.16 97.75"/>
+<circle cx="63.00" cy="102.75" r="2.30" fill="var(--text, currentColor)" stroke="var(--background, transparent)" stroke-width="1.00"/>
+<polygon fill="var(--text, currentColor)" points="119.00,97.75 109.50,102.03 112.16,97.75 109.50,93.47"/>
+<g data-msn-walk-track="e0" data-walk-accent="var(--accent, currentColor)" fill="none" stroke="none" pointer-events="none" aria-hidden="true">
+<path data-walk-phase="exit" d="M 52.00 102.75 L 63.00 102.75"/>
+<path data-walk-phase="trace" d="M 63.00 102.75 L 105.62 102.75 Q 108.00 102.75 108.00 100.37 L 108.00 99.73 Q 108.00 97.75 109.98 97.75 L 112.16 97.75"/>
+<path data-walk-phase="enter" d="M 112.16 97.75 L 119.00 97.75 L 144.00 102.75"/>
+</g>
+</g>
+<g class="msn-trace" data-from="retry" data-to="ingress" data-kind="-&gt;" data-id="e1" data-state="unspecified">
+<title>retry -&gt; ingress</title>
+<path fill="none" stroke="var(--text, currentColor)" stroke-width="1.90" stroke-linejoin="round" d="M 63.00 136.75 L 98.00 136.75 Q 108.00 136.75 108.00 126.75 L 108.00 109.73 Q 108.00 107.75 109.98 107.75 L 112.16 107.75"/>
+<circle cx="63.00" cy="136.75" r="2.30" fill="var(--text, currentColor)" stroke="var(--background, transparent)" stroke-width="1.00"/>
+<polygon fill="var(--text, currentColor)" points="119.00,107.75 109.50,112.03 112.16,107.75 109.50,103.47"/>
+<g data-msn-walk-track="e1" data-walk-accent="var(--accent, currentColor)" fill="none" stroke="none" pointer-events="none" aria-hidden="true">
+<path data-walk-phase="exit" d="M 52.00 136.75 L 63.00 136.75"/>
+<path data-walk-phase="trace" d="M 63.00 136.75 L 98.00 136.75 Q 108.00 136.75 108.00 126.75 L 108.00 109.73 Q 108.00 107.75 109.98 107.75 L 112.16 107.75"/>
+<path data-walk-phase="enter" d="M 112.16 107.75 L 119.00 107.75 L 144.00 102.75"/>
+</g>
+</g>
+<g class="msn-trace" data-from="ingress" data-to="processor" data-kind="-&gt;" data-id="e2" data-state="unspecified">
+<title>ingress -&gt; processor</title>
+<path fill="none" stroke="var(--text, currentColor)" stroke-width="1.90" stroke-linejoin="round" d="M 169.00 102.75 L 216.16 102.75"/>
+<circle cx="169.00" cy="102.75" r="2.30" fill="var(--text, currentColor)" stroke="var(--background, transparent)" stroke-width="1.00"/>
+<polygon fill="var(--text, currentColor)" points="223.00,102.75 213.50,107.03 216.16,102.75 213.50,98.47"/>
+<g data-msn-walk-track="e2" data-walk-accent="var(--accent, currentColor)" fill="none" stroke="none" pointer-events="none" aria-hidden="true">
+<path data-walk-phase="exit" d="M 144.00 102.75 L 169.00 102.75"/>
+<path data-walk-phase="trace" d="M 169.00 102.75 L 216.16 102.75"/>
+<path data-walk-phase="enter" d="M 216.16 102.75 L 223.00 102.75 L 248.00 102.75"/>
+</g>
+</g>
+<g class="msn-trace" data-from="processor" data-to="done" data-kind="-&gt;" data-id="e3" data-state="unspecified">
+<title>processor -&gt; done</title>
+<path fill="none" stroke="var(--text, currentColor)" stroke-width="1.90" stroke-linejoin="round" d="M 273.00 102.75 L 320.16 102.75"/>
+<circle cx="273.00" cy="102.75" r="2.30" fill="var(--text, currentColor)" stroke="var(--background, transparent)" stroke-width="1.00"/>
+<polygon fill="var(--text, currentColor)" points="327.00,102.75 317.50,107.03 320.16,102.75 317.50,98.47"/>
+<g data-msn-walk-track="e3" data-walk-accent="var(--accent, currentColor)" fill="none" stroke="none" pointer-events="none" aria-hidden="true">
+<path data-walk-phase="exit" d="M 248.00 102.75 L 273.00 102.75"/>
+<path data-walk-phase="trace" d="M 273.00 102.75 L 320.16 102.75"/>
+<path data-walk-phase="enter" d="M 320.16 102.75 L 327.00 102.75 L 352.00 102.75"/>
+</g>
+</g>
+<g class="msn-trace" data-from="done" data-to="queued" data-kind="-&gt;" data-id="e4" data-state="unspecified">
+<title>done -&gt; queued</title>
+<path fill="none" stroke="var(--text, currentColor)" stroke-width="1.90" stroke-linejoin="round" d="M 377.00 102.75 L 426.16 102.75"/>
+<circle cx="377.00" cy="102.75" r="2.30" fill="var(--text, currentColor)" stroke="var(--background, transparent)" stroke-width="1.00"/>
+<polygon fill="var(--text, currentColor)" points="433.00,102.75 423.50,107.03 426.16,102.75 423.50,98.47"/>
+<g data-msn-walk-track="e4" data-walk-accent="var(--accent, currentColor)" fill="none" stroke="none" pointer-events="none" aria-hidden="true">
+<path data-walk-phase="exit" d="M 352.00 102.75 L 377.00 102.75"/>
+<path data-walk-phase="trace" d="M 377.00 102.75 L 426.16 102.75"/>
+<path data-walk-phase="enter" d="M 426.16 102.75 L 433.00 102.75 L 444.00 102.75"/>
+</g>
+</g>
+<g class="msn-trace" data-from="ingress" data-to="gate" data-kind="-&gt;" data-id="e5" data-state="unspecified">
+<title>ingress -&gt; gate</title>
+<path fill="none" stroke="var(--text, currentColor)" stroke-width="1.90" stroke-linejoin="round" d="M 144.00 127.75 L 144.00 156.75 Q 144.00 166.75 154.00 166.75 L 261.02 166.75 Q 263.00 166.75 263.00 168.73 L 263.00 170.91"/>
+<circle cx="144.00" cy="127.75" r="2.30" fill="var(--text, currentColor)" stroke="var(--background, transparent)" stroke-width="1.00"/>
+<polygon fill="var(--text, currentColor)" points="263.00,177.75 258.73,168.25 263.00,170.91 267.27,168.25"/>
+<g data-msn-walk-track="e5" data-walk-accent="var(--accent, currentColor)" fill="none" stroke="none" pointer-events="none" aria-hidden="true">
+<path data-walk-phase="exit" d="M 144.00 102.75 L 144.00 127.75"/>
+<path data-walk-phase="trace" d="M 144.00 127.75 L 144.00 156.75 Q 144.00 166.75 154.00 166.75 L 261.02 166.75 Q 263.00 166.75 263.00 168.73 L 263.00 170.91"/>
+<path data-walk-phase="enter" d="M 263.00 170.91 L 263.00 177.75 L 263.00 202.75"/>
+</g>
+</g>
+<g class="msn-trace" data-from="gate" data-to="allowed" data-kind="-&gt;" data-id="e6" data-state="unspecified">
+<title>gate -&gt; allowed</title>
+<path fill="none" stroke="var(--text, currentColor)" stroke-width="1.90" stroke-linejoin="round" d="M 288.00 202.75 L 320.16 202.75"/>
+<circle cx="288.00" cy="202.75" r="2.30" fill="var(--text, currentColor)" stroke="var(--background, transparent)" stroke-width="1.00"/>
+<polygon fill="var(--text, currentColor)" points="327.00,202.75 317.50,207.03 320.16,202.75 317.50,198.47"/>
+<g data-msn-walk-track="e6" data-walk-accent="var(--accent, currentColor)" fill="none" stroke="none" pointer-events="none" aria-hidden="true">
+<path data-walk-phase="exit" d="M 263.00 202.75 L 288.00 202.75"/>
+<path data-walk-phase="trace" d="M 288.00 202.75 L 320.16 202.75"/>
+<path data-walk-phase="enter" d="M 320.16 202.75 L 327.00 202.75 L 352.00 202.75"/>
+</g>
+</g>
+<g class="msn-trace" data-from="allowed" data-to="limited" data-kind="-&gt;" data-id="e7" data-state="unspecified">
+<title>allowed -&gt; limited</title>
+<path fill="none" stroke="var(--text, currentColor)" stroke-width="1.90" stroke-linejoin="round" d="M 377.00 202.75 L 426.16 202.75"/>
+<circle cx="377.00" cy="202.75" r="2.30" fill="var(--text, currentColor)" stroke="var(--background, transparent)" stroke-width="1.00"/>
+<polygon fill="var(--text, currentColor)" points="433.00,202.75 423.50,207.03 426.16,202.75 423.50,198.47"/>
+<g data-msn-walk-track="e7" data-walk-accent="var(--accent, currentColor)" fill="none" stroke="none" pointer-events="none" aria-hidden="true">
+<path data-walk-phase="exit" d="M 352.00 202.75 L 377.00 202.75"/>
+<path data-walk-phase="trace" d="M 377.00 202.75 L 426.16 202.75"/>
+<path data-walk-phase="enter" d="M 426.16 202.75 L 433.00 202.75 L 444.00 202.75"/>
+</g>
+</g>
+<g class="msn-node" data-name="ingress" data-path="ingress" data-family="concrete" data-kind="handler" transform="translate(144.00 102.75)">
+<title>ingress (concrete · handler)</title>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--background, transparent)" stroke="none"/>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6"/>
+<g class="msn-kind-symbol" data-symbol="handler" transform="translate(0.00 0.00) scale(1.190)" aria-hidden="true"><g fill="none" stroke="var(--text, currentColor)" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M -6.2 -5.2 H -2.2 V 5.2 H -6.2"/>
+<path d="M -1.5 0 H 6.2 M 3 -3.2 L 6.2 0 L 3 3.2"/>
+</g>
+</g>
+<text y="39.0" fill="var(--muted, currentColor)" stroke="var(--background, transparent)" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="10" font-weight="550" text-anchor="middle">Checkout requests</text>
+</g>
+<g class="msn-node" data-name="processor" data-path="processor" data-family="concrete" data-kind="service" transform="translate(248.00 102.75)">
+<title>processor (concrete · service) · cap=5 τ/s (alloc=0)</title>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--background, transparent)" stroke="none"/>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6"/>
+<g class="msn-kind-symbol" data-symbol="service" transform="translate(0.00 0.00) scale(1.190)" aria-hidden="true"><g fill="none" stroke="var(--text, currentColor)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<rect x="-5" y="-5" width="10" height="10" rx="1.6"/>
+<rect x="-2" y="-2" width="4" height="4" rx="0.6" fill="var(--accent, currentColor)" stroke="none"/>
+</g>
+</g>
+<text y="39.0" fill="var(--muted, currentColor)" stroke="var(--background, transparent)" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="10" font-weight="550" text-anchor="middle">Process · 5 τ/s</text>
+</g>
+<g class="msn-node" data-name="done" data-path="done" data-family="concrete" data-kind="builder" transform="translate(352.00 102.75)">
+<title>done (concrete · builder)</title>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--background, transparent)" stroke="none"/>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6"/>
+<g class="msn-kind-symbol" data-symbol="builder" transform="translate(0.00 0.00) scale(1.190)" aria-hidden="true"><g fill="none" stroke="var(--text, currentColor)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M -5 3.6 H 5 M -3.6 0 H 3.6 M -2.2 -3.6 H 2.2"/></g></g>
+<text y="39.0" fill="var(--muted, currentColor)" stroke="var(--background, transparent)" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="10" font-weight="550" text-anchor="middle">Receipt</text>
+</g>
+<g class="msn-node" data-name="gate" data-path="gate" data-family="flow_control" data-kind="rate_limiter" transform="translate(263.00 202.75)">
+<title>gate[rate_limiter] ⊃ charge[concrete:service] · cap=5 τ/s (alloc=0)</title>
+<g class="msn-wrapper-rect" data-name="gate" data-path="gate" data-family="flow_control" data-kind="rate_limiter" data-stack="left">
+<title>gate (flow_control · rate_limiter wrapper)</title>
+<rect x="-55.00" y="-25.00" width="30.00" height="50.00" fill="var(--background, transparent)" stroke="none"/>
+<rect x="-55.00" y="-25.00" width="30.00" height="50.00" fill="var(--accent, currentColor)" fill-opacity="0.095" stroke="none"/>
+<path fill="none" stroke="var(--accent, currentColor)" stroke-opacity="0.5" stroke-width="1.15" d="M -55.00 -25.00 H -25.00 M -55.00 25.00 H -25.00"/>
+<line x1="-55.00" y1="-25.00" x2="-55.00" y2="25.00" stroke="var(--accent, currentColor)" stroke-width="1.75"/>
+<polygon points="-40.00,-15.70 -34.80,-10.50 -40.00,-5.30 -45.20,-10.50" fill="var(--accent, currentColor)"/>
+<g class="msn-kind-symbol" data-symbol="rate_limiter" transform="translate(-40.00 10.00) scale(0.760)" aria-hidden="true"><g fill="none" stroke="var(--text, currentColor)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M -5.2 3.8 V -0.4 M -1.8 3.8 V -3.2 M 1.8 3.8 V -5 M 5.2 3.8 V 1.2"/>
+<path d="M -6.2 -3.2 H 6.2" stroke="var(--accent, currentColor)" stroke-dasharray="1.8 1.8"/>
+</g>
+</g>
+</g>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--background, transparent)" stroke="none"/>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6"/>
+<g class="msn-kind-symbol" data-symbol="service" transform="translate(0.00 0.00) scale(1.190)" aria-hidden="true"><g fill="none" stroke="var(--text, currentColor)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<rect x="-5" y="-5" width="10" height="10" rx="1.6"/>
+<rect x="-2" y="-2" width="4" height="4" rx="0.6" fill="var(--accent, currentColor)" stroke="none"/>
+</g>
+</g>
+<text y="39.0" fill="var(--muted, currentColor)" stroke="var(--background, transparent)" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="10" font-weight="550" text-anchor="middle">Charge</text>
+</g>
+<g class="msn-node" data-name="allowed" data-path="allowed" data-family="concrete" data-kind="builder" transform="translate(352.00 202.75)">
+<title>allowed (concrete · builder)</title>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--background, transparent)" stroke="none"/>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6"/>
+<g class="msn-kind-symbol" data-symbol="builder" transform="translate(0.00 0.00) scale(1.190)" aria-hidden="true"><g fill="none" stroke="var(--text, currentColor)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M -5 3.6 H 5 M -3.6 0 H 3.6 M -2.2 -3.6 H 2.2"/></g></g>
+<text y="39.0" fill="var(--muted, currentColor)" stroke="var(--background, transparent)" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="10" font-weight="550" text-anchor="middle">Receipt</text>
+</g>
+<g class="msn-pin" data-name="web" data-path="web" data-family="pin" data-role="input">
+<title>web (input IO pin)</title>
+<path fill="none" stroke="var(--accent, currentColor)" stroke-width="1.90" d="M 13.00 102.75 L 34.75 102.75"/>
+<polygon fill="var(--accent, currentColor)" points="40.00,102.75 31.93,106.38 34.19,102.75 31.93,99.12"/>
+<circle cx="52.00" cy="102.75" r="11.00" fill="var(--accent, currentColor)" stroke="var(--accent, currentColor)" stroke-width="1.3"/>
+<text x="52.00" y="103.05" fill="var(--background, transparent)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="9.2" font-weight="750" letter-spacing="-0.03em" text-anchor="middle" dominant-baseline="central">IO</text>
+<text x="52.00" y="125.25" fill="var(--muted, currentColor)" stroke="var(--background, transparent)" stroke-width="3" paint-order="stroke" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="9" font-weight="550" text-anchor="middle">Web traffic</text>
+</g>
+<g class="msn-pin" data-name="retry" data-path="retry" data-family="pin" data-role="input">
+<title>retry (input IO pin)</title>
+<path fill="none" stroke="var(--accent, currentColor)" stroke-width="1.90" d="M 13.00 136.75 L 34.75 136.75"/>
+<polygon fill="var(--accent, currentColor)" points="40.00,136.75 31.93,140.38 34.19,136.75 31.93,133.12"/>
+<circle cx="52.00" cy="136.75" r="11.00" fill="var(--accent, currentColor)" stroke="var(--accent, currentColor)" stroke-width="1.3"/>
+<text x="52.00" y="137.05" fill="var(--background, transparent)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="9.2" font-weight="750" letter-spacing="-0.03em" text-anchor="middle" dominant-baseline="central">IO</text>
+<text x="52.00" y="159.25" fill="var(--muted, currentColor)" stroke="var(--background, transparent)" stroke-width="3" paint-order="stroke" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="9" font-weight="550" text-anchor="middle">Retry traffic</text>
+</g>
+<g class="msn-pin" data-name="queued" data-path="queued" data-family="pin" data-role="output">
+<title>queued (output IO pin)</title>
+<path fill="none" stroke="var(--accent, currentColor)" stroke-width="1.90" d="M 456.00 102.75 L 477.75 102.75"/>
+<polygon fill="var(--accent, currentColor)" points="483.00,102.75 474.93,106.38 477.19,102.75 474.93,99.12"/>
+<circle cx="444.00" cy="102.75" r="11.00" fill="var(--accent, currentColor)" stroke="var(--accent, currentColor)" stroke-width="1.3"/>
+<text x="444.00" y="103.05" fill="var(--background, transparent)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="9.2" font-weight="750" letter-spacing="-0.03em" text-anchor="middle" dominant-baseline="central">IO</text>
+<text x="444.00" y="125.25" fill="var(--muted, currentColor)" stroke="var(--background, transparent)" stroke-width="3" paint-order="stroke" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="9" font-weight="550" text-anchor="middle">Queue scenario</text>
+</g>
+<g class="msn-pin" data-name="limited" data-path="limited" data-family="pin" data-role="output">
+<title>limited (output IO pin)</title>
+<path fill="none" stroke="var(--accent, currentColor)" stroke-width="1.90" d="M 456.00 202.75 L 477.75 202.75"/>
+<polygon fill="var(--accent, currentColor)" points="483.00,202.75 474.93,206.38 477.19,202.75 474.93,199.12"/>
+<circle cx="444.00" cy="202.75" r="11.00" fill="var(--accent, currentColor)" stroke="var(--accent, currentColor)" stroke-width="1.3"/>
+<text x="444.00" y="203.05" fill="var(--background, transparent)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="9.2" font-weight="750" letter-spacing="-0.03em" text-anchor="middle" dominant-baseline="central">IO</text>
+<text x="444.00" y="225.25" fill="var(--muted, currentColor)" stroke="var(--background, transparent)" stroke-width="3" paint-order="stroke" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="9" font-weight="550" text-anchor="middle">Rate limit scenario</text>
+</g>
+<g class="msn-grid-header" data-name="checkout">
+<text x="248.00" y="43.50" fill="var(--accent, currentColor)" stroke="var(--background, transparent)" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="12.5" font-weight="650" letter-spacing="0.06em" text-anchor="middle">Checkout API · Flow</text>
+</g>
+</svg>

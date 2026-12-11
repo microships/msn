@@ -33,7 +33,7 @@ for (const [, source, name] of specification.matchAll(inlineFigure)) {
 }
 
 const examplesDir = resolve(root, process.env.MSN_EXAMPLES_DIR || '../msn-examples', 'v' + version);
-for (const name of ['booking', 'ontology-lab', 'walks', 'quantized-walks']) {
+for (const name of ['booking', 'ontology-lab', 'walks', 'quantized-walks', 'flows', 'interface-wrappers']) {
   figures.set(name + suffix, readFileSync(join(examplesDir, name + '.msn'), 'utf8'));
 }
 
