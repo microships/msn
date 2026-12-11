@@ -1,0 +1,232 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 904 502" width="904" height="502" role="img" aria-label="application" data-engine-version="1.0.0" data-routing="rounded" data-board="pcb" style="display:block;margin:auto;max-width:100%;height:auto">
+<title>application</title>
+<defs>
+<pattern id="msn-dot-matrix" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="0.85" fill="var(--border, currentColor)" fill-opacity="0.45"/></pattern>
+</defs>
+<rect x="0.00" y="0.00" width="904.00" height="502.00" rx="14" fill="var(--background, transparent)" stroke="none"/>
+<rect x="0" y="0" width="904" height="502" rx="14" fill="url(#msn-dot-matrix)" aria-hidden="true"/>
+<g fill="none" stroke="var(--border, currentColor)" aria-hidden="true">
+<rect x="1.5" y="1.5" width="901.0" height="499.0" rx="13" stroke-opacity="0.55" stroke-width="1"/>
+<circle cx="11.0" cy="11.0" r="2.6" stroke="var(--accent, currentColor)" stroke-opacity="0.55" stroke-width="1"/>
+<circle cx="11.0" cy="11.0" r="0.9" fill="var(--accent, currentColor)" fill-opacity="0.7" stroke="none"/>
+<circle cx="893.0" cy="11.0" r="2.6" stroke="var(--accent, currentColor)" stroke-opacity="0.55" stroke-width="1"/>
+<circle cx="893.0" cy="11.0" r="0.9" fill="var(--accent, currentColor)" fill-opacity="0.7" stroke="none"/>
+<circle cx="11.0" cy="491.0" r="2.6" stroke="var(--accent, currentColor)" stroke-opacity="0.55" stroke-width="1"/>
+<circle cx="11.0" cy="491.0" r="0.9" fill="var(--accent, currentColor)" fill-opacity="0.7" stroke="none"/>
+<circle cx="893.0" cy="491.0" r="2.6" stroke="var(--accent, currentColor)" stroke-opacity="0.55" stroke-width="1"/>
+<circle cx="893.0" cy="491.0" r="0.9" fill="var(--accent, currentColor)" fill-opacity="0.7" stroke="none"/>
+</g>
+<g class="msn-grid msn-ship" data-name="application" data-depth="0" data-shape="2x2" data-path="application" data-family="ship">
+<rect x="52.00" y="22.00" width="800.00" height="458.00" rx="4" fill="var(--background, transparent)" fill-opacity="0.92" stroke="none"/>
+<rect x="52.00" y="22.00" width="800.00" height="458.00" rx="4" fill="var(--accent, currentColor)" fill-opacity="0.03" stroke="var(--accent, currentColor)" stroke-width="1.8"/>
+<g class="msn-grid msn-ship" data-name="auth" data-depth="1" data-shape="2x1" data-path="auth" data-family="ship">
+<rect x="128.00" y="82.00" width="288.00" height="154.00" rx="4" fill="var(--background, transparent)" fill-opacity="0.92" stroke="none"/>
+<rect x="128.00" y="82.00" width="288.00" height="154.00" rx="4" fill="var(--accent, currentColor)" fill-opacity="0.04" stroke="var(--accent, currentColor)" stroke-width="1.35"/>
+</g>
+<g class="msn-grid msn-ship" data-name="booking" data-depth="1" data-shape="2x1" data-path="booking" data-family="ship">
+<rect x="488.00" y="82.00" width="288.00" height="154.00" rx="4" fill="var(--background, transparent)" fill-opacity="0.92" stroke="none"/>
+<rect x="488.00" y="82.00" width="288.00" height="154.00" rx="4" fill="var(--accent, currentColor)" fill-opacity="0.04" stroke="var(--accent, currentColor)" stroke-width="1.35"/>
+</g>
+<g class="msn-grid msn-ship" data-name="payment" data-depth="1" data-shape="2x1" data-path="payment" data-family="ship">
+<rect x="128.00" y="284.00" width="648.00" height="154.00" rx="4" fill="var(--background, transparent)" fill-opacity="0.92" stroke="none"/>
+<rect x="128.00" y="284.00" width="648.00" height="154.00" rx="4" fill="var(--accent, currentColor)" fill-opacity="0.04" stroke="var(--accent, currentColor)" stroke-width="1.35"/>
+</g>
+</g>
+<g class="msn-trace" data-from="auth.in" data-to="auth.guard" data-kind="-&gt;" data-id="e0" data-state="unspecified">
+<title>auth.in -&gt; auth.guard</title>
+<path fill="none" stroke="var(--text, currentColor)" stroke-width="1.90" stroke-linejoin="round" d="M 137.50 162.75 L 173.16 162.75"/>
+<circle cx="137.50" cy="162.75" r="2.30" fill="var(--text, currentColor)" stroke="var(--background, transparent)" stroke-width="1.00"/>
+<polygon fill="var(--text, currentColor)" points="180.00,162.75 170.50,167.03 173.16,162.75 170.50,158.47"/>
+</g>
+<g class="msn-trace" data-from="auth.guard" data-to="auth.sv" data-kind="-&gt;" data-id="e1" data-state="unspecified">
+<title>auth.guard -&gt; auth.sv</title>
+<path fill="none" stroke="var(--text, currentColor)" stroke-width="1.90" stroke-linejoin="round" d="M 260.00 162.75 L 292.16 162.75"/>
+<circle cx="260.00" cy="162.75" r="2.30" fill="var(--text, currentColor)" stroke="var(--background, transparent)" stroke-width="1.00"/>
+<polygon fill="var(--text, currentColor)" points="299.00,162.75 289.50,167.03 292.16,162.75 289.50,158.47"/>
+</g>
+<g class="msn-trace" data-from="auth.sv" data-to="auth.out" data-kind="-&gt;" data-id="e2" data-state="unspecified">
+<title>auth.sv -&gt; auth.out</title>
+<path fill="none" stroke="var(--text, currentColor)" stroke-width="1.90" stroke-linejoin="round" d="M 349.00 162.75 L 399.66 162.75"/>
+<circle cx="349.00" cy="162.75" r="2.30" fill="var(--text, currentColor)" stroke="var(--background, transparent)" stroke-width="1.00"/>
+<polygon fill="var(--text, currentColor)" points="406.50,162.75 397.00,167.03 399.66,162.75 397.00,158.47"/>
+</g>
+<g class="msn-trace" data-from="booking.in" data-to="booking.lim" data-kind="-&gt;" data-id="e3" data-state="unspecified">
+<title>booking.in -&gt; booking.lim</title>
+<path fill="none" stroke="var(--text, currentColor)" stroke-width="1.90" stroke-linejoin="round" d="M 497.50 162.75 L 533.16 162.75"/>
+<circle cx="497.50" cy="162.75" r="2.30" fill="var(--text, currentColor)" stroke="var(--background, transparent)" stroke-width="1.00"/>
+<polygon fill="var(--text, currentColor)" points="540.00,162.75 530.50,167.03 533.16,162.75 530.50,158.47"/>
+</g>
+<g class="msn-trace" data-from="booking.lim" data-to="booking.sv" data-kind="-&gt;" data-id="e4" data-state="unspecified">
+<title>booking.lim -&gt; booking.sv</title>
+<path fill="none" stroke="var(--text, currentColor)" stroke-width="1.90" stroke-linejoin="round" d="M 620.00 162.75 L 652.16 162.75"/>
+<circle cx="620.00" cy="162.75" r="2.30" fill="var(--text, currentColor)" stroke="var(--background, transparent)" stroke-width="1.00"/>
+<polygon fill="var(--text, currentColor)" points="659.00,162.75 649.50,167.03 652.16,162.75 649.50,158.47"/>
+</g>
+<g class="msn-trace" data-from="booking.sv" data-to="booking.out" data-kind="-&gt;" data-id="e5" data-state="unspecified">
+<title>booking.sv -&gt; booking.out</title>
+<path fill="none" stroke="var(--text, currentColor)" stroke-width="1.90" stroke-linejoin="round" d="M 709.00 162.75 L 759.66 162.75"/>
+<circle cx="709.00" cy="162.75" r="2.30" fill="var(--text, currentColor)" stroke="var(--background, transparent)" stroke-width="1.00"/>
+<polygon fill="var(--text, currentColor)" points="766.50,162.75 757.00,167.03 759.66,162.75 757.00,158.47"/>
+</g>
+<g class="msn-trace" data-from="payment.in" data-to="payment.brk" data-kind="-&gt;" data-id="e6" data-state="unspecified">
+<title>payment.in -&gt; payment.brk</title>
+<path fill="none" stroke="var(--text, currentColor)" stroke-width="1.90" stroke-linejoin="round" d="M 137.50 364.75 L 263.16 364.75"/>
+<circle cx="137.50" cy="364.75" r="2.30" fill="var(--text, currentColor)" stroke="var(--background, transparent)" stroke-width="1.00"/>
+<polygon fill="var(--text, currentColor)" points="270.00,364.75 260.50,369.02 263.16,364.75 260.50,360.48"/>
+</g>
+<g class="msn-trace" data-from="payment.brk" data-to="payment.ad" data-kind="-&gt;" data-id="e7" data-state="unspecified">
+<title>payment.brk -&gt; payment.ad</title>
+<path fill="none" stroke="var(--text, currentColor)" stroke-width="1.90" stroke-linejoin="round" d="M 350.00 364.75 L 562.16 364.75"/>
+<circle cx="350.00" cy="364.75" r="2.30" fill="var(--text, currentColor)" stroke="var(--background, transparent)" stroke-width="1.00"/>
+<polygon fill="var(--text, currentColor)" points="569.00,364.75 559.50,369.02 562.16,364.75 559.50,360.48"/>
+</g>
+<g class="msn-trace" data-from="payment.ad" data-to="payment.out" data-kind="-&gt;" data-id="e8" data-state="unspecified">
+<title>payment.ad -&gt; payment.out</title>
+<path fill="none" stroke="var(--text, currentColor)" stroke-width="1.90" stroke-linejoin="round" d="M 619.00 364.75 L 759.66 364.75"/>
+<circle cx="619.00" cy="364.75" r="2.30" fill="var(--text, currentColor)" stroke="var(--background, transparent)" stroke-width="1.00"/>
+<polygon fill="var(--text, currentColor)" points="766.50,364.75 757.00,369.02 759.66,364.75 757.00,360.48"/>
+</g>
+<g class="msn-trace" data-from="ingress" data-to="auth.in" data-kind="-&gt;" data-id="e9" data-state="unspecified">
+<title>ingress -&gt; auth.in</title>
+<path fill="none" stroke="var(--text, currentColor)" stroke-width="1.90" stroke-linejoin="round" d="M 63.00 162.75 L 111.66 162.75"/>
+<circle cx="63.00" cy="162.75" r="2.30" fill="var(--text, currentColor)" stroke="var(--background, transparent)" stroke-width="1.00"/>
+<polygon fill="var(--text, currentColor)" points="118.50,162.75 109.00,167.03 111.66,162.75 109.00,158.47"/>
+</g>
+<g class="msn-trace" data-from="auth.out" data-to="booking.in" data-kind="-&gt;" data-id="e10" data-state="unspecified">
+<title>auth.out -&gt; booking.in</title>
+<path fill="none" stroke="var(--text, currentColor)" stroke-width="1.90" stroke-linejoin="round" d="M 425.50 162.75 L 471.66 162.75"/>
+<circle cx="425.50" cy="162.75" r="2.30" fill="var(--text, currentColor)" stroke="var(--background, transparent)" stroke-width="1.00"/>
+<polygon fill="var(--text, currentColor)" points="478.50,162.75 469.00,167.03 471.66,162.75 469.00,158.47"/>
+</g>
+<g class="msn-trace" data-from="booking.out" data-to="payment.in" data-kind="-&gt;" data-id="e11" data-state="unspecified">
+<title>booking.out -&gt; payment.in</title>
+<path fill="none" stroke="var(--text, currentColor)" stroke-width="1.90" stroke-linejoin="round" d="M 785.50 162.75 L 789.43 162.75 Q 793.00 162.75 793.00 166.32 L 793.00 257.00 Q 793.00 267.00 783.00 267.00 L 121.00 267.00 Q 111.00 267.00 111.00 277.00 L 111.00 361.18 Q 111.00 364.75 114.57 364.75 L 118.50 364.75"/>
+<circle cx="785.50" cy="162.75" r="2.30" fill="var(--text, currentColor)" stroke="var(--background, transparent)" stroke-width="1.00"/>
+<polygon fill="var(--text, currentColor)" points="118.50,364.75 109.00,369.02 111.66,364.75 109.00,360.48"/>
+</g>
+<g class="msn-trace" data-from="payment.out" data-to="egress" data-kind="-&gt;" data-id="e12" data-state="unspecified">
+<title>payment.out -&gt; egress</title>
+<path fill="none" stroke="var(--text, currentColor)" stroke-width="1.90" stroke-linejoin="round" d="M 785.50 364.75 L 834.16 364.75"/>
+<circle cx="785.50" cy="364.75" r="2.30" fill="var(--text, currentColor)" stroke="var(--background, transparent)" stroke-width="1.00"/>
+<polygon fill="var(--text, currentColor)" points="841.00,364.75 831.50,369.02 834.16,364.75 831.50,360.48"/>
+</g>
+<g class="msn-node" data-name="guard" data-path="auth.guard" data-family="flow_control" data-kind="timeout" transform="translate(235.00 162.75)">
+<title>guard[timeout] ⊃ hd[concrete:handler]</title>
+<g class="msn-wrapper-rect" data-name="guard" data-path="auth.guard" data-family="flow_control" data-kind="timeout" data-stack="left">
+<title>auth.guard (flow_control · timeout wrapper)</title>
+<rect x="-55.00" y="-25.00" width="30.00" height="50.00" fill="var(--background, transparent)" stroke="none"/>
+<rect x="-55.00" y="-25.00" width="30.00" height="50.00" fill="var(--accent, currentColor)" fill-opacity="0.095" stroke="none"/>
+<path fill="none" stroke="var(--accent, currentColor)" stroke-opacity="0.5" stroke-width="1.15" d="M -55.00 -25.00 H -25.00 M -55.00 25.00 H -25.00"/>
+<line x1="-55.00" y1="-25.00" x2="-55.00" y2="25.00" stroke="var(--accent, currentColor)" stroke-width="1.75"/>
+<polygon points="-40.00,-15.70 -34.80,-10.50 -40.00,-5.30 -45.20,-10.50" fill="var(--accent, currentColor)"/>
+<text x="-40.00" y="10.0" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="11.2" font-weight="700" text-anchor="middle" dominant-baseline="central">T</text>
+</g>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--background, transparent)" stroke="none"/>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6"/>
+<text x="0" y="0.6" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="17.0" font-weight="650" text-anchor="middle" dominant-baseline="central">H</text>
+</g>
+<g class="msn-node" data-name="sv" data-path="auth.sv" data-family="concrete" data-kind="service" transform="translate(324.00 162.75)">
+<title>auth.sv (concrete · service)</title>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--background, transparent)" stroke="none"/>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6"/>
+<text x="0" y="0.6" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="17.0" font-weight="650" text-anchor="middle" dominant-baseline="central">S</text>
+</g>
+<g class="msn-node" data-name="lim" data-path="booking.lim" data-family="flow_control" data-kind="rate_limiter" transform="translate(595.00 162.75)">
+<title>lim[rate_limiter] ⊃ hd[concrete:handler]</title>
+<g class="msn-wrapper-rect" data-name="lim" data-path="booking.lim" data-family="flow_control" data-kind="rate_limiter" data-stack="left">
+<title>booking.lim (flow_control · rate_limiter wrapper)</title>
+<rect x="-55.00" y="-25.00" width="30.00" height="50.00" fill="var(--background, transparent)" stroke="none"/>
+<rect x="-55.00" y="-25.00" width="30.00" height="50.00" fill="var(--accent, currentColor)" fill-opacity="0.095" stroke="none"/>
+<path fill="none" stroke="var(--accent, currentColor)" stroke-opacity="0.5" stroke-width="1.15" d="M -55.00 -25.00 H -25.00 M -55.00 25.00 H -25.00"/>
+<line x1="-55.00" y1="-25.00" x2="-55.00" y2="25.00" stroke="var(--accent, currentColor)" stroke-width="1.75"/>
+<polygon points="-40.00,-15.70 -34.80,-10.50 -40.00,-5.30 -45.20,-10.50" fill="var(--accent, currentColor)"/>
+<text x="-40.00" y="10.0" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="11.2" font-weight="700" text-anchor="middle" dominant-baseline="central">L</text>
+</g>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--background, transparent)" stroke="none"/>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6"/>
+<text x="0" y="0.6" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="17.0" font-weight="650" text-anchor="middle" dominant-baseline="central">H</text>
+</g>
+<g class="msn-node" data-name="sv" data-path="booking.sv" data-family="concrete" data-kind="service" transform="translate(684.00 162.75)">
+<title>booking.sv (concrete · service)</title>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--background, transparent)" stroke="none"/>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6"/>
+<text x="0" y="0.6" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="17.0" font-weight="650" text-anchor="middle" dominant-baseline="central">S</text>
+</g>
+<g class="msn-node" data-name="brk" data-path="payment.brk" data-family="flow_control" data-kind="circuit_breaker" transform="translate(325.00 364.75)">
+<title>brk[circuit_breaker] ⊃ hd[concrete:handler]</title>
+<g class="msn-wrapper-rect" data-name="brk" data-path="payment.brk" data-family="flow_control" data-kind="circuit_breaker" data-stack="left">
+<title>payment.brk (flow_control · circuit_breaker wrapper)</title>
+<rect x="-55.00" y="-25.00" width="30.00" height="50.00" fill="var(--background, transparent)" stroke="none"/>
+<rect x="-55.00" y="-25.00" width="30.00" height="50.00" fill="var(--accent, currentColor)" fill-opacity="0.095" stroke="none"/>
+<path fill="none" stroke="var(--accent, currentColor)" stroke-opacity="0.5" stroke-width="1.15" d="M -55.00 -25.00 H -25.00 M -55.00 25.00 H -25.00"/>
+<line x1="-55.00" y1="-25.00" x2="-55.00" y2="25.00" stroke="var(--accent, currentColor)" stroke-width="1.75"/>
+<polygon points="-40.00,-15.70 -34.80,-10.50 -40.00,-5.30 -45.20,-10.50" fill="var(--accent, currentColor)"/>
+<text x="-40.00" y="10.0" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="11.2" font-weight="700" text-anchor="middle" dominant-baseline="central">B</text>
+</g>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--background, transparent)" stroke="none"/>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6"/>
+<text x="0" y="0.6" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="17.0" font-weight="650" text-anchor="middle" dominant-baseline="central">H</text>
+</g>
+<g class="msn-node" data-name="ad" data-path="payment.ad" data-family="concrete" data-kind="adapter" transform="translate(594.00 364.75)">
+<title>payment.ad (concrete · adapter)</title>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--background, transparent)" stroke="none"/>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6"/>
+<text x="0" y="0.6" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="17.0" font-weight="650" text-anchor="middle" dominant-baseline="central">A</text>
+</g>
+<g class="msn-pin" data-name="in" data-path="auth.in" data-family="pin" data-role="input">
+<title>auth.in (input IO pin)</title>
+<circle cx="128.00" cy="162.75" r="9.50" fill="var(--accent, currentColor)" stroke="var(--accent, currentColor)" stroke-width="1.3"/>
+<text x="128.00" y="163.05" fill="var(--background, transparent)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="8.0" font-weight="750" letter-spacing="-0.03em" text-anchor="middle" dominant-baseline="central">IO</text>
+</g>
+<g class="msn-pin" data-name="out" data-path="auth.out" data-family="pin" data-role="output">
+<title>auth.out (output IO pin)</title>
+<circle cx="416.00" cy="162.75" r="9.50" fill="var(--accent, currentColor)" stroke="var(--accent, currentColor)" stroke-width="1.3"/>
+<text x="416.00" y="163.05" fill="var(--background, transparent)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="8.0" font-weight="750" letter-spacing="-0.03em" text-anchor="middle" dominant-baseline="central">IO</text>
+</g>
+<g class="msn-pin" data-name="in" data-path="booking.in" data-family="pin" data-role="input">
+<title>booking.in (input IO pin)</title>
+<circle cx="488.00" cy="162.75" r="9.50" fill="var(--accent, currentColor)" stroke="var(--accent, currentColor)" stroke-width="1.3"/>
+<text x="488.00" y="163.05" fill="var(--background, transparent)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="8.0" font-weight="750" letter-spacing="-0.03em" text-anchor="middle" dominant-baseline="central">IO</text>
+</g>
+<g class="msn-pin" data-name="out" data-path="booking.out" data-family="pin" data-role="output">
+<title>booking.out (output IO pin)</title>
+<circle cx="776.00" cy="162.75" r="9.50" fill="var(--accent, currentColor)" stroke="var(--accent, currentColor)" stroke-width="1.3"/>
+<text x="776.00" y="163.05" fill="var(--background, transparent)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="8.0" font-weight="750" letter-spacing="-0.03em" text-anchor="middle" dominant-baseline="central">IO</text>
+</g>
+<g class="msn-pin" data-name="in" data-path="payment.in" data-family="pin" data-role="input">
+<title>payment.in (input IO pin)</title>
+<circle cx="128.00" cy="364.75" r="9.50" fill="var(--accent, currentColor)" stroke="var(--accent, currentColor)" stroke-width="1.3"/>
+<text x="128.00" y="365.05" fill="var(--background, transparent)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="8.0" font-weight="750" letter-spacing="-0.03em" text-anchor="middle" dominant-baseline="central">IO</text>
+</g>
+<g class="msn-pin" data-name="out" data-path="payment.out" data-family="pin" data-role="output">
+<title>payment.out (output IO pin)</title>
+<circle cx="776.00" cy="364.75" r="9.50" fill="var(--accent, currentColor)" stroke="var(--accent, currentColor)" stroke-width="1.3"/>
+<text x="776.00" y="365.05" fill="var(--background, transparent)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="8.0" font-weight="750" letter-spacing="-0.03em" text-anchor="middle" dominant-baseline="central">IO</text>
+</g>
+<g class="msn-pin" data-name="ingress" data-path="ingress" data-family="pin" data-role="input">
+<title>ingress (input IO pin)</title>
+<path fill="none" stroke="var(--accent, currentColor)" stroke-width="1.90" d="M 13.00 162.75 L 34.75 162.75"/>
+<polygon fill="var(--accent, currentColor)" points="40.00,162.75 31.93,166.38 34.19,162.75 31.93,159.12"/>
+<circle cx="52.00" cy="162.75" r="11.00" fill="var(--accent, currentColor)" stroke="var(--accent, currentColor)" stroke-width="1.3"/>
+<text x="52.00" y="163.05" fill="var(--background, transparent)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="9.2" font-weight="750" letter-spacing="-0.03em" text-anchor="middle" dominant-baseline="central">IO</text>
+</g>
+<g class="msn-pin" data-name="egress" data-path="egress" data-family="pin" data-role="output">
+<title>egress (output IO pin)</title>
+<path fill="none" stroke="var(--accent, currentColor)" stroke-width="1.90" d="M 864.00 364.75 L 885.75 364.75"/>
+<polygon fill="var(--accent, currentColor)" points="891.00,364.75 882.92,368.38 885.19,364.75 882.92,361.12"/>
+<circle cx="852.00" cy="364.75" r="11.00" fill="var(--accent, currentColor)" stroke="var(--accent, currentColor)" stroke-width="1.3"/>
+<text x="852.00" y="365.05" fill="var(--background, transparent)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="9.2" font-weight="750" letter-spacing="-0.03em" text-anchor="middle" dominant-baseline="central">IO</text>
+</g>
+<g class="msn-grid-header" data-name="application">
+<text x="452.00" y="43.50" fill="var(--accent, currentColor)" stroke="var(--background, transparent)" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="12.5" font-weight="650" letter-spacing="0.06em" text-anchor="middle">SHIP · APPLICATION</text>
+</g>
+<g class="msn-grid-header" data-name="auth">
+<text x="272.00" y="103.50" fill="var(--accent, currentColor)" stroke="var(--background, transparent)" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="11.0" font-weight="650" letter-spacing="0.06em" text-anchor="middle">AUTH</text>
+</g>
+<g class="msn-grid-header" data-name="booking">
+<text x="632.00" y="103.50" fill="var(--accent, currentColor)" stroke="var(--background, transparent)" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="11.0" font-weight="650" letter-spacing="0.06em" text-anchor="middle">BOOKING</text>
+</g>
+<g class="msn-grid-header" data-name="payment">
+<text x="452.00" y="305.50" fill="var(--accent, currentColor)" stroke="var(--background, transparent)" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="11.0" font-weight="650" letter-spacing="0.06em" text-anchor="middle">PAYMENT</text>
+</g>
+</svg>

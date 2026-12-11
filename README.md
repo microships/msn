@@ -1,17 +1,17 @@
 # Microship Schematic Notation
 
-**MSN 0.4.0 · Public beta · ICF + GSF** — reference implementation: [msn-engine v0.4.0](https://github.com/microships/msn-engine/tree/v0.4.0).
+**MSN 1.0.0 · Structural Consolidation**. Reference implementation `v1.0.0`. [MSN Engine](https://github.com/microships/msn-engine).
 
-MSN is a declarative language for designing software as circuitry. Its [specification](msd/intro.md) describes functional nodes (Interface, Concrete, Flow Control), communication edges, structural areas (Grid, Ship, Family), IO pins, semantic annotations, wrappers, composite and atomic-sized micro-composite geometry, fractal scales, packet channels, capacity analysis and validation.
+MSN is a declarative language for designing software as circuitry. This edition defines the 35 standard semantic subkinds and their letters and vector symbols. It retains ICF functional nodes, GSF structural areas, Ship pins, wrappers, composites, fractal scales, packet channels, and capacity analysis. [Specification](msd/intro.md).
 
 MSP 0.1.1 remains the historical protocol baseline; the new ontology is documented here against the released engine, pending separate MSP formalization.
 
 ## Build
 
-From the sibling `msn-engine` checkout at v0.4.0, build the WASM catalog:
+Build the exact `v1.0.0` WASM engine from the sibling `msn-engine` checkout:
 
 ```sh
-node scripts/build-versions.mjs
+make wasm
 ```
 
 Then in this repository:
@@ -21,7 +21,7 @@ node scripts/render-assets.mjs
 node scripts/build-versions.mjs
 ```
 
-The figure generator requires the exact engine version and produces inherited-palette SVGs in `msd/assets/`. Commit the regenerated figures with the specification before tagging the documentation edition. The version builder compiles the current edition and existing local documentation tags with [MSD](https://github.com/microships/msd) into `msd/dist/` and `msd/dist/versions/`. HTML/PDF build outputs are ignored by Git.
+The figure generator uses schematic blocks from the specification and the Booking and ontology laboratory sources from the corresponding edition in the sibling `msn-examples` checkout. Set `MSN_ENGINE_DIST` or `MSN_EXAMPLES_DIR` to override those paths. It produces inherited-palette SVGs in `msd/assets/`. Commit the regenerated figures with the specification before tagging the documentation edition. The version builder compiles the current edition and existing local documentation tags into `msd/dist/` and `msd/dist/versions/`. HTML/PDF build outputs are ignored by Git. [MSD](https://github.com/microships/msd).
 
 The documentation catalog is independent of engine tags. Fetch tags before building; historical documentation tags are immutable. The v0.3.0 engine exists but does not currently have a matching published MSN documentation edition.
 

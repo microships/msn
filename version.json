@@ -1,6 +1,6 @@
 {
-  "version": "0.4.0",
-  "label": "MSN 0.4.0 · ICF + GSF",
+  "version": "1.0.0",
+  "label": "MSN 1.0.0 · Structural Consolidation",
   "msp": "0.1.1",
-  "mspStatus": "Historical baseline; v0.4.0 ontology pending separate MSP formalization"
+  "mspStatus": "Historical baseline. The ICF and GSF ontologies are defined by this MSN edition."
 }

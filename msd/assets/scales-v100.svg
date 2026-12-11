@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 696 272" width="696" height="272" role="img" aria-label="scaleLab" data-engine-version="1.0.0" data-routing="rounded" data-board="pcb" style="display:block;margin:auto;max-width:100%;height:auto">
+<title>scaleLab</title>
+<defs>
+<pattern id="msn-dot-matrix" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="0.85" fill="var(--border, currentColor)" fill-opacity="0.45"/></pattern>
+</defs>
+<rect x="0.00" y="0.00" width="696.00" height="272.00" rx="14" fill="var(--background, transparent)" stroke="none"/>
+<rect x="0" y="0" width="696" height="272" rx="14" fill="url(#msn-dot-matrix)" aria-hidden="true"/>
+<g fill="none" stroke="var(--border, currentColor)" aria-hidden="true">
+<rect x="1.5" y="1.5" width="693.0" height="269.0" rx="13" stroke-opacity="0.55" stroke-width="1"/>
+<circle cx="11.0" cy="11.0" r="2.6" stroke="var(--accent, currentColor)" stroke-opacity="0.55" stroke-width="1"/>
+<circle cx="11.0" cy="11.0" r="0.9" fill="var(--accent, currentColor)" fill-opacity="0.7" stroke="none"/>
+<circle cx="685.0" cy="11.0" r="2.6" stroke="var(--accent, currentColor)" stroke-opacity="0.55" stroke-width="1"/>
+<circle cx="685.0" cy="11.0" r="0.9" fill="var(--accent, currentColor)" fill-opacity="0.7" stroke="none"/>
+<circle cx="11.0" cy="261.0" r="2.6" stroke="var(--accent, currentColor)" stroke-opacity="0.55" stroke-width="1"/>
+<circle cx="11.0" cy="261.0" r="0.9" fill="var(--accent, currentColor)" fill-opacity="0.7" stroke="none"/>
+<circle cx="685.0" cy="261.0" r="2.6" stroke="var(--accent, currentColor)" stroke-opacity="0.55" stroke-width="1"/>
+<circle cx="685.0" cy="261.0" r="0.9" fill="var(--accent, currentColor)" fill-opacity="0.7" stroke="none"/>
+</g>
+<g class="msn-grid msn-family" data-name="scaleLab" data-depth="0" data-shape="3x1" data-path="scaleLab" data-family="family">
+<rect x="22.00" y="22.00" width="652.00" height="228.00" rx="3" fill="var(--accent, currentColor)" fill-opacity="0.02" stroke="var(--accent, currentColor)" stroke-opacity="0.68" stroke-width="1.2" stroke-dasharray="6 4"/>
+<g class="msn-grid" data-name="expandBox" data-depth="1" data-shape="2x1" data-path="expandBox" data-family="grid">
+<rect x="402.00" y="68.00" width="244.00" height="154.00" rx="2" fill="var(--accent, currentColor)" fill-opacity="0.025" stroke="var(--accent, currentColor)" stroke-opacity="0.58" stroke-width="1.1"/>
+<g fill="none" stroke="var(--accent, currentColor)" stroke-opacity="0.52" stroke-width="1" aria-hidden="true">
+<path d="M 524.00 104.00 v 100.00"/>
+</g>
+</g>
+</g>
+<g class="msn-scale-group" data-name="isoBox" data-scale-mode="iso" data-scale="0.345133" data-world-scale="0.345133" transform="translate(50.00 101.17) scale(0.345133)">
+<g class="msn-grid" data-name="isoBox" data-depth="1" data-shape="4x2" data-path="isoBox" data-family="grid">
+<rect x="0.00" y="0.00" width="452.00" height="254.00" rx="2" fill="var(--accent, currentColor)" fill-opacity="0.025" stroke="var(--accent, currentColor)" stroke-opacity="0.58" stroke-width="1.1" vector-effect="non-scaling-stroke"/>
+<g fill="none" stroke="var(--accent, currentColor)" stroke-opacity="0.52" stroke-width="1" aria-hidden="true">
+<path d="M 122.00 36.00 v 200.00"/>
+<path d="M 226.00 36.00 v 200.00"/>
+<path d="M 330.00 36.00 v 200.00"/>
+<path d="M 18.00 136.00 h 416.00"/>
+</g>
+</g>
+<g class="msn-trace" data-from="isoBox.a" data-to="isoBox.b" data-kind="-&gt;" data-id="e0" data-state="unspecified">
+<title>isoBox.a -&gt; isoBox.b</title>
+<path fill="none" stroke="var(--text, currentColor)" stroke-width="1.90" stroke-linejoin="round" d="M 70.00 105.75 L 70.00 134.75 Q 70.00 144.75 80.00 144.75 L 380.02 144.75 Q 382.00 144.75 382.00 146.73 L 382.00 148.91"/>
+<circle cx="70.00" cy="105.75" r="2.30" fill="var(--text, currentColor)" stroke="var(--background, transparent)" stroke-width="1.00"/>
+<polygon fill="var(--text, currentColor)" points="382.00,155.75 377.73,146.25 382.00,148.91 386.27,146.25"/>
+</g>
+<g class="msn-node" data-name="a" data-path="isoBox.a" data-family="concrete" data-kind="handler" transform="translate(70.00 80.75)">
+<title>isoBox.a (concrete · handler)</title>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--background, transparent)" stroke="none"/>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6"/>
+<text x="0" y="0.6" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="17.0" font-weight="650" text-anchor="middle" dominant-baseline="central">H</text>
+</g>
+<g class="msn-node" data-name="b" data-path="isoBox.b" data-family="concrete" data-kind="service" transform="translate(382.00 180.75)">
+<title>isoBox.b (concrete · service)</title>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--background, transparent)" stroke="none"/>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6"/>
+<text x="0" y="0.6" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="17.0" font-weight="650" text-anchor="middle" dominant-baseline="central">S</text>
+</g>
+</g>
+<g class="msn-scale-group" data-name="anisoBox" data-scale-mode="aniso" data-scale="0.339207" data-world-scale="0.339207" transform="translate(226.00 68.00) scale(0.339207)">
+<g class="msn-grid" data-name="anisoBox" data-depth="1" data-shape="2x4" data-path="anisoBox" data-family="grid">
+<rect x="0.00" y="0.00" width="459.90" height="454.00" rx="2" fill="var(--accent, currentColor)" fill-opacity="0.025" stroke="var(--accent, currentColor)" stroke-opacity="0.58" stroke-width="1.1" vector-effect="non-scaling-stroke"/>
+<g fill="none" stroke="var(--accent, currentColor)" stroke-opacity="0.52" stroke-width="1" aria-hidden="true">
+<path d="M 229.95 36.00 v 400.00"/>
+<path d="M 18.00 136.00 h 423.90"/>
+<path d="M 18.00 236.00 h 423.90"/>
+<path d="M 18.00 336.00 h 423.90"/>
+</g>
+</g>
+<g class="msn-trace" data-from="anisoBox.a" data-to="anisoBox.b" data-kind="-&gt;" data-id="e1" data-state="unspecified">
+<title>anisoBox.a -&gt; anisoBox.b</title>
+<path fill="none" stroke="var(--text, currentColor)" stroke-width="1.90" stroke-linejoin="round" d="M 123.97 105.75 L 123.97 334.75 Q 123.97 344.75 133.97 344.75 L 333.94 344.75 Q 335.92 344.75 335.92 346.73 L 335.92 348.91"/>
+<circle cx="123.97" cy="105.75" r="2.30" fill="var(--text, currentColor)" stroke="var(--background, transparent)" stroke-width="1.00"/>
+<polygon fill="var(--text, currentColor)" points="335.92,355.75 331.65,346.25 335.92,348.91 340.20,346.25"/>
+</g>
+<g class="msn-node" data-name="a" data-path="anisoBox.a" data-family="concrete" data-kind="handler" transform="translate(123.97 80.75)">
+<title>anisoBox.a (concrete · handler)</title>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--background, transparent)" stroke="none"/>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6"/>
+<text x="0" y="0.6" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="17.0" font-weight="650" text-anchor="middle" dominant-baseline="central">H</text>
+</g>
+<g class="msn-node" data-name="b" data-path="anisoBox.b" data-family="concrete" data-kind="service" transform="translate(335.92 380.75)">
+<title>anisoBox.b (concrete · service)</title>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--background, transparent)" stroke="none"/>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6"/>
+<text x="0" y="0.6" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="17.0" font-weight="650" text-anchor="middle" dominant-baseline="central">S</text>
+</g>
+</g>
+<g class="msn-trace" data-from="expandBox.a" data-to="expandBox.b" data-kind="-&gt;" data-id="e2" data-state="unspecified">
+<title>expandBox.a -&gt; expandBox.b</title>
+<path fill="none" stroke="var(--text, currentColor)" stroke-width="1.90" stroke-linejoin="round" d="M 497.00 148.75 L 544.16 148.75"/>
+<circle cx="497.00" cy="148.75" r="2.30" fill="var(--text, currentColor)" stroke="var(--background, transparent)" stroke-width="1.00"/>
+<polygon fill="var(--text, currentColor)" points="551.00,148.75 541.50,153.03 544.16,148.75 541.50,144.47"/>
+</g>
+<g class="msn-trace" data-from="isoBox.b" data-to="anisoBox.a" data-kind="-&gt;" data-id="e3" data-state="unspecified">
+<title>isoBox.b -&gt; anisoBox.a</title>
+<path fill="none" stroke="var(--text, currentColor)" stroke-width="0.74" stroke-linejoin="round" d="M 181.84 154.92 L 181.84 118.63 Q 181.84 114.73 185.74 114.73 L 264.15 114.73 Q 268.05 114.73 268.05 110.82 L 268.05 106.27"/>
+<circle cx="181.84" cy="154.92" r="0.80" fill="var(--text, currentColor)" stroke="var(--background, transparent)" stroke-width="0.35"/>
+<polygon fill="var(--text, currentColor)" points="268.05,103.87 269.55,107.20 268.05,106.27 266.56,107.20"/>
+</g>
+<g class="msn-trace" data-from="anisoBox.b" data-to="expandBox.a" data-kind="-&gt;" data-id="e4" data-state="unspecified">
+<title>anisoBox.b -&gt; expandBox.a</title>
+<path fill="none" stroke="var(--text, currentColor)" stroke-width="0.74" stroke-linejoin="round" d="M 348.43 197.15 L 432.10 197.15 Q 436.00 197.15 436.00 193.25 L 436.00 150.73 Q 436.00 148.75 437.98 148.75 L 440.16 148.75"/>
+<circle cx="348.43" cy="197.15" r="0.80" fill="var(--text, currentColor)" stroke="var(--background, transparent)" stroke-width="0.35"/>
+<polygon fill="var(--text, currentColor)" points="447.00,148.75 437.50,153.03 440.16,148.75 437.50,144.47"/>
+</g>
+<g class="msn-node" data-name="a" data-path="expandBox.a" data-family="concrete" data-kind="handler" transform="translate(472.00 148.75)">
+<title>expandBox.a (concrete · handler)</title>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--background, transparent)" stroke="none"/>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6"/>
+<text x="0" y="0.6" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="17.0" font-weight="650" text-anchor="middle" dominant-baseline="central">H</text>
+</g>
+<g class="msn-node" data-name="b" data-path="expandBox.b" data-family="concrete" data-kind="service" transform="translate(576.00 148.75)">
+<title>expandBox.b (concrete · service)</title>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--background, transparent)" stroke="none"/>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6"/>
+<text x="0" y="0.6" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="17.0" font-weight="650" text-anchor="middle" dominant-baseline="central">S</text>
+</g>
+<g class="msn-grid-header" data-name="scaleLab">
+<text x="348.00" y="43.50" fill="var(--accent, currentColor)" stroke="var(--background, transparent)" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="11.0" font-weight="650" letter-spacing="0.06em" text-anchor="middle">SCALELAB</text>
+</g>
+<g class="msn-grid-header msn-scaled-header" data-name="isoBox">
+<text x="128.00" y="94.67" fill="var(--accent, currentColor)" stroke="var(--background, transparent)" stroke-width="3.5" paint-order="stroke" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="10.5" font-weight="650" letter-spacing="0.05em" text-anchor="middle">ISOBOX · 4×2</text>
+<text x="128.00" y="201.83" fill="var(--accent, currentColor)" fill-opacity="0.82" stroke="var(--background, transparent)" stroke-width="3" paint-order="stroke" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="9.5" font-weight="600" text-anchor="middle">ISO</text>
+</g>
+<g class="msn-grid-header msn-scaled-header" data-name="anisoBox">
+<text x="304.00" y="61.50" fill="var(--accent, currentColor)" stroke="var(--background, transparent)" stroke-width="3.5" paint-order="stroke" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="10.5" font-weight="650" letter-spacing="0.05em" text-anchor="middle">ANISOBOX · 2×4</text>
+<text x="304.00" y="235.00" fill="var(--accent, currentColor)" fill-opacity="0.82" stroke="var(--background, transparent)" stroke-width="3" paint-order="stroke" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="9.5" font-weight="600" text-anchor="middle">ANISO</text>
+</g>
+<g class="msn-grid-header" data-name="expandBox">
+<text x="524.00" y="89.50" fill="var(--accent, currentColor)" stroke="var(--background, transparent)" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="11.0" font-weight="650" letter-spacing="0.06em" text-anchor="middle">EXPANDBOX · 2×1</text>
+</g>
+</svg>

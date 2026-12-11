@@ -1,0 +1,566 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1336 1046" width="1336" height="1046" role="img" aria-label="ontologyLab" data-engine-version="1.0.0" data-routing="rounded" data-board="pcb" style="display:block;margin:auto;max-width:100%;height:auto">
+<title>ontologyLab</title>
+<defs>
+<pattern id="msn-dot-matrix" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="0.85" fill="var(--border, currentColor)" fill-opacity="0.45"/></pattern>
+</defs>
+<rect x="0.00" y="0.00" width="1336.00" height="1046.00" rx="14" fill="var(--background, transparent)" stroke="none"/>
+<rect x="0" y="0" width="1336" height="1046" rx="14" fill="url(#msn-dot-matrix)" aria-hidden="true"/>
+<g fill="none" stroke="var(--border, currentColor)" aria-hidden="true">
+<rect x="1.5" y="1.5" width="1333.0" height="1043.0" rx="13" stroke-opacity="0.55" stroke-width="1"/>
+<circle cx="11.0" cy="11.0" r="2.6" stroke="var(--accent, currentColor)" stroke-opacity="0.55" stroke-width="1"/>
+<circle cx="11.0" cy="11.0" r="0.9" fill="var(--accent, currentColor)" fill-opacity="0.7" stroke="none"/>
+<circle cx="1325.0" cy="11.0" r="2.6" stroke="var(--accent, currentColor)" stroke-opacity="0.55" stroke-width="1"/>
+<circle cx="1325.0" cy="11.0" r="0.9" fill="var(--accent, currentColor)" fill-opacity="0.7" stroke="none"/>
+<circle cx="11.0" cy="1035.0" r="2.6" stroke="var(--accent, currentColor)" stroke-opacity="0.55" stroke-width="1"/>
+<circle cx="11.0" cy="1035.0" r="0.9" fill="var(--accent, currentColor)" fill-opacity="0.7" stroke="none"/>
+<circle cx="1325.0" cy="1035.0" r="2.6" stroke="var(--accent, currentColor)" stroke-opacity="0.55" stroke-width="1"/>
+<circle cx="1325.0" cy="1035.0" r="0.9" fill="var(--accent, currentColor)" fill-opacity="0.7" stroke="none"/>
+</g>
+<g class="msn-grid msn-family" data-name="ontologyLab" data-depth="0" data-shape="2x2" data-path="ontologyLab" data-family="family">
+<rect x="22.00" y="22.00" width="1292.00" height="1002.00" rx="3" fill="var(--accent, currentColor)" fill-opacity="0.02" stroke="var(--accent, currentColor)" stroke-opacity="0.68" stroke-width="1.2" stroke-dasharray="6 4"/>
+<g class="msn-grid" data-name="interfaces" data-depth="1" data-shape="5x2" data-path="interfaces" data-family="grid">
+<rect x="50.00" y="68.00" width="556.00" height="454.00" rx="2" fill="var(--accent, currentColor)" fill-opacity="0.025" stroke="var(--accent, currentColor)" stroke-opacity="0.58" stroke-width="1.1"/>
+<g fill="none" stroke="var(--accent, currentColor)" stroke-opacity="0.52" stroke-width="1" aria-hidden="true">
+<path d="M 172.00 104.00 v 400.00"/>
+<path d="M 276.00 104.00 v 400.00"/>
+<path d="M 380.00 104.00 v 400.00"/>
+<path d="M 484.00 104.00 v 400.00"/>
+<path d="M 68.00 304.00 h 520.00"/>
+</g>
+</g>
+<g class="msn-grid" data-name="concretes" data-depth="1" data-shape="6x4" data-path="concretes" data-family="grid">
+<rect x="626.00" y="68.00" width="660.00" height="454.00" rx="2" fill="var(--accent, currentColor)" fill-opacity="0.025" stroke="var(--accent, currentColor)" stroke-opacity="0.58" stroke-width="1.1"/>
+<g fill="none" stroke="var(--accent, currentColor)" stroke-opacity="0.52" stroke-width="1" aria-hidden="true">
+<path d="M 748.00 104.00 v 400.00"/>
+<path d="M 852.00 104.00 v 400.00"/>
+<path d="M 956.00 104.00 v 400.00"/>
+<path d="M 1060.00 104.00 v 400.00"/>
+<path d="M 1164.00 104.00 v 400.00"/>
+<path d="M 644.00 204.00 h 624.00"/>
+<path d="M 644.00 304.00 h 624.00"/>
+<path d="M 644.00 404.00 h 624.00"/>
+</g>
+</g>
+<g class="msn-grid" data-name="controls" data-depth="1" data-shape="9x4" data-path="controls" data-family="grid">
+<rect x="50.00" y="542.00" width="1236.00" height="454.00" rx="2" fill="var(--accent, currentColor)" fill-opacity="0.025" stroke="var(--accent, currentColor)" stroke-opacity="0.58" stroke-width="1.1"/>
+<g fill="none" stroke="var(--accent, currentColor)" stroke-opacity="0.52" stroke-width="1" aria-hidden="true">
+<path d="M 201.33 578.00 v 400.00"/>
+<path d="M 334.67 578.00 v 400.00"/>
+<path d="M 468.00 578.00 v 400.00"/>
+<path d="M 601.33 578.00 v 400.00"/>
+<path d="M 734.67 578.00 v 400.00"/>
+<path d="M 868.00 578.00 v 400.00"/>
+<path d="M 1001.33 578.00 v 400.00"/>
+<path d="M 1134.67 578.00 v 400.00"/>
+<path d="M 68.00 678.00 h 1200.00"/>
+<path d="M 68.00 778.00 h 1200.00"/>
+<path d="M 68.00 878.00 h 1200.00"/>
+</g>
+</g>
+</g>
+<g class="msn-node" data-name="repository_letter" data-path="interfaces.repository_letter" data-family="interface" data-kind="repository" transform="translate(120.00 198.75)">
+<title>interfaces.repository_letter (interface · repository)</title>
+<circle r="25.0" fill="var(--background, transparent)" stroke="none"/>
+<circle r="25.0" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6"/>
+<text x="0" y="0.6" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="17.0" font-weight="650" text-anchor="middle" dominant-baseline="central">R</text>
+</g>
+<g class="msn-node" data-name="client_letter" data-path="interfaces.client_letter" data-family="interface" data-kind="client" transform="translate(224.00 198.75)">
+<title>interfaces.client_letter (interface · client)</title>
+<circle r="25.0" fill="var(--background, transparent)" stroke="none"/>
+<circle r="25.0" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6"/>
+<text x="0" y="0.6" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="17.0" font-weight="650" text-anchor="middle" dominant-baseline="central">C</text>
+</g>
+<g class="msn-node" data-name="command_letter" data-path="interfaces.command_letter" data-family="interface" data-kind="command" transform="translate(328.00 198.75)">
+<title>interfaces.command_letter (interface · command)</title>
+<circle r="25.0" fill="var(--background, transparent)" stroke="none"/>
+<circle r="25.0" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6"/>
+<text x="0" y="0.6" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="17.0" font-weight="650" text-anchor="middle" dominant-baseline="central">M</text>
+</g>
+<g class="msn-node" data-name="query_letter" data-path="interfaces.query_letter" data-family="interface" data-kind="query" transform="translate(432.00 198.75)">
+<title>interfaces.query_letter (interface · query)</title>
+<circle r="25.0" fill="var(--background, transparent)" stroke="none"/>
+<circle r="25.0" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6"/>
+<text x="0" y="0.6" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="17.0" font-weight="650" text-anchor="middle" dominant-baseline="central">Q</text>
+</g>
+<g class="msn-node" data-name="event_letter" data-path="interfaces.event_letter" data-family="interface" data-kind="event" transform="translate(536.00 198.75)">
+<title>interfaces.event_letter (interface · event)</title>
+<circle r="25.0" fill="var(--background, transparent)" stroke="none"/>
+<circle r="25.0" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6"/>
+<text x="0" y="0.6" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="17.0" font-weight="650" text-anchor="middle" dominant-baseline="central">E</text>
+</g>
+<g class="msn-node" data-name="repository_vector" data-path="interfaces.repository_vector" data-family="interface" data-kind="repository" transform="translate(120.00 398.75)">
+<title>interfaces.repository_vector (interface · repository)</title>
+<circle r="25.0" fill="var(--background, transparent)" stroke="none"/>
+<circle r="25.0" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6"/>
+<g class="msn-kind-symbol" data-symbol="repository" transform="translate(0.00 0.00) scale(1.190)" aria-hidden="true"><g fill="none" stroke="var(--text, currentColor)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="0" cy="-4.5" rx="6.5" ry="2.4"/><path d="M -6.5 -4.5 V 4.5 A 6.5 2.4 0 0 0 6.5 4.5 V -4.5 M -6.5 0 A 6.5 2.4 0 0 0 6.5 0"/></g></g>
+</g>
+<g class="msn-node" data-name="client_vector" data-path="interfaces.client_vector" data-family="interface" data-kind="client" transform="translate(224.00 398.75)">
+<title>interfaces.client_vector (interface · client)</title>
+<circle r="25.0" fill="var(--background, transparent)" stroke="none"/>
+<circle r="25.0" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6"/>
+<g class="msn-kind-symbol" data-symbol="client" transform="translate(0.00 0.00) scale(1.190)" aria-hidden="true"><g fill="none" stroke="var(--text, currentColor)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M -5.5 0 H 5.5 M 1.5 -4 L 5.5 0 L 1.5 4"/>
+<path d="M -5.5 -4.5 V 4.5" stroke-opacity="0.75"/>
+</g>
+</g>
+</g>
+<g class="msn-node" data-name="command_vector" data-path="interfaces.command_vector" data-family="interface" data-kind="command" transform="translate(328.00 398.75)">
+<title>interfaces.command_vector (interface · command)</title>
+<circle r="25.0" fill="var(--background, transparent)" stroke="none"/>
+<circle r="25.0" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6"/>
+<g class="msn-kind-symbol" data-symbol="command" transform="translate(0.00 0.00) scale(1.190)" aria-hidden="true"><path d="M -3.6 -5.5 L 5 0 L -3.6 5.5 Z" fill="none" stroke="var(--text, currentColor)" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"/>
+</g>
+</g>
+<g class="msn-node" data-name="query_vector" data-path="interfaces.query_vector" data-family="interface" data-kind="query" transform="translate(432.00 398.75)">
+<title>interfaces.query_vector (interface · query)</title>
+<circle r="25.0" fill="var(--background, transparent)" stroke="none"/>
+<circle r="25.0" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6"/>
+<g class="msn-kind-symbol" data-symbol="query" transform="translate(0.00 0.00) scale(1.190)" aria-hidden="true"><g fill="none" stroke="var(--text, currentColor)" stroke-width="1.55" stroke-linecap="round" aria-hidden="true">
+<circle cx="-1.5" cy="-1.5" r="4.6"/>
+<path d="M 2.1 2.1 L 6.2 6.2"/>
+</g>
+</g>
+</g>
+<g class="msn-node" data-name="event_vector" data-path="interfaces.event_vector" data-family="interface" data-kind="event" transform="translate(536.00 398.75)">
+<title>interfaces.event_vector (interface · event)</title>
+<circle r="25.0" fill="var(--background, transparent)" stroke="none"/>
+<circle r="25.0" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6"/>
+<g class="msn-kind-symbol" data-symbol="event" transform="translate(0.00 0.00) scale(1.190)" aria-hidden="true"><path d="M 1.2 -7.2 L -4.5 0.6 H 0.4 L -1.2 7.2 L 4.8 -0.8 H -0.2 Z" fill="none" stroke="var(--accent, currentColor)" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"/>
+</g>
+</g>
+<g class="msn-node" data-name="handler_letter" data-path="concretes.handler_letter" data-family="concrete" data-kind="handler" transform="translate(696.00 148.75)">
+<title>concretes.handler_letter (concrete · handler)</title>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--background, transparent)" stroke="none"/>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6"/>
+<text x="0" y="0.6" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="17.0" font-weight="650" text-anchor="middle" dominant-baseline="central">H</text>
+</g>
+<g class="msn-node" data-name="service_letter" data-path="concretes.service_letter" data-family="concrete" data-kind="service" transform="translate(800.00 148.75)">
+<title>concretes.service_letter (concrete · service)</title>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--background, transparent)" stroke="none"/>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6"/>
+<text x="0" y="0.6" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="17.0" font-weight="650" text-anchor="middle" dominant-baseline="central">S</text>
+</g>
+<g class="msn-node" data-name="rule_letter" data-path="concretes.rule_letter" data-family="concrete" data-kind="rule" transform="translate(904.00 148.75)">
+<title>concretes.rule_letter (concrete · rule)</title>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--background, transparent)" stroke="none"/>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6"/>
+<text x="0" y="0.6" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="17.0" font-weight="650" text-anchor="middle" dominant-baseline="central">R</text>
+</g>
+<g class="msn-node" data-name="adapter_letter" data-path="concretes.adapter_letter" data-family="concrete" data-kind="adapter" transform="translate(1008.00 148.75)">
+<title>concretes.adapter_letter (concrete · adapter)</title>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--background, transparent)" stroke="none"/>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6"/>
+<text x="0" y="0.6" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="17.0" font-weight="650" text-anchor="middle" dominant-baseline="central">A</text>
+</g>
+<g class="msn-node" data-name="factory_letter" data-path="concretes.factory_letter" data-family="concrete" data-kind="factory" transform="translate(1112.00 148.75)">
+<title>concretes.factory_letter (concrete · factory)</title>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--background, transparent)" stroke="none"/>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6"/>
+<text x="0" y="0.6" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="17.0" font-weight="650" text-anchor="middle" dominant-baseline="central">F</text>
+</g>
+<g class="msn-node" data-name="builder_letter" data-path="concretes.builder_letter" data-family="concrete" data-kind="builder" transform="translate(1216.00 148.75)">
+<title>concretes.builder_letter (concrete · builder)</title>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--background, transparent)" stroke="none"/>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6"/>
+<text x="0" y="0.6" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="17.0" font-weight="650" text-anchor="middle" dominant-baseline="central">B</text>
+</g>
+<g class="msn-node" data-name="handler_vector" data-path="concretes.handler_vector" data-family="concrete" data-kind="handler" transform="translate(696.00 248.75)">
+<title>concretes.handler_vector (concrete · handler)</title>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--background, transparent)" stroke="none"/>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6"/>
+<g class="msn-kind-symbol" data-symbol="handler" transform="translate(0.00 0.00) scale(1.190)" aria-hidden="true"><g fill="none" stroke="var(--text, currentColor)" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M -6.2 -5.2 H -2.2 V 5.2 H -6.2"/>
+<path d="M -1.5 0 H 6.2 M 3 -3.2 L 6.2 0 L 3 3.2"/>
+</g>
+</g>
+</g>
+<g class="msn-node" data-name="service_vector" data-path="concretes.service_vector" data-family="concrete" data-kind="service" transform="translate(800.00 248.75)">
+<title>concretes.service_vector (concrete · service)</title>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--background, transparent)" stroke="none"/>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6"/>
+<g class="msn-kind-symbol" data-symbol="service" transform="translate(0.00 0.00) scale(1.190)" aria-hidden="true"><g fill="none" stroke="var(--text, currentColor)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<rect x="-5" y="-5" width="10" height="10" rx="1.6"/>
+<rect x="-2" y="-2" width="4" height="4" rx="0.6" fill="var(--accent, currentColor)" stroke="none"/>
+</g>
+</g>
+</g>
+<g class="msn-node" data-name="rule_vector" data-path="concretes.rule_vector" data-family="concrete" data-kind="rule" transform="translate(904.00 248.75)">
+<title>concretes.rule_vector (concrete · rule)</title>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--background, transparent)" stroke="none"/>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6"/>
+<g class="msn-kind-symbol" data-symbol="rule" transform="translate(0.00 0.00) scale(1.190)" aria-hidden="true"><g fill="none" stroke="var(--text, currentColor)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M -6.5 0 H -1 L 2.5 -4.5 H 6.5 M -1 0 L 2.5 4.5 H 6.5"/>
+<circle cx="-6.5" cy="0" r="1.5" fill="var(--accent, currentColor)" stroke="none"/>
+</g>
+</g>
+</g>
+<g class="msn-node" data-name="adapter_vector" data-path="concretes.adapter_vector" data-family="concrete" data-kind="adapter" transform="translate(1008.00 248.75)">
+<title>concretes.adapter_vector (concrete · adapter)</title>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--background, transparent)" stroke="none"/>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6"/>
+<g class="msn-kind-symbol" data-symbol="adapter" transform="translate(0.00 0.00) scale(1.190)" aria-hidden="true"><g fill="none" stroke="var(--text, currentColor)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M -6 0 H -2 M -2 -4 V 4 M 2 -4 V 4 M 2 0 H 6"/></g></g>
+</g>
+<g class="msn-node" data-name="factory_vector" data-path="concretes.factory_vector" data-family="concrete" data-kind="factory" transform="translate(1112.00 248.75)">
+<title>concretes.factory_vector (concrete · factory)</title>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--background, transparent)" stroke="none"/>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6"/>
+<g class="msn-kind-symbol" data-symbol="factory" transform="translate(0.00 0.00) scale(1.190)" aria-hidden="true"><g fill="none" stroke="var(--text, currentColor)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M -4 4 V -4 H 4 M -4 0 H 2"/><circle cx="4" cy="3" r="1.4"/></g></g>
+</g>
+<g class="msn-node" data-name="builder_vector" data-path="concretes.builder_vector" data-family="concrete" data-kind="builder" transform="translate(1216.00 248.75)">
+<title>concretes.builder_vector (concrete · builder)</title>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--background, transparent)" stroke="none"/>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6"/>
+<g class="msn-kind-symbol" data-symbol="builder" transform="translate(0.00 0.00) scale(1.190)" aria-hidden="true"><g fill="none" stroke="var(--text, currentColor)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M -5 3.6 H 5 M -3.6 0 H 3.6 M -2.2 -3.6 H 2.2"/></g></g>
+</g>
+<g class="msn-node" data-name="mapper_letter" data-path="concretes.mapper_letter" data-family="concrete" data-kind="mapper" transform="translate(696.00 348.75)">
+<title>concretes.mapper_letter (concrete · mapper)</title>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--background, transparent)" stroke="none"/>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6"/>
+<text x="0" y="0.6" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="17.0" font-weight="650" text-anchor="middle" dominant-baseline="central">M</text>
+</g>
+<g class="msn-node" data-name="worker_letter" data-path="concretes.worker_letter" data-family="concrete" data-kind="worker" transform="translate(800.00 348.75)">
+<title>concretes.worker_letter (concrete · worker)</title>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--background, transparent)" stroke="none"/>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6"/>
+<text x="0" y="0.6" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="17.0" font-weight="650" text-anchor="middle" dominant-baseline="central">W</text>
+</g>
+<g class="msn-node" data-name="validator_letter" data-path="concretes.validator_letter" data-family="concrete" data-kind="validator" transform="translate(904.00 348.75)">
+<title>concretes.validator_letter (concrete · validator)</title>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--background, transparent)" stroke="none"/>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6"/>
+<text x="0" y="0.6" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="17.0" font-weight="650" text-anchor="middle" dominant-baseline="central">V</text>
+</g>
+<g class="msn-node" data-name="database_letter" data-path="concretes.database_letter" data-family="concrete" data-kind="database" transform="translate(1008.00 348.75)">
+<title>concretes.database_letter (concrete · database)</title>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--background, transparent)" stroke="none"/>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6"/>
+<text x="0" y="0.6" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="17.0" font-weight="650" text-anchor="middle" dominant-baseline="central">D</text>
+</g>
+<g class="msn-node" data-name="job_letter" data-path="concretes.job_letter" data-family="concrete" data-kind="job" transform="translate(1112.00 348.75)">
+<title>concretes.job_letter (concrete · job)</title>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--background, transparent)" stroke="none"/>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6"/>
+<text x="0" y="0.6" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="17.0" font-weight="650" text-anchor="middle" dominant-baseline="central">J</text>
+</g>
+<g class="msn-node" data-name="flow_letter" data-path="concretes.flow_letter" data-family="concrete" data-kind="flow" transform="translate(1216.00 348.75)">
+<title>concretes.flow_letter (concrete · flow)</title>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--background, transparent)" stroke="none"/>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6"/>
+<text x="0" y="0.6" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="17.0" font-weight="650" text-anchor="middle" dominant-baseline="central">O</text>
+</g>
+<g class="msn-node" data-name="mapper_vector" data-path="concretes.mapper_vector" data-family="concrete" data-kind="mapper" transform="translate(696.00 448.75)">
+<title>concretes.mapper_vector (concrete · mapper)</title>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--background, transparent)" stroke="none"/>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6"/>
+<g class="msn-kind-symbol" data-symbol="mapper" transform="translate(0.00 0.00) scale(1.190)" aria-hidden="true"><g fill="none" stroke="var(--text, currentColor)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M -5.5 -3 V 3 M -5.5 0 H 5.5 M 2.4 -3 L 5.5 0 L 2.4 3"/></g></g>
+</g>
+<g class="msn-node" data-name="worker_vector" data-path="concretes.worker_vector" data-family="concrete" data-kind="worker" transform="translate(800.00 448.75)">
+<title>concretes.worker_vector (concrete · worker)</title>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--background, transparent)" stroke="none"/>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6"/>
+<g class="msn-kind-symbol" data-symbol="worker" transform="translate(0.00 0.00) scale(1.190)" aria-hidden="true"><g fill="none" stroke="var(--text, currentColor)" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+<circle cx="0" cy="0" r="4.2"/>
+<path d="M 0 -7.2 V -5.4 M 0 5.4 V 7.2 M -7.2 0 H -5.4 M 5.4 0 H 7.2"/>
+</g>
+</g>
+</g>
+<g class="msn-node" data-name="validator_vector" data-path="concretes.validator_vector" data-family="concrete" data-kind="validator" transform="translate(904.00 448.75)">
+<title>concretes.validator_vector (concrete · validator)</title>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--background, transparent)" stroke="none"/>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6"/>
+<g class="msn-kind-symbol" data-symbol="validator" transform="translate(0.00 0.00) scale(1.190)" aria-hidden="true"><path d="M -6 0.4 L -1.8 4.8 L 6.4 -4.6" fill="none" stroke="var(--text, currentColor)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"/>
+</g>
+</g>
+<g class="msn-node" data-name="database_vector" data-path="concretes.database_vector" data-family="concrete" data-kind="database" transform="translate(1008.00 448.75)">
+<title>concretes.database_vector (concrete · database)</title>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--background, transparent)" stroke="none"/>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6"/>
+<g class="msn-kind-symbol" data-symbol="database" transform="translate(0.00 0.00) scale(1.190)" aria-hidden="true"><g fill="none" stroke="var(--text, currentColor)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="0" cy="-4.5" rx="6.5" ry="2.4"/><path d="M -6.5 -4.5 V 4.5 A 6.5 2.4 0 0 0 6.5 4.5 V -4.5 M -6.5 0 A 6.5 2.4 0 0 0 6.5 0"/></g></g>
+</g>
+<g class="msn-node" data-name="job_vector" data-path="concretes.job_vector" data-family="concrete" data-kind="job" transform="translate(1112.00 448.75)">
+<title>concretes.job_vector (concrete · job)</title>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--background, transparent)" stroke="none"/>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6"/>
+<g class="msn-kind-symbol" data-symbol="job" transform="translate(0.00 0.00) scale(1.190)" aria-hidden="true"><g fill="none" stroke="var(--text, currentColor)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="-5.5" y="-4.5" width="11" height="10" rx="1.3"/><path d="M -3 -6 V -3 M 3 -6 V -3 M -5.5 -0.8 H 5.5 M -2 2 H 2"/></g></g>
+</g>
+<g class="msn-node" data-name="flow_vector" data-path="concretes.flow_vector" data-family="concrete" data-kind="flow" transform="translate(1216.00 448.75)">
+<title>concretes.flow_vector (concrete · flow)</title>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--background, transparent)" stroke="none"/>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6"/>
+<g class="msn-kind-symbol" data-symbol="flow" transform="translate(0.00 0.00) scale(1.190)" aria-hidden="true"><g fill="none" stroke="var(--text, currentColor)" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="-6" cy="0" r="2"/>
+<path d="M -3.6 0 H 5.8 M 2.5 -3.3 L 6 0 L 2.5 3.3"/>
+</g>
+</g>
+</g>
+<g class="msn-node" data-name="timeout_letter" data-path="controls.timeout_letter" data-family="flow_control" data-kind="timeout" transform="translate(134.67 622.75)">
+<title>controls.timeout_letter (flow_control · timeout)</title>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--background, transparent)" stroke="none"/>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="0" y="0.6" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="17.0" font-weight="650" text-anchor="middle" dominant-baseline="central">T</text>
+</g>
+<g class="msn-node" data-name="retry_letter" data-path="controls.retry_letter" data-family="flow_control" data-kind="retry" transform="translate(268.00 622.75)">
+<title>controls.retry_letter (flow_control · retry)</title>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--background, transparent)" stroke="none"/>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="0" y="0.6" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="17.0" font-weight="650" text-anchor="middle" dominant-baseline="central">R</text>
+</g>
+<g class="msn-node" data-name="rate_limiter_letter" data-path="controls.rate_limiter_letter" data-family="flow_control" data-kind="rate_limiter" transform="translate(401.33 622.75)">
+<title>controls.rate_limiter_letter (flow_control · rate_limiter)</title>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--background, transparent)" stroke="none"/>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="0" y="0.6" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="17.0" font-weight="650" text-anchor="middle" dominant-baseline="central">L</text>
+</g>
+<g class="msn-node" data-name="circuit_breaker_letter" data-path="controls.circuit_breaker_letter" data-family="flow_control" data-kind="circuit_breaker" transform="translate(534.67 622.75)">
+<title>controls.circuit_breaker_letter (flow_control · circuit_breaker)</title>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--background, transparent)" stroke="none"/>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="0" y="0.6" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="17.0" font-weight="650" text-anchor="middle" dominant-baseline="central">B</text>
+</g>
+<g class="msn-node" data-name="lock_letter" data-path="controls.lock_letter" data-family="flow_control" data-kind="lock" transform="translate(668.00 622.75)">
+<title>controls.lock_letter (flow_control · lock)</title>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--background, transparent)" stroke="none"/>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="0" y="0.6" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="17.0" font-weight="650" text-anchor="middle" dominant-baseline="central">K</text>
+</g>
+<g class="msn-node" data-name="cache_letter" data-path="controls.cache_letter" data-family="flow_control" data-kind="cache" transform="translate(801.33 622.75)">
+<title>controls.cache_letter (flow_control · cache)</title>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--background, transparent)" stroke="none"/>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="0" y="0.6" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="17.0" font-weight="650" text-anchor="middle" dominant-baseline="central">C</text>
+</g>
+<g class="msn-node" data-name="dispatcher_letter" data-path="controls.dispatcher_letter" data-family="flow_control" data-kind="dispatcher" transform="translate(934.67 622.75)">
+<title>controls.dispatcher_letter (flow_control · dispatcher)</title>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--background, transparent)" stroke="none"/>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="0" y="0.6" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="17.0" font-weight="650" text-anchor="middle" dominant-baseline="central">D</text>
+</g>
+<g class="msn-node" data-name="router_letter" data-path="controls.router_letter" data-family="flow_control" data-kind="router" transform="translate(1068.00 622.75)">
+<title>controls.router_letter (flow_control · router)</title>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--background, transparent)" stroke="none"/>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="0" y="0.6" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="17.0" font-weight="650" text-anchor="middle" dominant-baseline="central">O</text>
+</g>
+<g class="msn-node" data-name="fanin_letter" data-path="controls.fanin_letter" data-family="flow_control" data-kind="fanin" transform="translate(1201.33 622.75)">
+<title>controls.fanin_letter (flow_control · fanin)</title>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--background, transparent)" stroke="none"/>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="0" y="0.6" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="17.0" font-weight="650" text-anchor="middle" dominant-baseline="central">I</text>
+</g>
+<g class="msn-node" data-name="timeout_vector" data-path="controls.timeout_vector" data-family="flow_control" data-kind="timeout" transform="translate(134.67 722.75)">
+<title>controls.timeout_vector (flow_control · timeout)</title>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--background, transparent)" stroke="none"/>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6" stroke-linejoin="round"/>
+<g class="msn-kind-symbol" data-symbol="timeout" transform="translate(0.00 0.00) scale(1.190)" aria-hidden="true"><g fill="none" stroke="var(--text, currentColor)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="0" cy="0" r="5.6"/>
+<path d="M 0 -3.2 V 0.4 L 2.8 2"/>
+</g>
+</g>
+</g>
+<g class="msn-node" data-name="retry_vector" data-path="controls.retry_vector" data-family="flow_control" data-kind="retry" transform="translate(268.00 722.75)">
+<title>controls.retry_vector (flow_control · retry)</title>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--background, transparent)" stroke="none"/>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6" stroke-linejoin="round"/>
+<g class="msn-kind-symbol" data-symbol="retry" transform="translate(0.00 0.00) scale(1.190)" aria-hidden="true"><g fill="none" stroke="var(--text, currentColor)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M 4.5 -2.2 A 5 5 0 1 0 4.8 2"/>
+<path d="M 2.2 -4.6 L 4.9 -2.2 L 2.2 -0.6"/>
+</g>
+</g>
+</g>
+<g class="msn-node" data-name="rate_limiter_vector" data-path="controls.rate_limiter_vector" data-family="flow_control" data-kind="rate_limiter" transform="translate(401.33 722.75)">
+<title>controls.rate_limiter_vector (flow_control · rate_limiter)</title>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--background, transparent)" stroke="none"/>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6" stroke-linejoin="round"/>
+<g class="msn-kind-symbol" data-symbol="rate_limiter" transform="translate(0.00 0.00) scale(1.190)" aria-hidden="true"><g fill="none" stroke="var(--text, currentColor)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M -5.2 3.8 V -0.4 M -1.8 3.8 V -3.2 M 1.8 3.8 V -5 M 5.2 3.8 V 1.2"/>
+<path d="M -6.2 -3.2 H 6.2" stroke="var(--accent, currentColor)" stroke-dasharray="1.8 1.8"/>
+</g>
+</g>
+</g>
+<g class="msn-node" data-name="circuit_breaker_vector" data-path="controls.circuit_breaker_vector" data-family="flow_control" data-kind="circuit_breaker" transform="translate(534.67 722.75)">
+<title>controls.circuit_breaker_vector (flow_control · circuit_breaker)</title>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--background, transparent)" stroke="none"/>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6" stroke-linejoin="round"/>
+<g class="msn-kind-symbol" data-symbol="circuit_breaker" transform="translate(0.00 0.00) scale(1.190)" aria-hidden="true"><g fill="none" stroke="var(--text, currentColor)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M -6.8 1.5 H -3.5 M 3.5 1.5 H 6.8"/>
+<path d="M -2.5 0.8 L 3.2 -3.8" stroke="var(--accent, currentColor)" stroke-width="1.7"/>
+<circle cx="-3.2" cy="1.5" r="1.4"/>
+<circle cx="3.2" cy="1.5" r="1.4"/>
+</g>
+</g>
+</g>
+<g class="msn-node" data-name="lock_vector" data-path="controls.lock_vector" data-family="flow_control" data-kind="lock" transform="translate(668.00 722.75)">
+<title>controls.lock_vector (flow_control · lock)</title>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--background, transparent)" stroke="none"/>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6" stroke-linejoin="round"/>
+<g class="msn-kind-symbol" data-symbol="lock" transform="translate(0.00 0.00) scale(1.190)" aria-hidden="true"><g fill="none" stroke="var(--text, currentColor)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<rect x="-4.4" y="-0.6" width="8.8" height="6.2" rx="1.2"/>
+<path d="M -2.6 -0.6 V -3.2 A 2.6 2.6 0 0 1 2.6 -3.2 V -0.6"/>
+</g>
+</g>
+</g>
+<g class="msn-node" data-name="cache_vector" data-path="controls.cache_vector" data-family="flow_control" data-kind="cache" transform="translate(801.33 722.75)">
+<title>controls.cache_vector (flow_control · cache)</title>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--background, transparent)" stroke="none"/>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6" stroke-linejoin="round"/>
+<g class="msn-kind-symbol" data-symbol="cache" transform="translate(0.00 0.00) scale(1.190)" aria-hidden="true"><g fill="none" stroke="var(--text, currentColor)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M -5 -3.4 H 5 M -5 0 H 5 M -5 3.4 H 5"/>
+</g>
+</g>
+</g>
+<g class="msn-node" data-name="dispatcher_vector" data-path="controls.dispatcher_vector" data-family="flow_control" data-kind="dispatcher" transform="translate(934.67 722.75)">
+<title>controls.dispatcher_vector (flow_control · dispatcher)</title>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--background, transparent)" stroke="none"/>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6" stroke-linejoin="round"/>
+<g class="msn-kind-symbol" data-symbol="dispatcher" transform="translate(0.00 0.00) scale(1.190)" aria-hidden="true"><g fill="none" stroke="var(--text, currentColor)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M -6 0 H -2 M -2 0 L 4 -5 M -2 0 L 4 5 M 1 -5 H 4 V -2 M 1 5 H 4 V 2"/><circle cx="-2" cy="0" r="1"/></g></g>
+</g>
+<g class="msn-node" data-name="router_vector" data-path="controls.router_vector" data-family="flow_control" data-kind="router" transform="translate(1068.00 722.75)">
+<title>controls.router_vector (flow_control · router)</title>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--background, transparent)" stroke="none"/>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6" stroke-linejoin="round"/>
+<g class="msn-kind-symbol" data-symbol="router" transform="translate(0.00 0.00) scale(1.190)" aria-hidden="true"><g fill="none" stroke="var(--text, currentColor)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M -6 0 H -2 L 4 -4 M -2 0 L 4 4" stroke-dasharray="12 3"/><circle cx="5" cy="-4" r="1"/><circle cx="5" cy="4" r="1"/></g></g>
+</g>
+<g class="msn-node" data-name="fanin_vector" data-path="controls.fanin_vector" data-family="flow_control" data-kind="fanin" transform="translate(1201.33 722.75)">
+<title>controls.fanin_vector (flow_control · fanin)</title>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--background, transparent)" stroke="none"/>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6" stroke-linejoin="round"/>
+<g class="msn-kind-symbol" data-symbol="fanin" transform="translate(0.00 0.00) scale(1.190)" aria-hidden="true"><g fill="none" stroke="var(--text, currentColor)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M -6 -5 L 0 0 M -6 0 H 6 M -6 5 L 0 0"/></g></g>
+</g>
+<g class="msn-node" data-name="fanout_letter" data-path="controls.fanout_letter" data-family="flow_control" data-kind="fanout" transform="translate(134.67 822.75)">
+<title>controls.fanout_letter (flow_control · fanout)</title>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--background, transparent)" stroke="none"/>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="0" y="0.6" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="17.0" font-weight="650" text-anchor="middle" dominant-baseline="central">F</text>
+</g>
+<g class="msn-node" data-name="transaction_letter" data-path="controls.transaction_letter" data-family="flow_control" data-kind="transaction" transform="translate(268.00 822.75)">
+<title>controls.transaction_letter (flow_control · transaction)</title>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--background, transparent)" stroke="none"/>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="0" y="0.6" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="17.0" font-weight="650" text-anchor="middle" dominant-baseline="central">X</text>
+</g>
+<g class="msn-node" data-name="auth_letter" data-path="controls.auth_letter" data-family="flow_control" data-kind="auth" transform="translate(401.33 822.75)">
+<title>controls.auth_letter (flow_control · auth)</title>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--background, transparent)" stroke="none"/>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="0" y="0.6" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="17.0" font-weight="650" text-anchor="middle" dominant-baseline="central">A</text>
+</g>
+<g class="msn-node" data-name="semaphore_letter" data-path="controls.semaphore_letter" data-family="flow_control" data-kind="semaphore" transform="translate(534.67 822.75)">
+<title>controls.semaphore_letter (flow_control · semaphore)</title>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--background, transparent)" stroke="none"/>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="0" y="0.6" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="17.0" font-weight="650" text-anchor="middle" dominant-baseline="central">S</text>
+</g>
+<g class="msn-node" data-name="idempotency_letter" data-path="controls.idempotency_letter" data-family="flow_control" data-kind="idempotency" transform="translate(668.00 822.75)">
+<title>controls.idempotency_letter (flow_control · idempotency)</title>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--background, transparent)" stroke="none"/>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="0" y="0.6" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="17.0" font-weight="650" text-anchor="middle" dominant-baseline="central">Y</text>
+</g>
+<g class="msn-node" data-name="bulkhead_letter" data-path="controls.bulkhead_letter" data-family="flow_control" data-kind="bulkhead" transform="translate(801.33 822.75)">
+<title>controls.bulkhead_letter (flow_control · bulkhead)</title>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--background, transparent)" stroke="none"/>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="0" y="0.6" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="17.0" font-weight="650" text-anchor="middle" dominant-baseline="central">H</text>
+</g>
+<g class="msn-node" data-name="recover_letter" data-path="controls.recover_letter" data-family="flow_control" data-kind="recover" transform="translate(934.67 822.75)">
+<title>controls.recover_letter (flow_control · recover)</title>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--background, transparent)" stroke="none"/>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="0" y="0.6" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="17.0" font-weight="650" text-anchor="middle" dominant-baseline="central">V</text>
+</g>
+<g class="msn-node" data-name="mux_letter" data-path="controls.mux_letter" data-family="flow_control" data-kind="mux" transform="translate(1068.00 822.75)">
+<title>controls.mux_letter (flow_control · mux)</title>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--background, transparent)" stroke="none"/>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="0" y="0.6" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="17.0" font-weight="650" text-anchor="middle" dominant-baseline="central">M</text>
+</g>
+<g class="msn-node" data-name="demux_letter" data-path="controls.demux_letter" data-family="flow_control" data-kind="demux" transform="translate(1201.33 822.75)">
+<title>controls.demux_letter (flow_control · demux)</title>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--background, transparent)" stroke="none"/>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="0" y="0.6" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="17.0" font-weight="650" text-anchor="middle" dominant-baseline="central">U</text>
+</g>
+<g class="msn-node" data-name="fanout_vector" data-path="controls.fanout_vector" data-family="flow_control" data-kind="fanout" transform="translate(134.67 922.75)">
+<title>controls.fanout_vector (flow_control · fanout)</title>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--background, transparent)" stroke="none"/>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6" stroke-linejoin="round"/>
+<g class="msn-kind-symbol" data-symbol="fanout" transform="translate(0.00 0.00) scale(1.190)" aria-hidden="true"><g fill="none" stroke="var(--text, currentColor)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M -6 0 H 6 M 0 0 L 6 -5 M 0 0 L 6 5"/></g></g>
+</g>
+<g class="msn-node" data-name="transaction_vector" data-path="controls.transaction_vector" data-family="flow_control" data-kind="transaction" transform="translate(268.00 922.75)">
+<title>controls.transaction_vector (flow_control · transaction)</title>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--background, transparent)" stroke="none"/>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6" stroke-linejoin="round"/>
+<g class="msn-kind-symbol" data-symbol="transaction" transform="translate(0.00 0.00) scale(1.190)" aria-hidden="true"><g fill="none" stroke="var(--text, currentColor)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M -5 -2.2 H 4.6 M 2.2 -4.6 L 4.8 -2.2 L 2.2 0.2"/>
+<path d="M 5 2.2 H -4.6 M -2.2 -0.2 L -4.8 2.2 L -2.2 4.6"/>
+</g>
+</g>
+</g>
+<g class="msn-node" data-name="auth_vector" data-path="controls.auth_vector" data-family="flow_control" data-kind="auth" transform="translate(401.33 922.75)">
+<title>controls.auth_vector (flow_control · auth)</title>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--background, transparent)" stroke="none"/>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6" stroke-linejoin="round"/>
+<g class="msn-kind-symbol" data-symbol="auth" transform="translate(0.00 0.00) scale(1.190)" aria-hidden="true"><g fill="none" stroke="var(--text, currentColor)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="-2.8" cy="0" r="2.8"/>
+<path d="M 0 0 H 6.2 M 3.8 0 V 2.6 M 6.2 0 V 2.2"/>
+</g>
+</g>
+</g>
+<g class="msn-node" data-name="semaphore_vector" data-path="controls.semaphore_vector" data-family="flow_control" data-kind="semaphore" transform="translate(534.67 922.75)">
+<title>controls.semaphore_vector (flow_control · semaphore)</title>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--background, transparent)" stroke="none"/>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6" stroke-linejoin="round"/>
+<g class="msn-kind-symbol" data-symbol="semaphore" transform="translate(0.00 0.00) scale(1.190)" aria-hidden="true"><g fill="none" stroke="var(--text, currentColor)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="-6" y="-4.5" width="12" height="9" rx="1.2"/><path d="M -3 0 H -2 M -0.5 0 H 0.5 M 2 0 H 3"/></g></g>
+</g>
+<g class="msn-node" data-name="idempotency_vector" data-path="controls.idempotency_vector" data-family="flow_control" data-kind="idempotency" transform="translate(668.00 922.75)">
+<title>controls.idempotency_vector (flow_control · idempotency)</title>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--background, transparent)" stroke="none"/>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6" stroke-linejoin="round"/>
+<g class="msn-kind-symbol" data-symbol="idempotency" transform="translate(0.00 0.00) scale(1.190)" aria-hidden="true"><g fill="none" stroke="var(--text, currentColor)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M -4.8 -2.2 H 4.8 M -4.8 2.2 H 4.8 M -1.2 -5.2 L 1.2 5.2" stroke-opacity="0.9"/>
+</g>
+</g>
+</g>
+<g class="msn-node" data-name="bulkhead_vector" data-path="controls.bulkhead_vector" data-family="flow_control" data-kind="bulkhead" transform="translate(801.33 922.75)">
+<title>controls.bulkhead_vector (flow_control · bulkhead)</title>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--background, transparent)" stroke="none"/>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6" stroke-linejoin="round"/>
+<g class="msn-kind-symbol" data-symbol="bulkhead" transform="translate(0.00 0.00) scale(1.190)" aria-hidden="true"><g fill="none" stroke="var(--text, currentColor)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M -5.2 -4.5 V 4.5 M 0 -5.5 V 5.5 M 5.2 -4.5 V 4.5"/>
+</g>
+</g>
+</g>
+<g class="msn-node" data-name="recover_vector" data-path="controls.recover_vector" data-family="flow_control" data-kind="recover" transform="translate(934.67 922.75)">
+<title>controls.recover_vector (flow_control · recover)</title>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--background, transparent)" stroke="none"/>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6" stroke-linejoin="round"/>
+<g class="msn-kind-symbol" data-symbol="recover" transform="translate(0.00 0.00) scale(1.190)" aria-hidden="true"><g fill="none" stroke="var(--text, currentColor)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M 0 -5.8 L 5 -3.4 V 1.2 C 5 4 2.6 5.6 0 6.4 C -2.6 5.6 -5 4 -5 1.2 V -3.4 Z"/>
+</g>
+</g>
+</g>
+<g class="msn-node" data-name="mux_vector" data-path="controls.mux_vector" data-family="flow_control" data-kind="mux" transform="translate(1068.00 922.75)">
+<title>controls.mux_vector (flow_control · mux)</title>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--background, transparent)" stroke="none"/>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6" stroke-linejoin="round"/>
+<g class="msn-kind-symbol" data-symbol="mux" transform="translate(0.00 0.00) scale(1.190)" aria-hidden="true"><g fill="none" stroke="var(--text, currentColor)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M -7 -4 H -4 M -7 0 H -4 M -7 4 H -4 M -4 -6 L 4 -3 V 3 L -4 6 Z M 4 0 H 7 M 0 4.5 V 7"/></g></g>
+</g>
+<g class="msn-node" data-name="demux_vector" data-path="controls.demux_vector" data-family="flow_control" data-kind="demux" transform="translate(1201.33 922.75)">
+<title>controls.demux_vector (flow_control · demux)</title>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--background, transparent)" stroke="none"/>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6" stroke-linejoin="round"/>
+<g class="msn-kind-symbol" data-symbol="demux" transform="translate(0.00 0.00) scale(1.190)" aria-hidden="true"><g fill="none" stroke="var(--text, currentColor)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M -7 0 H -4 M -4 -3 L 4 -6 V 6 L -4 3 Z M 4 -4 H 7 M 4 0 H 7 M 4 4 H 7 M 0 4.5 V 7"/></g></g>
+</g>
+<g class="msn-grid-header" data-name="ontologyLab">
+<text x="668.00" y="43.50" fill="var(--accent, currentColor)" stroke="var(--background, transparent)" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="11.0" font-weight="650" letter-spacing="0.06em" text-anchor="middle">ONTOLOGYLAB</text>
+</g>
+<g class="msn-grid-header" data-name="interfaces">
+<text x="328.00" y="89.50" fill="var(--accent, currentColor)" stroke="var(--background, transparent)" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="11.0" font-weight="650" letter-spacing="0.06em" text-anchor="middle">Interface · Letters / Symbols</text>
+</g>
+<g class="msn-grid-header" data-name="concretes">
+<text x="956.00" y="89.50" fill="var(--accent, currentColor)" stroke="var(--background, transparent)" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="11.0" font-weight="650" letter-spacing="0.06em" text-anchor="middle">Concrete · Letters / Symbols</text>
+</g>
+<g class="msn-grid-header" data-name="controls">
+<text x="668.00" y="563.50" fill="var(--accent, currentColor)" stroke="var(--background, transparent)" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="11.0" font-weight="650" letter-spacing="0.06em" text-anchor="middle">Flow Control · Letters / Symbols</text>
+</g>
+</svg>
