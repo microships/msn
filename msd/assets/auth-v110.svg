@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 770 294" width="770" height="294" role="img" aria-label="auth" data-engine-version="1.1.0" data-routing="rounded" data-board="pcb" style="display:block;margin:auto;max-width:100%;height:auto">
+<title>auth</title>
+<defs>
+<pattern id="msn-dot-matrix" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="0.85" fill="var(--border, currentColor)" fill-opacity="0.45"/></pattern>
+</defs>
+<rect x="0.00" y="0.00" width="770.00" height="294.00" rx="14" fill="var(--background, transparent)" stroke="none"/>
+<rect x="0" y="0" width="770" height="294" rx="14" fill="url(#msn-dot-matrix)" aria-hidden="true"/>
+<g fill="none" stroke="var(--border, currentColor)" aria-hidden="true">
+<rect x="1.5" y="1.5" width="767.0" height="291.0" rx="13" stroke-opacity="0.55" stroke-width="1"/>
+<circle cx="11.0" cy="11.0" r="2.6" stroke="var(--accent, currentColor)" stroke-opacity="0.55" stroke-width="1"/>
+<circle cx="11.0" cy="11.0" r="0.9" fill="var(--accent, currentColor)" fill-opacity="0.7" stroke="none"/>
+<circle cx="759.0" cy="11.0" r="2.6" stroke="var(--accent, currentColor)" stroke-opacity="0.55" stroke-width="1"/>
+<circle cx="759.0" cy="11.0" r="0.9" fill="var(--accent, currentColor)" fill-opacity="0.7" stroke="none"/>
+<circle cx="11.0" cy="283.0" r="2.6" stroke="var(--accent, currentColor)" stroke-opacity="0.55" stroke-width="1"/>
+<circle cx="11.0" cy="283.0" r="0.9" fill="var(--accent, currentColor)" fill-opacity="0.7" stroke="none"/>
+<circle cx="759.0" cy="283.0" r="2.6" stroke="var(--accent, currentColor)" stroke-opacity="0.55" stroke-width="1"/>
+<circle cx="759.0" cy="283.0" r="0.9" fill="var(--accent, currentColor)" fill-opacity="0.7" stroke="none"/>
+</g>
+<g class="msn-grid msn-ship" data-name="auth" data-depth="0" data-shape="2x1" data-path="auth" data-family="ship">
+<rect x="52.00" y="22.00" width="666.00" height="250.00" rx="4" fill="var(--background, transparent)" fill-opacity="0.92" stroke="none"/>
+<rect x="52.00" y="22.00" width="666.00" height="250.00" rx="4" fill="var(--accent, currentColor)" fill-opacity="0.03" stroke="var(--accent, currentColor)" stroke-width="1.8"/>
+<g class="msn-grid msn-family" data-name="core" data-depth="1" data-shape="1x1" data-path="core" data-family="family">
+<rect x="102.00" y="68.00" width="194.00" height="176.00" rx="3" fill="var(--accent, currentColor)" fill-opacity="0.02" stroke="var(--accent, currentColor)" stroke-opacity="0.68" stroke-width="1.2" stroke-dasharray="6 4"/>
+</g>
+<g class="msn-grid msn-family" data-name="persistence" data-depth="1" data-shape="2x1" data-path="persistence" data-family="family">
+<rect x="316.00" y="68.00" width="352.00" height="176.00" rx="3" fill="var(--accent, currentColor)" fill-opacity="0.02" stroke="var(--accent, currentColor)" stroke-opacity="0.68" stroke-width="1.2" stroke-dasharray="6 4"/>
+</g>
+</g>
+<g class="msn-trace" data-from="persistence.repository" data-to="persistence.adapter" data-kind="-&gt;" data-id="e0" data-state="unspecified">
+<title>persistence.repository -&gt; persistence.adapter</title>
+<path fill="none" stroke="var(--text, currentColor)" stroke-width="1.90" stroke-linejoin="round" d="M 443.00 159.75 L 534.16 159.75"/>
+<circle cx="443.00" cy="159.75" r="2.30" fill="var(--text, currentColor)" stroke="var(--background, transparent)" stroke-width="1.00"/>
+<polygon fill="var(--text, currentColor)" points="541.00,159.75 531.50,164.03 534.16,159.75 531.50,155.47"/>
+</g>
+<g class="msn-trace" data-from="login" data-to="core.timeout" data-kind="-&gt;" data-id="e1" data-state="unspecified">
+<title>login -&gt; core.timeout</title>
+<path fill="none" stroke="var(--text, currentColor)" stroke-width="1.90" stroke-linejoin="round" d="M 63.00 159.75 L 147.16 159.75"/>
+<circle cx="63.00" cy="159.75" r="2.30" fill="var(--text, currentColor)" stroke="var(--background, transparent)" stroke-width="1.00"/>
+<polygon fill="var(--text, currentColor)" points="154.00,159.75 144.50,164.03 147.16,159.75 144.50,155.47"/>
+</g>
+<g class="msn-trace" data-from="core.timeout" data-to="persistence.repository" data-kind="-&gt;" data-id="e2" data-state="spare" data-weight="+0.50">
+<title>core.timeout -&gt; persistence.repository · [fwd: τq(User), send=100 τ/s, recv=200 τ/s, w=+0.50, Δ=100, spare]</title>
+<path fill="none" stroke="var(--text, currentColor)" stroke-width="1.90" stroke-linejoin="round" d="M 244.00 159.75 L 376.16 159.75"/>
+<circle cx="244.00" cy="159.75" r="2.30" fill="var(--text, currentColor)" stroke="var(--background, transparent)" stroke-width="1.00"/>
+<polygon fill="var(--text, currentColor)" points="383.00,159.75 373.50,164.03 376.16,159.75 373.50,155.47"/>
+</g>
+<g class="msn-trace" data-from="persistence.adapter" data-to="database" data-kind="-&gt;" data-id="e3" data-state="unspecified">
+<title>persistence.adapter -&gt; database</title>
+<path fill="none" stroke="var(--text, currentColor)" stroke-width="1.90" stroke-linejoin="round" d="M 601.00 159.75 L 700.16 159.75"/>
+<circle cx="601.00" cy="159.75" r="2.30" fill="var(--text, currentColor)" stroke="var(--background, transparent)" stroke-width="1.00"/>
+<polygon fill="var(--text, currentColor)" points="707.00,159.75 697.50,164.03 700.16,159.75 697.50,155.47"/>
+</g>
+<g class="msn-node" data-name="timeout" data-path="core.timeout" data-family="flow_control" data-kind="timeout" data-effect="rx" data-entity="User" transform="translate(214.00 159.75)">
+<title>timeout[timeout] ⊃ handler[concrete:handler] · effect:rx · entity:User</title>
+<g class="msn-wrapper-rect" data-name="timeout" data-path="core.timeout" data-family="flow_control" data-kind="timeout" data-stack="left">
+<title>core.timeout (flow_control · timeout wrapper)</title>
+<rect x="-60.00" y="-30.00" width="30.00" height="60.00" fill="var(--background, transparent)" stroke="none"/>
+<rect x="-60.00" y="-30.00" width="30.00" height="60.00" fill="var(--accent, currentColor)" fill-opacity="0.095" stroke="none"/>
+<path fill="none" stroke="var(--accent, currentColor)" stroke-opacity="0.5" stroke-width="1.15" d="M -60.00 -30.00 H -30.00 M -60.00 30.00 H -30.00"/>
+<line x1="-60.00" y1="-30.00" x2="-60.00" y2="30.00" stroke="var(--accent, currentColor)" stroke-width="1.75"/>
+<polygon points="-45.00,-15.70 -39.80,-10.50 -45.00,-5.30 -50.20,-10.50" fill="var(--accent, currentColor)"/>
+<text x="-45.00" y="10.0" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="11.2" font-weight="700" text-anchor="middle" dominant-baseline="central">T</text>
+</g>
+<rect x="-30.0" y="-30.0" width="60.0" height="60.0" rx="2" fill="var(--background, transparent)" stroke="none"/>
+<rect x="-30.0" y="-30.0" width="60.0" height="60.0" rx="2" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6"/>
+<text x="0" y="0.6" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="18.5" font-weight="650" text-anchor="middle" dominant-baseline="central">H</text>
+<text x="25.0" y="-19.5" fill="var(--accent, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="9.2" font-weight="600" text-anchor="end">rx</text>
+<text x="25.0" y="24.5" fill="var(--accent, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="8.8" font-weight="550" text-anchor="end">User</text>
+</g>
+<g class="msn-node" data-name="repository" data-path="persistence.repository" data-family="interface" data-kind="repository" data-effect="rw" data-entity="User" transform="translate(413.00 159.75)">
+<title>persistence.repository (interface · repository) · effect:rw · entity:User</title>
+<circle r="30.0" fill="var(--background, transparent)" stroke="none"/>
+<circle r="30.0" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6"/>
+<text x="0" y="0.6" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="18.5" font-weight="650" text-anchor="middle" dominant-baseline="central">R</text>
+<text x="18.6" y="-16.8" fill="var(--accent, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="9.2" font-weight="600" text-anchor="end">rw</text>
+<text x="0.0" y="21.6" fill="var(--accent, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="8.8" font-weight="550" text-anchor="middle">User</text>
+</g>
+<g class="msn-node" data-name="adapter" data-path="persistence.adapter" data-family="concrete" data-kind="adapter" data-effect="rw" data-entity="User" transform="translate(571.00 159.75)">
+<title>persistence.adapter (concrete · adapter) · effect:rw · entity:User</title>
+<rect x="-30.0" y="-30.0" width="60.0" height="60.0" rx="2" fill="var(--background, transparent)" stroke="none"/>
+<rect x="-30.0" y="-30.0" width="60.0" height="60.0" rx="2" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6"/>
+<text x="0" y="0.6" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="18.5" font-weight="650" text-anchor="middle" dominant-baseline="central">A</text>
+<text x="25.0" y="-19.5" fill="var(--accent, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="9.2" font-weight="600" text-anchor="end">rw</text>
+<text x="25.0" y="24.5" fill="var(--accent, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="8.8" font-weight="550" text-anchor="end">User</text>
+</g>
+<g class="msn-pin" data-name="login" data-path="login" data-family="pin" data-role="input">
+<title>login (input IO pin)</title>
+<path fill="none" stroke="var(--accent, currentColor)" stroke-width="1.90" d="M 13.00 159.75 L 34.75 159.75"/>
+<polygon fill="var(--accent, currentColor)" points="40.00,159.75 31.93,163.38 34.19,159.75 31.93,156.12"/>
+<circle cx="52.00" cy="159.75" r="11.00" fill="var(--accent, currentColor)" stroke="var(--accent, currentColor)" stroke-width="1.3"/>
+<text x="52.00" y="160.05" fill="var(--background, transparent)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="9.2" font-weight="750" letter-spacing="-0.03em" text-anchor="middle" dominant-baseline="central">IO</text>
+</g>
+<g class="msn-pin" data-name="database" data-path="database" data-family="pin" data-role="output">
+<title>database (output IO pin)</title>
+<path fill="none" stroke="var(--accent, currentColor)" stroke-width="1.90" d="M 730.00 159.75 L 751.75 159.75"/>
+<polygon fill="var(--accent, currentColor)" points="757.00,159.75 748.92,163.38 751.19,159.75 748.92,156.12"/>
+<circle cx="718.00" cy="159.75" r="11.00" fill="var(--accent, currentColor)" stroke="var(--accent, currentColor)" stroke-width="1.3"/>
+<text x="718.00" y="160.05" fill="var(--background, transparent)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="9.2" font-weight="750" letter-spacing="-0.03em" text-anchor="middle" dominant-baseline="central">IO</text>
+</g>
+<g class="msn-grid-header" data-name="auth">
+<text x="385.00" y="43.50" fill="var(--accent, currentColor)" stroke="var(--background, transparent)" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="12.5" font-weight="650" letter-spacing="0.06em" text-anchor="middle">SHIP · AUTH</text>
+</g>
+<g class="msn-grid-header" data-name="core">
+<text x="199.00" y="89.50" fill="var(--accent, currentColor)" stroke="var(--background, transparent)" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="11.0" font-weight="650" letter-spacing="0.06em" text-anchor="middle">CORE</text>
+</g>
+<g class="msn-grid-header" data-name="persistence">
+<text x="492.00" y="89.50" fill="var(--accent, currentColor)" stroke="var(--background, transparent)" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="11.0" font-weight="650" letter-spacing="0.06em" text-anchor="middle">PERSISTENCE</text>
+</g>
+<g class="msn-trace-label msn-trace-minimal" data-from="core.timeout" data-to="persistence.repository" data-id="e2">
+<text x="316.50" y="146.25" fill="var(--text, currentColor)" stroke="var(--background, transparent)" stroke-width="3.6" paint-order="stroke" stroke-linejoin="round" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="13.50" font-weight="600" text-anchor="middle" dominant-baseline="central">τ<tspan baseline-shift="sub" font-size="8.50">qry</tspan></text>
+<text x="316.50" y="172.25" fill="var(--muted, currentColor)" stroke="var(--background, transparent)" stroke-width="3.4" paint-order="stroke" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="10.20" font-weight="600" text-anchor="middle" dominant-baseline="central">+0.50</text>
+</g>
+<text class="msn-rate-badge" data-role="send-rate" x="262.00" y="149.25" fill="var(--text, currentColor)" stroke="var(--background, transparent)" stroke-width="3.4" paint-order="stroke" stroke-linejoin="round" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="9.00" font-weight="600" text-anchor="middle" dominant-baseline="central">100</text>
+<text class="msn-rate-badge" data-role="recv-rate" x="365.00" y="149.25" fill="var(--text, currentColor)" stroke="var(--background, transparent)" stroke-width="3.4" paint-order="stroke" stroke-linejoin="round" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="9.00" font-weight="600" text-anchor="middle" dominant-baseline="central">200</text>
+</svg>

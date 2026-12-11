@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 554 342" width="554" height="342" role="img" aria-label="channels" data-engine-version="1.1.0" data-routing="rounded" data-board="pcb" style="display:block;margin:auto;max-width:100%;height:auto">
+<title>channels</title>
+<defs>
+<pattern id="msn-dot-matrix" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="0.85" fill="var(--border, currentColor)" fill-opacity="0.45"/></pattern>
+</defs>
+<rect x="0.00" y="0.00" width="554.00" height="342.00" rx="14" fill="var(--background, transparent)" stroke="none"/>
+<rect x="0" y="0" width="554" height="342" rx="14" fill="url(#msn-dot-matrix)" aria-hidden="true"/>
+<g fill="none" stroke="var(--border, currentColor)" aria-hidden="true">
+<rect x="1.5" y="1.5" width="551.0" height="339.0" rx="13" stroke-opacity="0.55" stroke-width="1"/>
+<circle cx="11.0" cy="11.0" r="2.6" stroke="var(--accent, currentColor)" stroke-opacity="0.55" stroke-width="1"/>
+<circle cx="11.0" cy="11.0" r="0.9" fill="var(--accent, currentColor)" fill-opacity="0.7" stroke="none"/>
+<circle cx="543.0" cy="11.0" r="2.6" stroke="var(--accent, currentColor)" stroke-opacity="0.55" stroke-width="1"/>
+<circle cx="543.0" cy="11.0" r="0.9" fill="var(--accent, currentColor)" fill-opacity="0.7" stroke="none"/>
+<circle cx="11.0" cy="331.0" r="2.6" stroke="var(--accent, currentColor)" stroke-opacity="0.55" stroke-width="1"/>
+<circle cx="11.0" cy="331.0" r="0.9" fill="var(--accent, currentColor)" fill-opacity="0.7" stroke="none"/>
+<circle cx="543.0" cy="331.0" r="2.6" stroke="var(--accent, currentColor)" stroke-opacity="0.55" stroke-width="1"/>
+<circle cx="543.0" cy="331.0" r="0.9" fill="var(--accent, currentColor)" fill-opacity="0.7" stroke="none"/>
+</g>
+<g class="msn-grid" data-name="channels" data-depth="0" data-shape="3x2" data-path="channels" data-family="grid">
+<rect x="22.00" y="22.00" width="510.00" height="298.00" rx="2" fill="var(--accent, currentColor)" fill-opacity="0.025" stroke="var(--accent, currentColor)" stroke-opacity="0.58" stroke-width="1.1"/>
+<g fill="none" stroke="var(--accent, currentColor)" stroke-opacity="0.52" stroke-width="1" aria-hidden="true">
+<path d="M 198.00 58.00 v 244.00"/>
+<path d="M 356.00 58.00 v 244.00"/>
+<path d="M 40.00 180.00 h 474.00"/>
+</g>
+</g>
+<g class="msn-trace" data-from="caller" data-to="booking" data-kind="-&gt;" data-id="e0" data-state="deficit" data-weight="-0.25">
+<title>caller -&gt; booking · [fwd: τc(Book), send=200 τ/s, recv=150 τ/s, w=-0.25, Δ=-50, deficit] [rev: τs(Booking), send=100 τ/s, recv=200 τ/s, w=+0.50, Δ=100, spare]</title>
+<path fill="none" stroke="var(--text, currentColor)" stroke-width="1.90" stroke-linejoin="round" d="M 144.00 113.75 L 245.16 113.75"/>
+<circle cx="144.00" cy="113.75" r="2.30" fill="var(--text, currentColor)" stroke="var(--background, transparent)" stroke-width="1.00"/>
+<polygon fill="var(--text, currentColor)" points="252.00,113.75 242.50,118.03 245.16,113.75 242.50,109.47"/>
+</g>
+<g class="msn-trace" data-from="booking" data-to="events" data-kind="..&gt;" data-id="e1" data-state="equilibrium" data-weight="0.00">
+<title>booking ..&gt; events · [fwd: τde(BookingCreated), send=100 τ/s, recv=100 τ/s, w=0.00, Δ=0, equilibrium]</title>
+<path fill="none" stroke="var(--muted, currentColor)" stroke-width="1.90" stroke-linejoin="round" stroke-dasharray="1 6" stroke-linecap="round" d="M 302.00 113.75 L 403.16 113.75"/>
+<circle cx="302.00" cy="113.75" r="2.30" fill="var(--muted, currentColor)" stroke="var(--background, transparent)" stroke-width="1.00"/>
+<polygon fill="var(--muted, currentColor)" points="410.00,113.75 400.50,118.03 403.16,113.75 400.50,109.47"/>
+</g>
+<g class="msn-trace" data-from="peer" data-to="dispatch" data-kind="--" data-id="e2" data-state="spare" data-weight="+0.33">
+<title>peer -- dispatch · [fwd: τq(Order), send=50 τ/s, recv=75 τ/s, w=+0.33, Δ=25, spare]</title>
+<path fill="none" stroke="var(--text, currentColor)" stroke-width="1.90" stroke-linejoin="round" d="M 144.00 235.75 L 252.00 235.75"/>
+<circle cx="144.00" cy="235.75" r="2.30" fill="var(--text, currentColor)" stroke="var(--background, transparent)" stroke-width="1.00"/>
+</g>
+<g class="msn-trace" data-from="dispatch" data-to="sink" data-kind=".." data-id="e3" data-state="blocked" data-weight="-1.00">
+<title>dispatch .. sink · [fwd: τm(Job), send=20 τ/s, recv=0 τ/s, w=-1.00, Δ=-20, blocked]</title>
+<path fill="none" stroke="var(--muted, currentColor)" stroke-width="1.90" stroke-linejoin="round" stroke-dasharray="1 6" stroke-linecap="round" d="M 302.00 235.75 L 410.00 235.75"/>
+<circle cx="302.00" cy="235.75" r="2.30" fill="var(--muted, currentColor)" stroke="var(--background, transparent)" stroke-width="1.00"/>
+</g>
+<g class="msn-node" data-name="caller" data-path="caller" data-family="concrete" data-kind="service" transform="translate(119.00 113.75)">
+<title>caller (concrete · service)</title>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--background, transparent)" stroke="none"/>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6"/>
+<text x="0" y="0.6" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="17.0" font-weight="650" text-anchor="middle" dominant-baseline="central">S</text>
+</g>
+<g class="msn-node" data-name="booking" data-path="booking" data-family="concrete" data-kind="handler" transform="translate(277.00 113.75)">
+<title>booking (concrete · handler) · cap=200 τ/s (alloc=150)</title>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--background, transparent)" stroke="none"/>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6"/>
+<text x="0" y="0.6" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="17.0" font-weight="650" text-anchor="middle" dominant-baseline="central">H</text>
+</g>
+<g class="msn-node" data-name="events" data-path="events" data-family="interface" data-kind="event" transform="translate(435.00 113.75)">
+<title>events (interface · event)</title>
+<circle r="25.0" fill="var(--background, transparent)" stroke="none"/>
+<circle r="25.0" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6"/>
+<text x="0" y="0.6" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="17.0" font-weight="650" text-anchor="middle" dominant-baseline="central">E</text>
+</g>
+<g class="msn-node" data-name="peer" data-path="peer" data-family="concrete" data-kind="service" transform="translate(119.00 235.75)">
+<title>peer (concrete · service)</title>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--background, transparent)" stroke="none"/>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6"/>
+<text x="0" y="0.6" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="17.0" font-weight="650" text-anchor="middle" dominant-baseline="central">S</text>
+</g>
+<g class="msn-node" data-name="dispatch" data-path="dispatch" data-family="flow_control" data-kind="dispatcher" transform="translate(277.00 235.75)">
+<title>dispatch (flow_control · dispatcher)</title>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--background, transparent)" stroke="none"/>
+<polygon points="0,-25.0 25.0,0 0,25.0 -25.0,0" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="0" y="0.6" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="17.0" font-weight="650" text-anchor="middle" dominant-baseline="central">D</text>
+</g>
+<g class="msn-node" data-name="sink" data-path="sink" data-family="concrete" data-kind="worker" transform="translate(435.00 235.75)">
+<title>sink (concrete · worker)</title>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--background, transparent)" stroke="none"/>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6"/>
+<text x="0" y="0.6" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="17.0" font-weight="650" text-anchor="middle" dominant-baseline="central">W</text>
+</g>
+<g class="msn-grid-header" data-name="channels">
+<text x="277.00" y="43.50" fill="var(--accent, currentColor)" stroke="var(--background, transparent)" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="11.0" font-weight="650" letter-spacing="0.06em" text-anchor="middle">CHANNELS · 3×2</text>
+</g>
+<g class="msn-trace-label msn-trace-minimal" data-from="caller" data-to="booking" data-id="e0">
+<text x="198.00" y="102.75" fill="var(--text, currentColor)" stroke="var(--background, transparent)" stroke-width="3.6" paint-order="stroke" stroke-linejoin="round" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="13.50" font-weight="600" text-anchor="middle" dominant-baseline="central"><tspan font-size="10.00">→ </tspan>τ<tspan baseline-shift="sub" font-size="8.50">cmd</tspan><tspan font-size="9.80"> −0.25</tspan></text>
+<text x="198.00" y="125.75" fill="var(--text, currentColor)" stroke="var(--background, transparent)" stroke-width="3.6" paint-order="stroke" stroke-linejoin="round" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="13.50" font-weight="600" text-anchor="middle" dominant-baseline="central"><tspan font-size="10.00">← </tspan>τ<tspan baseline-shift="sub" font-size="8.50">res</tspan><tspan font-size="9.80"> +0.50</tspan></text>
+</g>
+<text class="msn-rate-badge" data-role="send-rate" x="162.00" y="103.25" fill="var(--text, currentColor)" stroke="var(--background, transparent)" stroke-width="3.4" paint-order="stroke" stroke-linejoin="round" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="9.00" font-weight="600" text-anchor="middle" dominant-baseline="central">200</text>
+<text class="msn-rate-badge" data-role="recv-rate" x="234.00" y="103.25" fill="var(--text, currentColor)" stroke="var(--background, transparent)" stroke-width="3.4" paint-order="stroke" stroke-linejoin="round" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="9.00" font-weight="600" text-anchor="middle" dominant-baseline="central">150</text>
+<g class="msn-trace-label msn-trace-minimal" data-from="booking" data-to="events" data-id="e1">
+<text x="356.00" y="100.25" fill="var(--text, currentColor)" stroke="var(--background, transparent)" stroke-width="3.6" paint-order="stroke" stroke-linejoin="round" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="13.50" font-weight="600" text-anchor="middle" dominant-baseline="central">τ<tspan baseline-shift="sub" font-size="8.50">de</tspan></text>
+<text x="356.00" y="126.25" fill="var(--muted, currentColor)" stroke="var(--background, transparent)" stroke-width="3.4" paint-order="stroke" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="10.20" font-weight="600" text-anchor="middle" dominant-baseline="central">0.00</text>
+</g>
+<text class="msn-rate-badge" data-role="send-rate" x="320.00" y="103.25" fill="var(--text, currentColor)" stroke="var(--background, transparent)" stroke-width="3.4" paint-order="stroke" stroke-linejoin="round" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="9.00" font-weight="600" text-anchor="middle" dominant-baseline="central">100</text>
+<text class="msn-rate-badge" data-role="recv-rate" x="392.00" y="103.25" fill="var(--text, currentColor)" stroke="var(--background, transparent)" stroke-width="3.4" paint-order="stroke" stroke-linejoin="round" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="9.00" font-weight="600" text-anchor="middle" dominant-baseline="central">100</text>
+<g class="msn-trace-label msn-trace-minimal" data-from="peer" data-to="dispatch" data-id="e2">
+<text x="198.00" y="222.25" fill="var(--text, currentColor)" stroke="var(--background, transparent)" stroke-width="3.6" paint-order="stroke" stroke-linejoin="round" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="13.50" font-weight="600" text-anchor="middle" dominant-baseline="central">τ<tspan baseline-shift="sub" font-size="8.50">qry</tspan></text>
+<text x="198.00" y="248.25" fill="var(--muted, currentColor)" stroke="var(--background, transparent)" stroke-width="3.4" paint-order="stroke" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="10.20" font-weight="600" text-anchor="middle" dominant-baseline="central">+0.33</text>
+</g>
+<text class="msn-rate-badge" data-role="send-rate" x="162.00" y="225.25" fill="var(--text, currentColor)" stroke="var(--background, transparent)" stroke-width="3.4" paint-order="stroke" stroke-linejoin="round" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="9.00" font-weight="600" text-anchor="middle" dominant-baseline="central">50</text>
+<text class="msn-rate-badge" data-role="recv-rate" x="234.00" y="225.25" fill="var(--text, currentColor)" stroke="var(--background, transparent)" stroke-width="3.4" paint-order="stroke" stroke-linejoin="round" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="9.00" font-weight="600" text-anchor="middle" dominant-baseline="central">75</text>
+<g class="msn-trace-label msn-trace-minimal" data-from="dispatch" data-to="sink" data-id="e3">
+<text x="356.00" y="222.25" fill="var(--text, currentColor)" stroke="var(--background, transparent)" stroke-width="3.6" paint-order="stroke" stroke-linejoin="round" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="13.50" font-weight="600" text-anchor="middle" dominant-baseline="central">τ<tspan baseline-shift="sub" font-size="8.50">msg</tspan></text>
+<text x="356.00" y="248.25" fill="var(--muted, currentColor)" stroke="var(--background, transparent)" stroke-width="3.4" paint-order="stroke" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="10.20" font-weight="600" text-anchor="middle" dominant-baseline="central">−1.00</text>
+</g>
+<text class="msn-rate-badge" data-role="send-rate" x="320.00" y="225.25" fill="var(--text, currentColor)" stroke="var(--background, transparent)" stroke-width="3.4" paint-order="stroke" stroke-linejoin="round" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="9.00" font-weight="600" text-anchor="middle" dominant-baseline="central">20</text>
+<text class="msn-rate-badge" data-role="recv-rate" x="392.00" y="225.25" fill="var(--text, currentColor)" stroke="var(--background, transparent)" stroke-width="3.4" paint-order="stroke" stroke-linejoin="round" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="9.00" font-weight="600" text-anchor="middle" dominant-baseline="central">0</text>
+</svg>
