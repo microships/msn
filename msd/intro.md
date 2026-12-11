@@ -1,6 +1,6 @@
 # Microship Schematic Notation
 
-**MSN 1.1.0 · Walks · Reference engine v1.1.0**
+**MSN 1.2.0 · Quantized Walks · Reference engine v1.2.0**
 
 Software engineered as circuitry.
 
@@ -10,7 +10,7 @@ Copyright © 2026 Lucas Nicolás Masiero. All rights reserved.
   .msd-chapter p > .msd-svg:only-child { display:block; width:fit-content; margin-inline:auto; }
 </style>
 
-> **Edition boundary.** This document describes the MSN 1.1.0 implementation. MSP 0.1.1 remains the historical protocol baseline. The reference engine renders the figures from their schematic sources.
+> **Edition boundary.** This document describes the MSN 1.2.0 implementation. MSP 0.1.1 remains the historical protocol baseline. The reference engine renders the figures from their schematic sources.
 
 ## 1. Design from first principles
 
@@ -52,7 +52,7 @@ The reference implementation is the zero-external-dependency Go engine, compiled
 ### 1.1 The smallest useful Ship
 
 ```text
-msn "1.1.0"
+msn "1.2.0"
 ship hello {
   shape: [1, 1]
   input request
@@ -62,7 +62,7 @@ ship hello {
 }
 ```
 
-![Minimal Ship: IO boundary, handler and traces.](assets/minimal-v110.svg)
+![Minimal Ship: IO boundary, handler and traces.](assets/minimal-v120.svg)
 
 *Minimal Ship: IO boundary, handler and traces.*
 
@@ -79,7 +79,7 @@ The Ship is an area with a declared boundary. Its internal handler is a node. Th
 The geometry identifies the family. A letter or vector symbol inside it identifies the semantic subkind. Optional indices add operational and domain context. The subkind is optional.
 
 ```text
-msn "1.1.0"
+msn "1.2.0"
 grid nodes {
   shape: [4, 3]
   i repository { at: [0, 0] kind: repository effect: r entity: User }
@@ -97,7 +97,7 @@ grid nodes {
 }
 ```
 
-![ICF geometry and single-letter subkind marks.](assets/nodes-v110.svg)
+![ICF geometry and single-letter subkind marks.](assets/nodes-v120.svg)
 
 *ICF geometry and single-letter subkind marks.*
 
@@ -171,7 +171,7 @@ The renderer chooses the mark in this order.
 The visual setting leaves family geometry, layout, routing, packet annotations, and capacity analysis intact. The model and inspector can use the full semantic identifier for either presentation.
 
 ```text
-msn "1.1.0"
+msn "1.2.0"
 grid representations {
   shape: [3, 1]
   symbols: true
@@ -182,11 +182,11 @@ grid representations {
 }
 ```
 
-![A letter override alongside inherited vector symbols.](assets/representations-v110.svg)
+![A letter override alongside inherited vector symbols.](assets/representations-v120.svg)
 
 The ontology laboratory shows all 35 subkinds in both representations. The engine renders the atlas from the official example source.
 
-![ICF vector atlas with paired letter and symbol rows.](assets/ontology-lab-v110.svg)
+![ICF vector atlas with paired letter and symbol rows.](assets/ontology-lab-v120.svg)
 
 ### 2.3 Operational and semantic annotations
 
@@ -246,7 +246,7 @@ The root of a document is one area and must have a positive shape. It can set `s
 A Family groups components by concern. It does not perform computation or establish a mandatory contractual interface. A Ship, by contrast, creates a scope with an explicit perimeter.
 
 ```text
-msn "1.1.0"
+msn "1.2.0"
 
 ship auth {
   shape: [2, 1]
@@ -303,7 +303,7 @@ ship auth {
 }
 ```
 
-![Auth Ship, families, inline wrapper and query channel.](assets/auth-v110.svg)
+![Auth Ship, families, inline wrapper and query channel.](assets/auth-v120.svg)
 
 *Auth Ship, families, inline wrapper and query channel.*
 
@@ -316,7 +316,7 @@ Ship declarations use `input name` and `output name`, optionally followed by a p
 Pins are not independently positioned grid children and do not consume a grid cell. Names share the Ship's local namespace with other children. Traces crossing into a Ship from outside must use its declared pins; nested Ships do not expose their internals transitively. A Ship area itself cannot be a trace endpoint.
 
 ```text
-msn "1.1.0"
+msn "1.2.0"
 
 ship application {
   shape: [2, 2]
@@ -380,7 +380,7 @@ ship application {
 }
 ```
 
-![Recursive application Ship with boundary-to-boundary communication.](assets/recursive-v110.svg)
+![Recursive application Ship with boundary-to-boundary communication.](assets/recursive-v120.svg)
 
 *Recursive application Ship with boundary-to-boundary communication.*
 
@@ -404,7 +404,7 @@ The last row is a specialized layout of a composite, not a fourth functional fam
 An inline wrapper is declared by nesting one ICF node inside another without placing the nested child in a cell. In 0.4.0 this form is available to ICF nodes generally. Multiple layers produce an ordered chain: the outermost wrapper is farthest from the core. A stack is not a sequence of communication edges.
 
 ```text
-msn "1.1.0"
+msn "1.2.0"
 ship stackLab {
   shape: [2, 2]
   input in
@@ -440,7 +440,7 @@ ship stackLab {
 }
 ```
 
-![Directional ICF onion stacks: left, right, top and bottom.](assets/wrappers-v110.svg)
+![Directional ICF onion stacks: left, right, top and bottom.](assets/wrappers-v120.svg)
 
 *Directional ICF onion stacks: left, right, top and bottom.*
 
@@ -451,7 +451,7 @@ Use `stack: left` (default), `right`, `top` or `bottom`; `up` and `down` normali
 A node may itself own a grid-like internal coordinate space. A positive shape and explicit child positions make this a composite rather than an inline wrapper. The node remains an ICF endpoint, while its internal components have their own identities and relations.
 
 ```text
-msn "1.1.0"
+msn "1.2.0"
 
 family platform {
   label: "FAMILY · 2×2"
@@ -513,7 +513,7 @@ family platform {
 }
 ```
 
-![Nested wrappers, direct composite Checkout and an ISO worker grid.](assets/fractal-v110.svg)
+![Nested wrappers, direct composite Checkout and an ISO worker grid.](assets/fractal-v120.svg)
 
 *Nested wrappers, direct composite Checkout and an ISO worker grid.*
 
@@ -526,7 +526,7 @@ The validator enforces perimeter rules at Ship boundaries and bypass rules at in
 A nested composite with `scale: iso` or `scale: aniso` and a single-cell span renders as an atomic-sized micro-composite. The internal vector circuit scales into its shell.
 
 ```text
-msn "1.1.0"
+msn "1.2.0"
 ship demo {
   shape: [3, 1]
   input in
@@ -553,7 +553,7 @@ ship demo {
 }
 ```
 
-![Atomic-sized micro-composite between two atomic nodes; zoom into ML adapter.](assets/micro-v110.svg)
+![Atomic-sized micro-composite between two atomic nodes; zoom into ML adapter.](assets/micro-v120.svg)
 
 *Atomic-sized micro-composite between two atomic nodes; zoom into ML adapter.*
 
@@ -581,7 +581,7 @@ Logical cell count is distinct from SVG extent. Tracks can grow to accommodate l
 Nested Families, Ships, and direct composite nodes default to `expand`. Ordinary nested Grids default to `iso` in this edition. Declare scale explicitly for portable intent.
 
 ```text
-msn "1.1.0"
+msn "1.2.0"
 family scaleLab {
   shape: [3, 1]
   grid isoBox {
@@ -607,7 +607,7 @@ family scaleLab {
 }
 ```
 
-![ISO, ANISO and EXPAND layouts with cross-scale traces.](assets/scales-v110.svg)
+![ISO, ANISO and EXPAND layouts with cross-scale traces.](assets/scales-v120.svg)
 
 *ISO, ANISO and EXPAND layouts with cross-scale traces.*
 
@@ -652,7 +652,7 @@ A trace may contain a label and zero or more declared logical channel annotation
 The engine accepts aliases and custom packet kinds. A packet can be named at document scope with `tau name { kind: de label: "BookingCreated" }` and referenced later, or declared inline with `tau: cmd("Book")`. The optional parameter may be an identifier or quoted string, at most 28 characters. This identifies the traffic type, not its serialized byte size.
 
 ```text
-msn "1.1.0"
+msn "1.2.0"
 tau booked { kind: de label: "BookingCreated" }
 grid channels {
   shape: [3, 2]
@@ -672,7 +672,7 @@ grid channels {
 }
 ```
 
-![Directional logical channels, packet labels and signed capacity weights.](assets/channels-v110.svg)
+![Directional logical channels, packet labels and signed capacity weights.](assets/channels-v120.svg)
 
 *Directional logical channels, packet labels and signed capacity weights.*
 
@@ -689,7 +689,7 @@ The root's identifier is registered as the root, but its immediate children's pa
 A walk declares an ordered packet route over the schematic's existing traces. Place it inside a `grid`, `family`, or `ship` and give it a unique name within the document. Use at least two node or Ship pin references in `path`. Each consecutive pair must have a traversable trace. A walk can revisit nodes and traces and can return to its first waypoint.
 
 ```msn
-msn "1.1.0"
+msn "1.2.0"
 
 grid inventory {
   shape: [2, 1]
@@ -712,7 +712,38 @@ In the example, the outbound hop carries `qry(Stock)` and the return carries `re
 
 If parallel traces make a hop ambiguous, put `via` and the trace operator after that hop's destination, as in `[reserve, stock via --, reserve via --]`. You can also add `tau: qry(Stock)` to a walk to identify a packet and help select a uniquely matching channel. With a walk-level `tau`, the player keeps that packet label across hops. Without it, the player shows each hop's channel packet when one is defined.
 
-In Studio, select **MSN v1.1.0**, then load **Walks (Booking and Inventory)** from **Examples** or render your own schematic. Pick a route in the diagram's **Walk** menu. The route highlights in the schematic palette. **Play** moves the packet from the source exit across the trace to the destination entry. Use the previous and next buttons or the slider to inspect each of those three steps per hop.
+In Studio, select **MSN v1.2.0**, then load **Walks (Booking and Inventory)** from **Examples** or render your own schematic. Pick a route in the diagram's **Walk** menu. The route highlights in the schematic palette. **Play** moves the packet from the source exit across the trace to the destination entry. Use the previous and next buttons or the slider to inspect each of those three steps per hop.
+
+### 6.4 Quantized packets on a shared timeline
+
+A quantized packet carries a quantity $q$ of logical units $\tau$. One dot can represent 500 requests. A timed walk groups one or more paths $P_i$, each with its own packets $\mathcal{T}_i$. Studio selects one walk at a time. All packets in that walk use the same clock $t$, in seconds, even when they start at different times or follow different paths.
+
+```msn
+walk morning_peak {
+  label: "Morning peak"
+
+  path checkout {
+    waypoints: [web, service.ingress, service.charge, receipt, result]
+    packet launch { quantity: 500 at: 0 tau: req(Checkout) }
+    packet follow_up { quantity: 80 at: 0.5 }
+  }
+
+  path retries {
+    waypoints: [retry, service.charge, receipt, result]
+    packet retry_batch { quantity: 60 at: 1.4 tau: cmd(RetryPayment) }
+  }
+}
+```
+
+- Each named path needs at least two waypoints and one packet. Names are unique within the walk for paths and within the path for packets. Use the same waypoint references and `via` qualifiers as the step-by-step syntax.
+- `quantity` is a positive integer. `at` is a launch time in seconds and defaults to zero. The optional packet-level `tau` labels the batch throughout its journey. Walk-level `tau` still disambiguates parallel traces and acts as a fallback packet label. A walk uses either the original `path: [...]` form or named paths.
+- A modeled hop takes 1.14 seconds across exit, trace, and entry. The hop duration is a playback convention independent of how long the trace looks. A node without `cap` adds no processing delay.
+- A node with positive capacity $\mu$ serves one whole packet at a time for $q/\mu$ seconds. Requests that arrive while it is busy wait in arrival order, across all paths in the selected walk. Exact arrival ties follow path and packet declaration order. `cap: 0` blocks the packet at the node. Channel `send` and `recv` still describe static design rates.
+- Studio colors each packet separately. A node turns soft red while a packet waits, is blocked, or is processing a batch larger than the node can serve in one second. The **Walk time** slider scrubs all packets and highlights together. The arrow buttons jump between events.
+
+In **Quantized Walks (Checkout Peak)**, `service.charge` has `cap: 250`. The 500-unit packet arrives at $t=2.28$ s and finishes processing at $t=4.28$ s. By $t=3$ s both later packets are queued. The 60-unit retry arrived before the 80-unit follow-up and is served first. Try **Off peak** to compare a 40-unit packet without a hotspot.
+
+**Mode** selects the playback model. Walk uses discrete packets and a shared time slider. Flow is reserved for a continuous current view along each path and will have its own model.
 
 ## 7. Capacity mathematics
 
@@ -759,15 +790,21 @@ Warnings include `capacity_deficit`, `capacity_blocked` and `vertex_capacity_exc
 
 Booking uses a Ship perimeter, a transaction wrapper with a concrete adapter inside it, and synchronous and asynchronous packet edges. The root enables vector symbols and the incoming handler selects its letter. The command from the validator to the service carries both send and receive rates.
 
-![Booking Ship with a letter-marked handler, vector symbols, and a transaction wrapper.](assets/booking-v110.svg)
+![Booking Ship with a letter-marked handler, vector symbols, and a transaction wrapper.](assets/booking-v120.svg)
 
 ### 8.2 Walks
 
 The Booking and Inventory demo follows a request across a Ship boundary, into a nested service grid, out to Inventory and back, and finally to the response pin. The second walk repeats the Inventory round trip on the same physical trace. It uses a walk-level packet label throughout.
 
-![Booking and Inventory with the traces used by both walks.](assets/walks-v110.svg)
+![Booking and Inventory with the traces used by both walks.](assets/walks-v120.svg)
 
-### 8.3 Microshop (historical)
+### 8.3 Quantized Checkout
+
+A checkout service with two entry paths shares the same charge capacity. Load **Quantized Walks (Checkout Peak)** to compare the peak and off-peak schedules.
+
+![Checkout service with an ingress path and a retry path sharing the charge node.](assets/quantized-walks-v120.svg)
+
+### 8.4 Microshop (historical)
 
 The Microshop schematic shows how the v0.4.0 edition describes a larger architecture. Select the matching engine edition in Studio to explore its interior.
 
@@ -781,7 +818,7 @@ The example catalog evolves independently of the specification; examples in this
 
 MSN uses Go's `text/scanner` for identifiers, integers, floats, quoted strings and comments. Whitespace separates tokens; braces delimit scopes. Strings are double-quoted with Go-style escapes; line and block comments are supported. Trace operator characters must be adjacent. Positions use signed integer pairs, with bounds checked semantically. Rates and capacities are nonnegative numbers. The version directive accepts a three-part semantic version with optional leading v.
 
-The EBNF describes the canonical v1.1.0 syntax. The parser also accepts historical syntax and aliases. Validation applies structural constraints including positive shape, positioned children, and wrapper exclusivity.
+The EBNF describes the canonical v1.2.0 syntax. The parser also accepts historical syntax and aliases. Validation applies structural constraints including positive shape, positioned children, and wrapper exclusivity.
 
 ~~~ebnf
 document       = { version | tau-definition }, area, EOF ;
@@ -795,8 +832,12 @@ area-kind      = "grid" | "family" | "ship" ;
 area-item      = area | node | pin | trace | walk | area-property ;
 walk           = "walk", identifier, "{", { walk-property }, "}" ;
 walk-property  = "label", ":", string | "tau", ":", packet
-               | "path", ":", "[", reference, ",", waypoint,
-                 { ",", waypoint }, [ "," ], "]" ;
+               | "path", ":", waypoints | named-path ;
+named-path     = "path", identifier, "{", { path-item }, "}" ;
+path-item      = "waypoints", ":", waypoints | quantized-packet ;
+quantized-packet = "packet", identifier, "{", { packet-property }, "}" ;
+packet-property  = "quantity", ":", integer | "at", ":", number | "tau", ":", packet ;
+waypoints      = "[", reference, ",", waypoint, { ",", waypoint }, [ "," ], "]" ;
 waypoint       = reference, [ "via", operator ] ;
 pin            = ("input" | "output"), identifier,
                  [ "{", { pin-property }, "}" ] ;
@@ -854,6 +895,8 @@ Parsing and validation are independent of visual theme. Examples of errors inclu
 | Duplicate trace identity | Redundant relation with same endpoint/operator/channel signature |
 | Walk without a traversable trace between two waypoints | Choose consecutive connected endpoints in the permitted direction |
 | Ambiguous walk hop | Use `via` or specify a matching packet to identify one channel |
+| Named path without a packet or an explicit positive quantity | Every path must submit at least one quantized packet |
+| Mixed step-by-step and named paths in a walk | Choose one walk syntax per declaration |
 | External trace directly into a Ship's interior | Violates the perimeter |
 | External trace directly to an enclosed wrapper child | Bypasses the wrapper |
 | Invalid effect or stack | Unsupported annotation |
@@ -868,7 +911,7 @@ Node labels are limited to three Unicode characters, subtitles to 28, entities t
 
 ## 11. Rendering, inspection and execution
 
-The reference renderer measures and places nested layouts, computes transforms, and routes traces orthogonally with PCB-style routing. SVG carries semantic data attributes for node identity, family, kind, effect, entity, pin role, scale, and edges. Native and WASM builds share the Go implementation. The analysis model includes root, engine and notation versions, nodes, edges, channel analyses, resolved walk hops, and warnings. A standard subkind's node record carries its canonical `kind` and human-readable `kindDescription`.
+The reference renderer measures and places nested layouts, computes transforms, and routes traces orthogonally with PCB-style routing. SVG carries semantic data attributes for node identity, family, kind, effect, entity, pin role, scale, and edges. Native and WASM builds share the Go implementation. The analysis model includes root, engine and notation versions, nodes, edges, channel analyses, resolved walk hops, packet timelines, and warnings. A standard subkind's node record carries its canonical `kind` and human-readable `kindDescription`.
 
 | Render dimension | Values / default |
 | --- | --- |
@@ -889,14 +932,14 @@ Studio Live provides version selection, vector zoom, and semantic inspection. To
 
 ~~~sh
 node bin/msu.js live --engine-dir ../msn-engine --studio-dir ../msn-studio
-node bin/msu.js vet ../msn-examples/v1.1.0/walks.msn --engine-dir ../msn-engine --json
+node bin/msu.js vet ../msn-examples/v1.2.0/quantized-walks.msn --engine-dir ../msn-engine --json
 ~~~
 
-Managed installs require an Engine tag and a Studio release that declares support for the edition. With those prerequisites, use `msu tags`, `msu add v1.1.0`, and `msu select v1.1.0`, then `msu render`, `msu vet`, or `msu live`. MSU, Engine, and Studio have independent release versions.
+Managed installs require an Engine tag and a Studio release that declares support for the edition. With those prerequisites, use `msu tags`, `msu add v1.2.0`, and `msu select v1.2.0`, then `msu render`, `msu vet`, or `msu live`. MSU, Engine, and Studio have independent release versions.
 
 ## 12. Edition compatibility and limits
 
-Begin schematics for this edition with `msn "1.1.0"`. The `f` keyword means Flow Control in this edition and in explicit 0.4.x. Earlier notation used it for factories.
+Begin schematics for this edition with `msn "1.2.0"`. The `f` keyword means Flow Control in this edition and in explicit 0.4.x. Earlier notation used it for factories.
 
 | Edition | Canonical model |
 | --- | --- |
@@ -905,10 +948,11 @@ Begin schematics for this edition with `msn "1.1.0"`. The `f` keyword means Flow
 | 0.4.0 | ICF + GSF, IO pins, direct composition, onion stacks, micro-composites |
 | 1.0.0 | Canonical subkinds, letter and vector marks, visual settings, and lexical-first references |
 | 1.1.0 | Packet walks over existing traces, with route playback in Studio |
+| 1.2.0 | Quantized packets on named paths, with a shared clock and node queues |
 
 When migrating earlier notation, use `c` with the appropriate kind for adapters, mappers, factories, and builders. Use `f` for controllers and operators that regulate flow. When moving from v0.4.0 to v1.0.0, check references whose first segment is shared by a local component and a root component. Run historical schematics with their exact engine edition. The published documentation selector lists editions with their own documentation tags.
 
-MSN is a design notation, not an executable language, runtime tracing system, deployment orchestrator, state-access verifier or queue simulator. SVG scale is abstract. The code's validation and renderer are authoritative where this descriptive reference and the parser differ. Future protocol formalization, arbitrary perimeter sizing, more detailed behavioral analyses and relation indexing are separate work.
+MSN describes architecture. Walk timelines model traffic under the declared quantities and capacities. They do not execute the system or measure runtime traffic. SVG scale is abstract. The code's validation and renderer are authoritative where this descriptive reference and the parser differ. Future protocol formalization, arbitrary perimeter sizing, more detailed behavioral analyses and relation indexing are separate work.
 
 ## 13. Reproducibility
 
