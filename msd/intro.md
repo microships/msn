@@ -6,7 +6,7 @@ Software engineered as circuitry.
 
 Copyright © 2026 Lucas Nicolás Masiero. All rights reserved.
 
-> **Status.** This is a proposed common language specification for the Render and Live engines, not an implemented or released edition. The canonical syntax, validation and migration rules below are targets for both implementations. Neither existing engine is claimed to accept this edition. Engine, Studio and MSN releases remain independently versioned. MSP 0.1.1 is the historical protocol baseline; this draft does not amend that protocol. The complete previous descriptive reference is preserved in [MSN 1.2.0](legacy-1.2.0.md); its generated figures are historical, not evidence of 2.0.0 support.
+> **Status.** This is a proposed common language specification for the Render and Live engines, not an implemented or released edition. The canonical syntax, validation and migration rules below are targets for both implementations. Neither existing engine is claimed to accept this edition. Engine, Studio and MSN releases remain independently versioned. MSP 0.1.1 is the historical protocol baseline; this draft does not amend that protocol. The complete previous descriptive reference is preserved in [MSN 1.2.0](https://github.com/microships/msn-specs/blob/a376b0f158ebf773c685c2ef48eb59bf04bb7cd7/msd/intro.md); its generated figures are historical, not evidence of 2.0.0 support.
 
 ## 1. Ontology from first principles
 
@@ -557,7 +557,7 @@ Spatial Core is the common target for both Render and Live. A build must adverti
 | Legacy deep or ancestor lookup | Explicit scoped pins and edges; requires semantic review |
 | Inline onion stack | Explicit wrapped chain in Wrapper profile |
 
-Conversion is not guaranteed lossless when legacy natural track expansion, implicit deep access, wrappers, or crossing traffic metadata cannot be mapped unambiguously. Reject ambiguous conversions instead of inventing contracts, capacity or endpoint equivalences. Historical edition readers remain independent and immutable. The 1.2.0 reference, including complete historical grammar, simulation examples and figures, is retained in [legacy-1.2.0.md](legacy-1.2.0.md). Existing 1.2.1 implementations may have additional behavior not captured by that historical reference.
+Conversion is not guaranteed lossless when legacy natural track expansion, implicit deep access, wrappers, or crossing traffic metadata cannot be mapped unambiguously. Reject ambiguous conversions instead of inventing contracts, capacity or endpoint equivalences. Historical edition readers remain independent and immutable. The 1.2.0 reference, including complete historical grammar, simulation examples and figures, is retained in [legacy-1.2.0.md](https://github.com/microships/msn-specs/blob/a376b0f158ebf773c685c2ef48eb59bf04bb7cd7/msd/intro.md). Existing 1.2.1 implementations may have additional behavior not captured by that historical reference.
 
 ## 11. Implementation boundary and publication
 
