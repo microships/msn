@@ -3,7 +3,9 @@ import { join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const version = JSON.parse(readFileSync(join(root, 'version.json'), 'utf8')).version;
+const metadata = JSON.parse(readFileSync(join(root, 'version.json'), 'utf8'));
+if (metadata.status === 'draft') throw new Error('Draft specification: conceptual figures are already committed; build with MSD, not the historical engine renderer.');
+const version = metadata.version;
 const siblingEngineDist = resolve(root, '../msn-engine/dist');
 const versioned = join(siblingEngineDist, 'versions', 'v' + version);
 const currentManifest = join(siblingEngineDist, 'manifest.json');

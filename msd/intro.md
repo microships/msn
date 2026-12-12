@@ -1,132 +1,151 @@
 # Microship Schematic Notation
 
-**MSN 1.2.0 · Quantized Walks and Flow · Reference engine v1.2.0**
+**MSN 2.0.0 — Spatial Incidence · Specification draft**
 
 Software engineered as circuitry.
 
 Copyright © 2026 Lucas Nicolás Masiero. All rights reserved.
 
-<style>
-  .msd-chapter p > .msd-svg:only-child { display:block; width:fit-content; margin-inline:auto; }
-</style>
-
-> **Edition boundary.** This document describes the MSN 1.2.0 implementation. MSP 0.1.1 remains the historical protocol baseline. The reference engine renders the figures from their schematic sources.
+> **Status.** This is a proposed common language specification for the Render and Live engines, not an implemented or released edition. The canonical syntax, validation and migration rules below are targets for both implementations. Neither existing engine is claimed to accept this edition. Engine, Studio and MSN releases remain independently versioned. MSP 0.1.1 is the historical protocol baseline; this draft does not amend that protocol. The complete previous descriptive reference is preserved in [MSN 1.2.0](legacy-1.2.0.md); its generated figures are historical, not evidence of 2.0.0 support.
 
 ## 1. Ontology from first principles
 
-A schematic describes three parts of a software architecture: its functional nodes, the edges that connect them, and the areas that organize them. MSN gives each part a text notation that the engine can check, analyze, and render at multiple scales.
+MSN describes software as spatially situated entities and explicit relations. Space is not a node family. Containment is not communication. The geometric representation of a component is not its operational behavior.
+
+The model separates coordinate spaces, cell allocations, areas, functional vertices, pins and edges.
 
 $$
-\mathcal{M} = (V,E,A)
+\mathcal M=(\mathcal S,\mathcal A,\mathcal V,\mathcal P,\mathcal E)
 $$
 
-- $V$: functional nodes — the entities that expose contracts, perform computation or control flow.
-- $E$: communication edges — relations between endpoints, with optional packet and capacity metadata.
-- $A$: structural areas — the recursive spatial and contractual organization of the system.
+| Concept | Meaning |
+| --- | --- |
+| Space | Discrete coordinate frame in which cells exist |
+| Cell | Unit of allocation in a particular space |
+| Area | Named allocation of cells; may be empty, shared or independently subdivided |
+| Vertex | Functional identity classified as I, C or F; may be atomic or realized by an area |
+| Pin | Named potential incidence point attached to an entity |
+| Edge | Actual relation between endpoints in a scope |
 
-Let $P$ denote the set of declared Ship boundary pins. The endpoint domain of an edge is $X=V\sqcup P$. Pins are boundary features of areas, not a fourth functional-node family. An area is not itself a trace endpoint. This notation is an explanatory model of the implemented language, not a new normative MSP axiom.
+A cell is a spatial unit, not a graph vertex. An area's cells exist whether or not occupied. A vertex occupies a nonempty allocation; an area can enclose other allocations or become a functional vertex itself. The sets of area identities and functional vertex identities are not disjoint: an ICF area has both capabilities without duplicating its identity.
 
-~~~text
-MSN
-├── Node (V)
-│   ├── Interface     i  ○
-│   ├── Concrete      c  □
-│   └── Flow Control  f  ◇
-├── Edge (E)
-└── Area (A)
-    ├── Grid          grid
-    ├── Ship          ship    ── boundary pins (P)
-    └── Family        family
+$$
+\nu:\mathcal A\cup\mathcal V\longrightarrow\{\bot,I,C,F\}
+$$
+
+Here $\bot$ denotes neutral spatial organization. Atomic vertices must have ICF nature; areas may be neutral or typed. A neutral area with pins has an explicit connectivity boundary but is not thereby assigned an ICF nature.
+
+![Cells, vertices and areas](assets/spatial-cells-draft.svg)
+
+There is no fundamental Ship, Grid, Family or Composite family in this model. Grid is a coordinate representation. A family is an organizational use of an area. A ship is an area used as a contractual boundary. Composite is a derived capability of an area with local space, including an empty local space; a typed composite vertex is a local area with ICF nature.
+
+## 2. Spaces, cells and areas
+
+### 2.1 Discrete coordinates and allocation
+
+A finite two-dimensional space is the integer lattice
+
+$$
+S(W,H)=\{(x,y)\in\mathbb Z^2:0\le x<W,\ 0\le y<H\}.
+$$
+
+The origin is top-left; x is column, y is row. A rectangular allocation at $(x,y)$ with span $(w,h)$ contains all cells in $[x,x+w)\times[y,y+h)$. Positive integer spans are required. The default span is $[1,1]$; the root has no parent allocation.
+
+Exclusive allocations of atomic vertices and independently owned local areas cannot overlap in the same space. Their rectangles must lie within the parent shape. Shared areas are non-exclusive overlays, may overlap occupied cells or other shared areas, and must remain within the parent shape. A shared area is not a second owner of its members.
+
+For two exclusive allocations u and v, validity requires at least one separating axis:
+
+$$
+(x_u+w_u\le x_v)\lor(x_v+w_v\le x_u)
+\lor(y_u+h_u\le y_v)\lor(y_v+h_v\le y_u).
+$$
+
+This edition's canonical spatial profile uses rectangular cell sets. Curved and diagonal contours do not imply nonrectangular occupancy. Arbitrary cell masks are outside this draft.
+
+### 2.2 Shared and local space
+
+An area has a spatial mode independent of its nature, label, pin count and occupancy.
+
+| Capability | Shared area | Local area |
+| --- | --- | --- |
+| Parent allocation | Non-exclusive | Exclusive (except root) |
+| Coordinate frame | Parent | Own integer space |
+| Membership | Derived full containment of direct non-shared siblings | Explicit owned children |
+| Shape | Inherited from parent; no independent shape | Required positive shape |
+| Transform | Parent projection, no additional map | Identity, iso or aniso |
+| Pins | Parent-scope face | Inner and outer faces (root: inner only) |
+| Routing obstacle | No | Conservative parent allocation |
+
+![Shared area and independently subdivided area](assets/spatial-spaces-draft.svg)
+
+Shared membership is geometric, non-owning and potentially overlapping. Partial overlap does not make a member. Shared areas cannot own positioned children or scoped traces. Move/resize changes membership, not member coordinates; deleting the shared area does not delete its members. A shared area is a named object in its parent's namespace and can itself carry pins or ICF nature.
+
+A local area owns a coordinate frame and can recursively contain any number of positioned entities, including zero. A single parent cell can therefore contain a new space of many microcells. Local containment is a rooted tree; shared membership is an additional derived relation, not a second tree. Edge cycles do not imply containment cycles.
+
+The root is exactly one local area and establishes the document's coordinate frame.
+
+### 2.3 Canonical syntax
+
+The keyword `area` introduces the same entity in either spatial mode. Its independent `nature` property is optional. Atomic vertices use `i`, `c` or `f` and cannot own a shape; to refine one spatially, use an area with the corresponding nature. The following examples are proposed 2.0.0 source, not generated from an existing engine.
+
+~~~msn
+msn "2.0.0"
+area board {
+  space: local
+  shape: [8, 6]
+
+  area group {
+    at: [0, 0]
+    span: [3, 3]
+    space: shared
+  }
+
+  c handler { at: [1, 1] kind: handler }
+  i repository { at: [2, 1] kind: repository }
+  handler -> repository
+
+  area checkout {
+    at: [4, 0]
+    span: [3, 3]
+    space: local
+    shape: [8, 8]
+    scale: iso
+    nature: c
+    kind: service
+
+    c validator { at: [1, 1] kind: validator }
+    f retry { at: [4, 1] kind: retry }
+    validator -> retry
+  }
+}
 ~~~
 
-The containment structure is recursive; the communication graph need not be acyclic. Geometry, identity, semantics and traffic are distinct concerns. The same underlying model can be rendered in multiple palettes without changing its architectural meaning.
+The shared area groups handler and repository without reparenting either. Checkout is a typed local area, hence a concrete composite vertex. Both areas have an independent identity. Omitting every member from checkout leaves a valid empty composite.
 
-$$
-\text{MSN} \xrightarrow{\text{parse + validate}}
-\text{model} \xrightarrow{\text{measure + place + route}}
-\text{SVG} \;+\; \text{analysis}
-$$
+For canonical 2.0.0, declare the space mode explicitly, the shape on a local area, and scale on every nested local area. Shared areas prohibit shape and scale. Root prohibits at, span and scale. No default expansion or implicit change of coordinate frame is inferred from ICF nature.
 
-The reference implementation is the zero-external-dependency Go engine, compiled to WebAssembly for Studio and used by MSU. The language is declarative: a schematic neither executes business logic nor simulates a running application.
+## 3. Functional nature (ICF)
 
-### 1.1 Communication edges
+### 3.1 Nature and morphology are orthogonal
 
-The operator records timing and which endpoint can initiate the exchange.
-
-| Operator | Timing | Initiation |
+| Nature | Meaning | Canonical visual convention |
 | --- | --- | --- |
-| `->` | Synchronous | Left initiates |
-| `--` | Synchronous | Either endpoint may initiate |
-| `..>` | Asynchronous | Left initiates |
-| `..` | Asynchronous | Either endpoint may initiate |
+| I | Interface, contract or abstraction | Curved |
+| C | Concrete computation or implementation | Orthogonal |
+| F | Flow regulation or control | Diagonal |
+| Neutral | Unclassified area | Rectangular neutral boundary |
 
-Synchronous initiation does not imply one-way traffic. Physical routing, bends, hop bridges, pads and crossings are rendering choices, not additional communication edges. A crossing does not imply a logical junction.
+![ICF nature on atomic vertices and areas](assets/spatial-icf-draft.svg)
 
-### 1.2 Area kinds
+ICF determines semantic classification, not whether an entity contains cells or has pins. Atomic forms use a circle, square or diamond; area forms use an ellipse, rectangular contour or diamond within the allocation. A square diamond has diagonal sides at 45 degrees to local axes; an anisotropic projection can distort those screen angles. An identity local area retains a rectangular spatial boundary for exact cell correspondence; a semantic badge or outline accent identifies its nature. Semantic identity is never inferred from pixels.
 
-| Keyword | Family | Purpose |
-| --- | --- | --- |
-| `grid` | Grid | Spatial layout without additional domain semantics |
-| `ship` | Ship | Spatial composition with an explicit contractual perimeter |
-| `family` | Family | Semantic grouping and namespace without a Ship boundary |
+A typed area has the same semantic metadata vocabulary as an atomic vertex of its nature. It may be shared, local, empty or populated. A local area with no nature remains a spatial composite but is not a functional ICF vertex. A shared typed area is a vertex with non-owning membership, not an independent coordinate space.
 
-### 1.3 The smallest useful Ship
-
-```text
-msn "1.2.0"
-ship hello {
-  shape: [1, 1]
-  input request
-  output result
-  c handler { at: [0, 0] kind: handler effect: x }
-  request -> handler -> result
-}
-```
-
-![Minimal Ship: IO boundary, handler and traces.](assets/minimal-v120.svg)
-
-*Minimal Ship: IO boundary, handler and traces.*
-
-The Ship is an area with a declared boundary. Its internal handler is a node. The arrows are edges. Even this small example expresses all three fundamental categories without an obligatory orchestration layer.
-
-## 2. Node families and subkinds (ICF)
-
-| Keyword | Family | Atomic glyph | Semantic role |
-| --- | --- | --- | --- |
-| `i` | Interface | Circle | Contract, abstraction, endpoint capability |
-| `c` | Concrete | Square | Computation, behavior, implementation |
-| `f` | Flow Control | Diamond | Regulation, coordination, control of flow |
-
-The geometry identifies the family. A letter or vector symbol inside it identifies the semantic subkind. Optional indices add operational and domain context. The subkind is optional.
-
-```text
-msn "1.2.0"
-grid nodes {
-  shape: [4, 3]
-  i repository { at: [0, 0] kind: repository effect: r entity: User }
-  i client { at: [1, 0] kind: client }
-  i command { at: [2, 0] kind: command }
-  i event { at: [3, 0] kind: event }
-  c handler { at: [0, 1] kind: handler effect: rx }
-  c service { at: [1, 1] kind: service effect: rwx entity: Order }
-  c rule { at: [2, 1] kind: rule effect: x }
-  c adapter { at: [3, 1] kind: adapter effect: rw }
-  f timeout { at: [0, 2] kind: timeout }
-  f retry { at: [1, 2] kind: retry }
-  f router { at: [2, 2] kind: router }
-  f limiter { at: [3, 2] kind: rate_limiter }
-}
-```
-
-![ICF geometry and single-letter subkind marks.](assets/nodes-v120.svg)
-
-*ICF geometry and single-letter subkind marks.*
-
-### 2.1 Semantic subkinds
+### 3.2 Semantic subkinds
 
 A node’s semantic identity is the pair (family, subkind). The `kind` property takes a semantic identifier. Write full identifiers in new schematics. The renderer uses single-letter marks that are unique within a family. The surrounding circle, square, or diamond distinguishes families that reuse the same letter.
 
-The reference engine still accepts historical aliases such as `repo`, `rate_limit`, and `tx`. The model reports the canonical identifiers `repository`, `rate_limiter`, and `transaction`. Subkinds describe design intent and carry no execution behavior.
+Historical aliases such as `repo`, `rate_limit`, and `tx` migrate to `repository`, `rate_limiter`, and `transaction`; canonical 2.0.0 source uses full identifiers. Subkinds describe design intent and carry no execution behavior.
 
 #### Interface (`i`)
 
@@ -178,628 +197,210 @@ The reference engine still accepts historical aliases such as `repo`, `rate_limi
 | `mux` | M | Input selector | Selects one of several inputs |
 | `demux` | U | Output selector | Selects which output receives a single input |
 
-### 2.2 Visual representation
+### 3.3 Metadata and representation
 
-Set `symbols: true` on the root Grid, Ship, or Family to use SVG vector symbols throughout the schematic. The default is `false`. A node's `symbol: true` or `symbol: false` overrides the root setting for that node. This applies to ICF nodes in nested areas, each layer of an inline wrapper, and composite nodes and their children. Both properties take the literal booleans `true` or `false`.
+The existing ICF subkind vocabulary is retained. A vertex's optional effect is a subset of {r,w,x} and denotes declared Read, Write and Execute behavior. Effects are not permissions or inferred side effects. Entity is a domain annotation, not a schema. A kind is a semantic identifier, independent of visual representation. Custom kinds are permitted without implying runtime behavior.
 
-The renderer chooses the mark in this order.
+| Property | Applies to | Meaning |
+| --- | --- | --- |
+| kind | Typed vertex or area | Optional semantic specialization |
+| effect | Typed vertex or area | Canonical lowercase rwx subset |
+| entity | Typed vertex or area | Domain annotation (up to 20 Unicode characters) |
+| label | Entity or pin | Presentation text; vertex mark up to 3 Unicode characters, area/pin label up to 80 |
+| sub | Entity or pin | Subtitle (up to 28 Unicode characters) |
+| symbol | Typed vertex or area | Optional Boolean symbol override |
+| symbols | Root | Default Boolean symbol selection, false if absent |
+| cap, back, delay, limit | Eligible typed vertices | Traffic profile metadata |
 
-1. An explicit `label` supplies the text. An empty label suppresses the mark.
-2. An enabled vector symbol is used when the standard subkind has one.
-3. A standard subkind uses its canonical single letter.
-4. A custom subkind uses its first character in uppercase. A node with no subkind, or with `kind: generic`, has an empty interior mark.
+Label overrides symbol; an explicitly empty label suppresses the mark. Otherwise an enabled standard vector symbol, canonical letter or custom-kind initial can be used. Nature and kind remain accessible without relying on colors or glyphs.
 
-The visual setting leaves family geometry, layout, routing, packet annotations, and capacity analysis intact. The model and inspector can use the full semantic identifier for either presentation.
+## 4. Spatial transformations and wrapping
 
-```text
-msn "1.2.0"
-grid representations {
-  shape: [3, 1]
-  symbols: true
-  c handler { at: [0, 0] kind: handler symbol: false }
-  c service { at: [1, 0] kind: service }
-  i repository { at: [2, 0] kind: repository }
-  handler -> service -> repository
-}
-```
+### 4.1 The local-to-parent map
 
-![A letter override alongside inherited vector symbols.](assets/representations-v120.svg)
-
-The ontology laboratory shows all 35 subkinds in both representations. The engine renders the atlas from the official example source.
-
-![ICF vector atlas with paired letter and symbol rows.](assets/ontology-lab-v120.svg)
-
-### 2.3 Reading marks and annotations
-
-A node may carry an optional operational effect $\omega$ and an optional entity $\epsilon$:
+A local area is embedded in its parent by an axis-aligned affine map. Let the parent allocation have origin $(x,y)$ and span $(w,h)$; child shape is $(m,n)$.
 
 $$
-v = (\text{family}, \text{kind}, \omega, \epsilon),
-\qquad \omega \subseteq \{r,w,x\}.
+T(p)=t+D p,\qquad D=\operatorname{diag}(s_x,s_y),\quad s_x,s_y>0.
 $$
 
-| Effect | Interpretation |
+Identity is exact: $m=w$, $n=h$, $D=I$, $t=(x,y)$. No padding or rescaling is allowed in the spatial map. ISO uses one scalar in parent-local axes; ANISO uses independent factors.
+
+For ISO/ANISO, start from the allocated rectangle. Define the available content rectangle R by centering an inscribed rectangle with width/height factors (1,1) for neutral/C, $(1/\sqrt2,1/\sqrt2)$ for I, and $(1/2,1/2)$ for F. Inset R on each side by 8% of its smaller dimension. These are the canonical spatial embedding conventions proposed from Live's current layout; themes, labels and glyph sizes cannot alter the cell transform. For the resulting origin $(r_x,r_y)$ and dimensions $(r_w,r_h)$:
+
+$$
+\begin{aligned}
+\text{iso: }&s_x=s_y=\min(r_w/m,r_h/n),\\
+\text{aniso: }&s_x=r_w/m,\qquad s_y=r_h/n,\\
+&t=(r_x+(r_w-ms_x)/2,\ r_y+(r_h-ns_y)/2).
+\end{aligned}
+$$
+
+The inscribed rectangle protects all child cells from clipping at curved/diagonal boundaries. The parent occupancy remains rectangular even when the rendered contour is not. Shared areas have no child transform.
+
+![Identity, isotropic and anisotropic local embeddings](assets/spatial-transforms-draft.svg)
+
+For a chain of nested local spaces, compose maps in order from root to leaf:
+
+$$
+T_{\mathrm{root}\leftarrow k}=T_1\circ T_2\circ\cdots\circ T_k,
+\qquad D_{\mathrm{root}\leftarrow k}=D_1D_2\cdots D_k.
+$$
+
+Camera zoom is a separate presentation transform. An ISO child of an ANISO ancestor can look anisotropic at screen scale. Finite precision, nesting depth and implementation resource limits must be diagnosed rather than described as literally infinite geometry.
+
+### 4.2 Spatial wrapping is an explicit edit
+
+Wrapping is the transformation of a shared area into an independently owned local area. It is not a new syntax family. The resulting source is an ordinary local area.
+
+1. Select fully contained direct non-shared siblings. Reject partially intersecting exclusive allocations; shared overlays remain in the original scope.
+2. Reparent selected entities, translating their origins by subtracting the area origin. Validate their new local shape and allocation.
+3. Move internal edges to the new owner. Split crossing edges through explicit named boundary pins; preserve operator, endpoint direction, and channel metadata without silently duplicating traffic or capacities.
+4. Revalidate references, pin incidence, manual routes, walks and flows. If a migration cannot preserve their meaning, reject it and require an explicit edit.
+
+Wrapping is transactional. A neutral area can remain neutral or acquire ICF nature independently. Changing scale alone does not reparent anything. Flattening is a separate potential inverse editing operation; it is only safe where transformed allocations, boundary incidence and semantic metadata can be represented in the parent without ambiguity. Neither operation is required of a read-only renderer.
+
+### 4.3 Behavioral wrappers are distinct
+
+The 1.x inline onion stack expresses a behavioral layer around one underlying vertex. It is not a geometric grouping overlay and is not automatically equivalent to spatial wrapping. Preserve the ordered wrapper chain and the outer endpoint identity. In the optional Wrapper profile a typed atomic vertex may contain one explicitly marked `wrapped` ICF child, recursively, without at/span; no independent shape is introduced. An inline chain ends in an interface or concrete vertex. The outer layer remains the routed endpoint. The side of its stack is a visual preference, not an execution order. Reference wrappers retain a separate `wraps` relation to an eligible local concrete or flow-control vertex and must be acyclic; they cannot coexist with inline wrapping. An engine that lacks this profile must reject these constructs or preserve them losslessly without claiming behavioral analysis.
+
+## 5. Pins and incidence
+
+A pin is a named potential point of incidence, not an edge, not a cell, and not necessarily a functional vertex. It can exist with no incident edges. Every area or atomic vertex can declare pins.
+
+$$
+\deg(p)=d_{\mathrm{in}}(p)+d_{\mathrm{out}}(p)+d_{\mathrm{undirected}}(p).
+$$
+
+The incidence counts of a local area's inner and outer faces are distinct. A named local-area pin is **one logical identity with two scoped faces**; it is not two separate pins or an implicit extra communication edge. Root pins have no modeled outer face. Shared-area pins and atomic pins have only a parent-scope face.
+
+![Pin identity and scoped incidence](assets/spatial-incidence-draft.svg)
+
+| Role | Meaning |
 | --- | --- |
-| `r` | Read |
-| `w` | Write |
-| `x` | Execute or compute |
-| `rw`, `rx`, `wx`, `rwx` | Combinations |
+| generic | No declared input/output contractual role (default) |
+| input | Contract provided to the environment |
+| output | Contract required from the environment |
 
-Effects are declared metadata, not permissions, runtime enforcement, inferred side effects, or edge directions. Execute does not imply Read. The parser accepts identifier or quoted values, lowercases and deduplicates the letters, and emits them in canonical `rwx` order. For example `xwr` becomes `rwx`. An omitted annotation is unspecified, not a proof of purity.
+Roles classify the boundary contract; they do not force every invocation arrow or packet to point one way. Responses can travel opposite initiation, as in 1.x. The generic role does not infer contract polarity. A Ship-like composition is a local area with explicit input/output pins; no mandatory one-input rule is imposed by MSN. MSP conformance is a distinct validation concern.
 
-`entity` describes the relevant domain entity, e.g. `User` or `"Booking Item"`. It is not a type declaration, schema, or foreign-key reference. Its maximum length is 20 Unicode characters.
+### 5.1 Pin syntax and placement
 
-On a composite frame, the upper left gives the node's identity. The family badge carries the symbol or letter, with its caption alongside. The upper right gives the effect (`r`, `w`, `x`) and the lower right carries the entity. These positions keep the annotations outside the internal circuit.
+~~~msn
+pin request { role: input side: west offset: 500 }
+pin result { role: output side: east offset: 500 }
+pin monitor { role: generic side: north offset: 250 }
+~~~
 
-### 2.4 Common node properties
+A pin may omit its property block or individual placement fields. Side is north, east, south or west. Offset is an integer 1..999 in thousandths along the selected face; north/south measure left-to-right, east/west top-to-bottom in owner-local coordinates. If side/offset are omitted, placement is derived, and must not be treated as an extra edge or change pin identity. Input defaults west, output east; generic has no semantic side constraint. Explicit duplicate side/offset on one owner is invalid; geometric coincidence at contour seams may require renderer disambiguation. Named pin movement changes presentation intent, not its incident endpoint identity.
 
-| Property | Syntax | Meaning |
+The inner face is on the local rectangular grid. The outer face uses the owner contour; conservative routing may use an additional lead to the rectangular envelope. A visual stub connecting faces represents identity, not an additional graph relation.
+
+### 5.2 Names and scope
+
+Names are case-sensitive identifiers. Each local scope has one namespace for its direct children and its own pins; each atomic/shared object has its own pin namespace. A trace is declared in a local area and references only endpoints visible in that area:
+
+- A bare name resolves to the scope's own pin, or a direct typed vertex with no declared pins.
+- A two-part name `child.pin` resolves to a direct child's declared pin (inner in the child scope, outer in the parent).
+- A local typed area without declared pins may be referenced as a black-box vertex by its parent. This does not imply any connection to its interior. Once it has declared pins, use them explicitly, avoiding an ambiguous default endpoint.
+- A neutral area is not a bare functional endpoint. Its named pins can be endpoints.
+- Deep descendant references, implicit ancestor/global lookup, and bypassing a local boundary are not canonical 2.0.0 edge references.
+
+Changing the coordinate scale does not change the scope. Shared membership does not introduce a namespace for its members. A child pin is visible only one boundary outward. Multiple levels require explicit incidence at each boundary. Paths used by an explorer or walk are not unrestricted edge endpoint references.
+
+## 6. Edges and the communication graph
+
+An edge belongs to the local area in whose coordinate space its endpoints are visible. Its operator encodes timing and initiation, not all information-flow directions.
+
+| Operator | Timing | Initiation |
 | --- | --- | --- |
-| `at` | `[x,y]` | Required placement in an enclosing layout |
-| `span` | `[w,h]` | Cell span, default `[1,1]` |
-| `kind` | identifier | Semantic specialization |
-| `label` | string | Override the letter or symbol, at most 3 runes |
-| `symbol` | `true` or `false` | Override the root visual setting for this node |
-| `sub` | string | Optional subtitle, at most 28 runes |
-| `effect` | identifier or string | Optional RWX annotation |
-| `entity` | identifier or string | Optional domain annotation |
-| `cap` | nonnegative number | Optional receive allocation ceiling on c/f |
-| `shape` | `[cols,rows]` | Direct composite refinement |
-| `scale` | `iso`, `aniso`, `expand` | Composite coordinate mapping |
-| `stack` | `left`, `right`, `top`, `bottom` | Inline wrapper stack orientation |
-| `port` | `in` or `out` | Interface-only, retained for exposed legacy composite ports |
-| `wraps` | qualified name | Flow-control reference wrapper, distinct from inline nesting |
+| -> | Synchronous | Left initiates |
+| -- | Synchronous | Either initiates |
+| ..> | Asynchronous | Left initiates |
+| .. | Asynchronous | Either initiates |
 
-Not all combinations are valid. In particular, atomic nodes have no independent scale, an inline wrapped child has no at/span, and an inline wrapper cannot also define its own composite children.
+A synchronous request may have a reverse response channel. Named pins can participate in many incidences, subject to explicit contract or traffic constraints. A crossing is not a junction. A bend, anchor, bridge or visual boundary stub is not a semantic edge. Distinct parallel edges are possible with distinct explicit channel identities; indistinguishable duplicate trace declarations are rejected. Self-edges between identical endpoint faces are rejected; different pins of the same entity are distinct endpoints.
 
-## 3. Wrappers
+~~~msn
+msn "2.0.0"
+area application {
+  space: local
+  shape: [6, 3]
+  pin request { role: input }
+  pin result { role: output }
 
-The ICF family tells you what a node represents. Its morphology tells you how it is built. A wrapper encloses one child with a distinct layer. A spatial composite provides a coordinate system for its positioned children.
-
-| Morphology | Definition | Layout |
-| --- | --- | --- |
-| Atomic | No internal children | Native ICF glyph |
-| Wrapped | One nested ICF child, optionally recursively | Directional onion stack |
-| Composite | Own positive shape with positioned children | Internal layout and a family badge |
-| Micro-composite | Scaled composite with a single-cell span | Atomic-sized die containing a scaled circuit |
-
-The last row is a specialized layout of a composite, not a fourth functional family.
-
-### 3.1 Inline wrapping
-
-An inline wrapper is declared by nesting one ICF node inside another without placing the nested child in a cell. Multiple layers form an ordered chain with the outermost wrapper farthest from the core. The layers belong to the same routed node. In MSN 1.2.0, an inline chain ends in an interface or a concrete implementation. A flow-control node can act as a layer around that core or stand on its own as a diamond.
-
-```text
-msn "1.2.0"
-ship stackLab {
-  shape: [2, 2]
-  input in
-  output out
-
-  f toLeft {
-    at: [0, 0]
-    kind: timeout
-    stack: left
-    c ad { kind: adapter i rp { kind: repository } }
-  }
-  f toRight {
+  area auth {
     at: [1, 0]
-    kind: retry
-    stack: right
-    c sv { kind: service }
-  }
-  f toTop {
-    at: [0, 1]
-    kind: lock
-    stack: top
-    c hd { kind: handler }
-  }
-  f toDown {
-    at: [1, 1]
-    kind: cache
-    stack: down
-    c db { kind: database }
-  }
-
-  in -> toLeft -> toRight -> out
-  toLeft -> toTop -> toDown -> toRight
-}
-```
-
-![Directional ICF onion stacks: left, right, top and bottom.](assets/wrappers-v120.svg)
-
-*Directional ICF onion stacks: left, right, top and bottom.*
-
-Use `stack: left` (default), `right`, `top` or `bottom`; `up` and `down` normalize to top and bottom. The orientation is visual, not execution semantics. The inline wrapper accepts at most one child and must not mix that child with positioned composite children or `wraps:`. External traces use the wrapper as their endpoint. The legacy reference form `f guard { at: [0,0] kind: timeout wraps: target }` links separate nodes and accepts concrete or flow-control targets.
-
-### 3.2 Circular interface wrappers
-
-A wrapped atomic interface keeps its circular core. Each layer draws as a semicircular band on the side selected by `stack`. The layer keeps the glyph and mark of its own family. A concrete core keeps its square and rectangular wrapper bands.
-
-In this example, a timeout and retry wrap an Order repository, an adapter wraps an event interface, and an interface wraps a query interface. The protection layer around the handler uses the rectangular form. The dispatcher stands on its own.
-
-![Semicircular bands on all four sides of interface cores, a rectangular handler wrapper, and a standalone flow-control diamond.](assets/interface-wrappers-v120.svg)
-
-In Studio, select **Interface Wrappers** in the examples catalog and play **Request through interface wrappers** to see which endpoints the traces reach.
-
-## 4. Composites
-
-### 4.1 Direct composite refinement
-
-A node may itself own a grid-like internal coordinate space. A positive shape and explicit child positions make this a composite rather than an inline wrapper. The node remains an ICF endpoint, while its internal components have their own identities and relations.
-
-```text
-msn "1.2.0"
-
-family platform {
-  label: "FAMILY · 2×2"
-  shape: [2, 2]
-
-  f timeout {
-    at: [0, 0]
-    kind: timeout
-
-    f retry {
-      kind: retry
-
-      f lock {
-        kind: lock
-
-        c handler {
-          kind: handler
-          effect: xwr
-          entity: Order
-        }
-      }
-    }
-  }
-
-  c checkout {
-    at: [1, 0]
+    span: [3, 3]
+    space: local
+    shape: [4, 2]
+    scale: iso
+    nature: c
     kind: service
-    effect: rwx
-    entity: Order
-    sub: "Checkout"
-    shape: [2, 1]
 
-    c val { at: [0, 0] kind: validator }
-    i repo { at: [1, 0] kind: repository }
-    val -> repo
+    pin in { role: input side: west offset: 500 }
+    pin out { role: output side: east offset: 500 }
+    c handler { at: [0, 0] kind: handler }
+    i repository { at: [2, 0] kind: repository }
+    in -> handler -> repository -> out
   }
 
-  f router {
-    at: [0, 1]
-    kind: router
-  }
-
-  grid workers {
-    at: [1, 1]
-    shape: [8, 8]
-    scale: iso
-
-    c w1 { at: [1, 1] label: "W1" }
-    c w2 { at: [6, 1] label: "W2" }
-    c w3 { at: [1, 6] label: "W3" }
-    c w4 { at: [6, 6] label: "W4" }
-  }
-
-  timeout -> router {
-    tau: cmd(Order)
-    send: 200
-    recv: 150
-  }
+  request -> auth.in
+  auth.out -> result
 }
-```
+~~~
 
-![Nested wrappers, direct composite Checkout and an ISO worker grid.](assets/fractal-v120.svg)
+This source has three local traces inside auth and two in application. The in/out faces identify the same logical pins across both scopes. No direct reference to auth.handler is permitted from application.
 
-*Nested wrappers, direct composite Checkout and an ISO worker grid.*
+## 7. Presentation and routing
 
-Expanded composites render their internal circuit inside the frame. The identity, effect, and entity stay at the corners described in the node annotations. The internal layout can contain further composites, and a wrapper can enclose an interface or concrete composite.
+A conforming implementation separates the document graph and local geometry from derived projection. An orthogonal router may use conservative exclusive allocations, symbol envelopes, pin leads, obstacle avoidance, channel spacing and hop bridges. Shared areas do not block routing. Different automatic paths do not change edge semantics; unresolved routing is a visible diagnostic, not grounds for deleting an edge.
 
-The validator enforces perimeter rules at Ship boundaries and bypass rules at inline wrappers. The older refined-concrete form with an internal grid also checks external access to exposed interfaces marked `port: in` or `port: out`.
+An optional Geometry profile preserves explicit side selection on bare typed endpoints and manually authored orthogonal routes in a structured `geometry` trace block. Waypoints are integer pairs in eighth-cell coordinates in the owning area, including route terminals at their envelope/face coordinates when representable. Boundary leads and exact pin projection remain derived. Invalid manual geometry is diagnosed and may have an automatic visual fallback; its stored intent must not be dropped. Editors must either retain manual routes or explicitly reject edits that would lose them. Themes, zoom, toolbar and selection are host preferences, not language semantics.
 
-### 4.2 Atomic-sized micro-composites
+The canonical model is equally useful to a declarative SVG renderer and an interactive editor. Render and Live may differ in rendering strategy, zoom, and optional supported profiles, but they must agree on core syntax, coordinate frames, identity, scope and incidence.
 
-A nested composite with `scale: iso` or `scale: aniso` and a single-cell span renders as an atomic-sized micro-composite. The internal vector circuit scales into its shell.
+## 8. Traffic and analysis profiles
 
-```text
-msn "1.2.0"
-ship demo {
+The 1.x traffic vocabulary remains part of the proposed language, rather than being discarded by the spatial reorganization. It is optional for a spatial-only implementation. A renderer/editor declaring profile support must preserve its fields and validate its rules. Unsupported profiles must be reported; an engine may retain an opaque/lossless construct for round trip only, explicitly without analysis. Silent stripping, including in comments, is not conformance.
+
+### 8.1 Packets and directional channels
+
+The unit $\tau$ is a logical information quantity, not a byte size. Preserve req/res, cmd/qry, de/ie, data/msg/sig packet kinds and named/custom packets. Named definitions are document-scoped. A label/parameter is at most 28 Unicode characters. A trace can use direct tau/send/recv metadata (directed operator) or explicit fwd/rev channel blocks, never both. A headless edge with directional rates requires explicit channels. Send and receive are nonnegative quantities per second; omission is different from zero. Explicit channels define traversability; for a directed edge a reverse traversal needs a rev channel.
+
+~~~msn
+area channels {
+  space: local
   shape: [3, 1]
-  input in
-  output out
-
-  c scorer { at: [0, 0] kind: rule effect: x entity: Score }
-
-  c ml_adapter {
-    at: [1, 0]
-    kind: adapter
-    effect: r
-    entity: Model
-    scale: iso
-    shape: [2, 1]
-
-    c enc { at: [0, 0] kind: mapper effect: x entity: Tensor }
-    c rpc { at: [1, 0] kind: adapter effect: r entity: Model }
-    enc -> rpc
-  }
-
-  c store { at: [2, 0] kind: database effect: w entity: Score }
-
-  in -> scorer -> ml_adapter -> store -> out
-}
-```
-
-![Atomic-sized micro-composite between two atomic nodes; zoom into ML adapter.](assets/micro-v120.svg)
-
-*Atomic-sized micro-composite between two atomic nodes; zoom into ML adapter.*
-
-The outer die is 50 by 50 native SVG units, or 60 by 60 when effect/entity annotations select the indexed glyph size. Internal composition no longer expands the parent tracks merely to fit the native size of this single-cell circuit. Other layout constraints can still enlarge the parent track; the die itself remains atomic-sized. The family badge and indices are drawn in the parent coordinate system and the inner circuit in its local scaled coordinate system. Zooming reveals live vector detail, not a raster thumbnail. The reference regression test is `TestV040MicroCompositeAtomicSizedFractalDie`.
-
-The shell reserves top and bottom annotation bands; the internal scale is computed against that reduced rectangle, rather than the entire parent cell. A larger span or `scale: expand` uses the ordinary composite layout. No separate footprint property is required or supported in this edition. Arbitrary user-defined fixed cell dimensions are not part of the language.
-
-## 5. Areas (GSF)
-
-All three inherit the same coordinate vocabulary: shape, placement, span and scale. A Family or Ship does not require a redundant Grid simply to hold nodes. An explicit Grid is useful when a separate geometric subdivision is required, including a miniature subdivision within a cell.
-
-The root of a document is one area and must have a positive shape. It can set `symbols` for the entire schematic. Placement, span, and scale belong to nested areas. Area labels can exceed three characters. A nested area may contain other areas or ICF nodes.
-
-### 5.1 Families and recursive Ships
-
-A Family groups components by concern. It does not perform computation or establish a mandatory contractual interface. A Ship, by contrast, creates a scope with an explicit perimeter.
-
-```text
-msn "1.2.0"
-
-ship auth {
-  shape: [2, 1]
-
-  input login
-  output database
-
-  family core {
-    at: [0, 0]
-    shape: [1, 1]
-
-    f timeout {
-      at: [0, 0]
-      kind: timeout
-
-      c handler {
-        kind: handler
-        effect: rx
-        entity: User
-      }
-    }
-  }
-
-  family persistence {
-    at: [1, 0]
-    shape: [2, 1]
-
-    i repository {
-      at: [0, 0]
-      kind: repository
-      effect: rw
-      entity: User
-    }
-
-    c adapter {
-      at: [1, 0]
-      kind: adapter
-      effect: rw
-      entity: User
-    }
-
-    repository -> adapter
-  }
-
-  login -> core.timeout
-
-  core.timeout -> persistence.repository {
-    tau: qry("User")
-    send: 100
-    recv: 200
-  }
-
-  persistence.adapter -> database
-}
-```
-
-![Auth Ship, families, inline wrapper and query channel.](assets/auth-v120.svg)
-
-*Auth Ship, families, inline wrapper and query channel.*
-
-In this example, the two families organize behavior and persistence. The handler is wrapped by a timeout. The repository is an interface; the SQL-facing adapter is concrete. The query has an offered rate of 100 and an allocated receive capacity of 200 packets/s, hence a positive normalized capacity margin.
-
-### 5.2 Boundary pins
-
-Ship declarations use `input name` and `output name`, optionally followed by a property block containing label, sub, effect and entity. The renderer draws a filled circular perimeter pin with the text IO. Input pins are positioned on the left, output pins on the right. The invocation arrows represent initiation, not all packet directions; a response can travel in the opposite direction. The role does not force every trace to point one way.
-
-Pins are not independently positioned grid children and do not consume a grid cell. Names share the Ship's local namespace with other children. Traces crossing into a Ship from outside must use its declared pins; nested Ships do not expose their internals transitively. A Ship area itself cannot be a trace endpoint.
-
-```text
-msn "1.2.0"
-
-ship application {
-  shape: [2, 2]
-
-  input ingress
-  output egress
-
-  ship auth {
-    at: [0, 0]
-    shape: [2, 1]
-    input in
-    output out
-
-    f guard {
-      at: [0, 0]
-      kind: timeout
-      c hd { kind: handler }
-    }
-    c sv { at: [1, 0] kind: service }
-
-    in -> guard -> sv -> out
-  }
-
-  ship booking {
-    at: [1, 0]
-    shape: [2, 1]
-    input in
-    output out
-
-    f lim {
-      at: [0, 0]
-      kind: rate_limit
-      c hd { kind: handler }
-    }
-    c sv { at: [1, 0] kind: service }
-
-    in -> lim -> sv -> out
-  }
-
-  ship payment {
-    at: [0, 1]
-    span: [2, 1]
-    shape: [2, 1]
-    input in
-    output out
-
-    f brk {
-      at: [0, 0]
-      kind: breaker
-      c hd { kind: handler }
-    }
-    c ad { at: [1, 0] kind: adapter }
-
-    in -> brk -> ad -> out
-  }
-
-  ingress -> auth.in
-  auth.out -> booking.in
-  booking.out -> payment.in
-  payment.out -> egress
-}
-```
-
-![Recursive application Ship with boundary-to-boundary communication.](assets/recursive-v120.svg)
-
-*Recursive application Ship with boundary-to-boundary communication.*
-
-The same abstraction works for an application, service, module, or smaller contractual subsystem. There is no mandatory one-input rule in the MSN engine, and no imposed microservice deployment size.
-
-## 6. Spatial geometry and fractal scales
-
-A parent area with shape $(W,H)$ accepts positioned children with $0\le x$, $0\le y$, positive spans $(w,h)$ and $x+w\le W$, $y+h\le H$. Siblings must not overlap. Coordinates are zero-based, column then row, with origin at the top-left.
-
-$$
-(x_u+w_u\le x_v)\lor(x_v+w_v\le x_u)\lor
-(y_u+h_u\le y_v)\lor(y_v+h_v\le y_u)
-$$
-
-Logical cell count is distinct from SVG extent. Tracks can grow to accommodate labels, nodes, and natural-scale children.
-
-| Scale | Behavior |
-| --- | --- |
-| `expand` | Natural 1:1 child layout; parent tracks may expand |
-| `iso` | Uniform aspect-preserving fit into available box |
-| `aniso` | Adjust child track proportions to fill available box while using a uniform glyph scale |
-
-Nested Families, Ships, and direct composite nodes default to `expand`. Ordinary nested Grids default to `iso` in this edition. Declare scale explicitly for portable intent.
-
-```text
-msn "1.2.0"
-family scaleLab {
-  shape: [3, 1]
-  grid isoBox {
-    at: [0, 0] shape: [4, 2] scale: iso
-    c a { at: [0, 0] kind: handler }
-    c b { at: [3, 1] kind: service }
-    a -> b
-  }
-  grid anisoBox {
-    at: [1, 0] shape: [2, 4] scale: aniso
-    c a { at: [0, 0] kind: handler }
-    c b { at: [1, 3] kind: service }
-    a -> b
-  }
-  grid expandBox {
-    at: [2, 0] shape: [2, 1] scale: expand
-    c a { at: [0, 0] kind: handler }
-    c b { at: [1, 0] kind: service }
-    a -> b
-  }
-  isoBox.b -> anisoBox.a
-  anisoBox.b -> expandBox.a
-}
-```
-
-![ISO, ANISO and EXPAND layouts with cross-scale traces.](assets/scales-v120.svg)
-
-*ISO, ANISO and EXPAND layouts with cross-scale traces.*
-
-For ordinary scaled areas, let $(W_c,H_c)$ be native child dimensions and $(W_p,H_p)$ the available parent rectangle. Then
-
-$$
-s=\min(1,W_p/W_c,H_p/H_c).
-$$
-
-For iso the scaled box is centered. For aniso local track dimensions are recomputed so the uniform scale fills the available rectangle. For micro-composites the available rectangle is the inner die after annotation bands and padding. At deeper levels world scale is the product of local scales:
-
-$$
-S_k=\prod_{j=1}^{k}s_j.
-$$
-
-The SVG transform hierarchy preserves local coordinates and metadata such as `data-scale-mode`, `data-scale` and `data-world-scale`. The Scale Navigator in Studio uses this hierarchy. Large grids beyond 64 rows or columns use uniform sparse track representation and lightweight pattern guides; the engine still stores and validates actual components and routes. Large sparse geometry is not a promise of unbounded runtime, memory, nesting or numerical precision. These SVG units are abstract, not physical nanometers.
-
-## 7. Edges and traffic
-
-Edges connect nodes or Ship pins. They are declared in an area or a composite scope. A trace can be chained; each pair is a separate edge.
-
-### 7.1 Packets and channels
-
-A trace may contain a label and zero or more declared logical channel annotations. For a simple directed trace, `tau`, `send` and `recv` can be specified directly. For directional channels use `fwd { ... }` and/or `rev { ... }`. A headless trace with rates requires explicit channel blocks. Do not mix the direct metadata form and explicit channel blocks on one trace.
-
-| Packet kind | Meaning |
-| --- | --- |
-| req / res | Request / response |
-| cmd / qry | Command / query |
-| de / ie | Domain event / integration event |
-| data / msg / sig | Data / message / signal |
-
-The engine accepts aliases and custom packet kinds. A packet can be named at document scope with `tau name { kind: de label: "BookingCreated" }` and referenced later, or declared inline with `tau: cmd("Book")`. The optional parameter may be an identifier or quoted string, at most 28 characters. This identifies the traffic type, not its serialized byte size.
-
-```text
-msn "1.2.0"
-tau booked { kind: de label: "BookingCreated" }
-grid channels {
-  shape: [3, 2]
   c caller { at: [0, 0] kind: service }
-  c booking { at: [1, 0] kind: handler cap: 200 }
-  i events { at: [2, 0] kind: event }
-  c peer { at: [0, 1] kind: service }
-  f dispatch { at: [1, 1] kind: dispatcher }
-  c sink { at: [2, 1] kind: worker }
-  caller -> booking {
+  c handler { at: [1, 0] kind: handler cap: 200 }
+  caller -> handler {
     fwd { tau: cmd("Book") send: 200 recv: 150 }
     rev { tau: res("Booking") send: 100 recv: 200 }
   }
-  booking ..> events { tau: booked send: 100 recv: 100 }
-  peer -- dispatch { fwd { tau: qry("Order") send: 50 recv: 75 } }
-  dispatch .. sink { fwd { tau: msg("Job") send: 20 recv: 0 } }
 }
-```
+~~~
 
-![Directional logical channels, packet labels and signed capacity weights.](assets/channels-v120.svg)
+### 8.2 Walk
 
-*Directional logical channels, packet labels and signed capacity weights.*
+A walk defines an ordered sequence of existing traversable traces; it does not create edges. Consecutive waypoints must be connected in the declared direction. Parallel ambiguous traces require a via operator or a uniquely matching packet. Scoped paths in a Walk may descend into local areas only through the same pin identity shared by its faces; they cannot bypass a boundary. A fully qualified waypoint path is resolved relative to the declaring local area; its individual hops must resolve to existing edges in their owning scopes. A bare typed area without pins is a black box, not an implied internal route. Pin face transition does not add a communication hop.
 
-Packet subscripts, endpoint rates, and signed capacity weights render as compact unboxed text. Studio can hide packet and rate annotations independently or enable capacity-state coloring.
+The step-by-step syntax uses path with at least two waypoints. The timed variant declares named paths with at least two waypoints and one or more named packets; each packet has positive integer quantity and nonnegative launch time (default zero). The variants cannot be mixed. Paths may revisit vertices/edges. As in MSN 1.2.0, the nominal playback hop duration is 1.14 seconds, independent of geometric length and display scale; a modeled pin transition adds zero duration. Processing at a capacity-limited concrete or flow-control vertex is $q/\mu$ seconds for an admitted whole batch. Without cap there is no additional processing delay; cap zero cannot process. Shared capacity uses arrival order across paths, with declaration order breaking exact ties. Back bounds the quantity waiting, excluding service; delay bounds wait and rejection releases queue space. Batch arrival that would exceed back rejects the whole packet. Each limit applies when declared. No runtime throughput is measured.
 
-### 7.2 Reference scope
+### 8.3 Flow
 
-Names are unique inside their local containment scope. Siblings and Ship pins cannot share a name. The first segment of a bare or dotted reference resolves from the innermost scope outward, then by unique global name. A local match takes precedence over a same-named root component. Each remaining segment resolves as a member of the preceding one. Ambiguous global names and missing members produce diagnostics.
+A flow declares named paths with nonnegative continuous current in $\tau/s$; all active paths in a scenario form an acyclic directed network. Paths follow the same scoped traversal and pin rules as Walk. The engine shares processing capacity across active paths and divides outgoing current proportionally to incoming rates.
 
-The root's identifier is registered as the root, but its immediate children's paths are normally root-relative. Legacy refinement and wrapper member forwarding have special handling. Resolution does not grant permission to cross a Ship or wrapper boundary.
-
-### 7.3 Walks
-
-A walk declares an ordered packet route over the schematic's existing traces. Place it inside a `grid`, `family`, or `ship` and give it a unique name within the document. Use at least two node or Ship pin references in `path`. Each consecutive pair must have a traversable trace. A walk can revisit nodes and traces and can return to its first waypoint.
-
-```msn
-msn "1.2.0"
-
-grid inventory {
-  shape: [2, 1]
-  c reserve { at: [0, 0] kind: service }
-  i stock { at: [1, 0] kind: repository }
-
-  reserve -- stock {
-    fwd { tau: qry(Stock) }
-    rev { tau: res(Stock) }
-  }
-
-  walk stock_check {
-    label: "Stock check and reply"
-    path: [reserve, stock, reserve]
-  }
-}
-```
-
-In the example, the outbound hop carries `qry(Stock)` and the return carries `res(Stock)`. The `--` and `..` traces allow either direction. For a directed trace (`->` or `..>`), declare a `rev` channel to use it in reverse. Waypoints follow the same reference scope as trace endpoints.
-
-If parallel traces make a hop ambiguous, put `via` and the trace operator after that hop's destination, as in `[reserve, stock via --, reserve via --]`. You can also add `tau: qry(Stock)` to a walk to identify a packet and help select a uniquely matching channel. With a walk-level `tau`, the player keeps that packet label across hops. Without it, the player shows each hop's channel packet when one is defined.
-
-In Studio, select **MSN v1.2.0**, then load **Walks (Booking and Inventory)** from **Examples** or render your own schematic. Pick a route in the diagram's **Walk** menu. The route highlights in the schematic palette. **Play** moves the packet from the source exit across the trace to the destination entry. Use the previous and next buttons or the slider to inspect each of those three steps per hop.
-
-### 7.4 Quantized packets on a shared timeline
-
-A quantized packet carries a quantity $q$ of logical units $\tau$. One dot can represent 500 requests. A timed walk groups one or more paths $P_i$, each with its own packets $\mathcal{T}_i$. Studio selects one walk at a time. All packets in that walk use the same clock $t$, in seconds, even when they start at different times or follow different paths.
-
-```msn
-walk morning_peak {
-  label: "Morning peak"
-
-  path checkout {
-    waypoints: [web, service.ingress, service.charge, receipt, result]
-    packet launch { quantity: 500 at: 0 tau: req(Checkout) }
-    packet follow_up { quantity: 80 at: 0.5 }
-  }
-
-  path retries {
-    waypoints: [retry, service.charge, receipt, result]
-    packet retry_batch { quantity: 60 at: 1.4 tau: cmd(RetryPayment) }
-  }
-}
-```
-
-- Each named path needs at least two waypoints and one packet. Names are unique within the walk for paths and within the path for packets. Use the same waypoint references and `via` qualifiers as the step-by-step syntax.
-- `quantity` is a positive integer. `at` is a launch time in seconds and defaults to zero. The optional packet-level `tau` labels the batch throughout its journey. Walk-level `tau` still disambiguates parallel traces and acts as a fallback packet label. A walk uses either the original `path: [...]` form or named paths.
-- A modeled hop takes 1.14 seconds across exit, trace, and entry. The hop duration is a playback convention independent of how long the trace looks. A node without `cap` adds no processing delay.
-- A node with positive capacity $\mu$ serves one whole packet at a time for $q/\mu$ seconds. Requests that arrive while it is busy wait in arrival order, across all paths in the selected walk. Exact arrival ties follow path and packet declaration order. A node with `cap: 0` cannot process the packet. Channel `send` and `recv` still describe static design rates.
-- Set `back` to bound the sum of the quantities waiting at a node, excluding the packet in service. The node rejects a whole arriving packet if it would overfill that buffer. Set `delay` to reject a queued packet when its maximum wait expires. A packet leaves the queue when it starts processing or times out, freeing its space. In Walk, each limit applies when declared.
-- Studio colors each packet separately. Waiting, blocked, and rejected packets appear at the incoming trace and mark the node as a hotspot. Batches in service show their processing time in the timeline. The **Walk time** slider scrubs all packets and highlights together. The arrow buttons jump between events. A rejection is instantaneous in the model. Its short visual cue is part of the playback.
-
-In **Quantized Walks (Checkout Peak)**, `service.charge` has `cap: 250`. The 500-unit packet arrives at $t=2.28$ s and finishes processing at $t=4.28$ s. By $t=3$ s both later packets are queued. The 60-unit retry arrived before the 80-unit follow-up and is served first. Try **Off peak** to compare a 40-unit packet without a hotspot.
-
-In **Admission limits**, the first batch takes 3 s to process. A 60-unit retry times out after 2 s of waiting. While it waits, the 150-unit buffer has too little room for the next batch of 100, which is rejected on arrival. A later batch can use the space released by the timeout.
-
-**Mode** selects Walk or Flow. Walk uses discrete packets and a shared time slider.
-
-### 7.5 Flow and injected current
-
-A `flow` declares a group of named paths carrying continuous logical current. Each path sets a default `current` in $\tau/s$ and uses `waypoints` to follow existing traces. In an HTTP schematic, one $\tau$ can stand for one request. In **Mode → Flow**, enable or disable paths and edit their current to compare scenarios. Moving dashes and arrows show current direction on active traces. At a hotspot, amber tiles stack beside the incoming trace to represent a queue and red tiles drop beside it to represent immediate rejection. These looping indicators illustrate the state of the scenario.
-
-```msn
-flow waiting {
-  label: "Queue and timeout"
-  path website {
-    waypoints: [web, ingress, processor, done, queued]
-    current: 3
-  }
-  path retries {
-    waypoints: [retry, ingress, processor, done, queued]
-    current: 4
-  }
-}
-```
-
-| Property | Unit | Effect |
+| Property | Unit | Rule |
 | --- | --- | --- |
-| `cap` | $\tau/s$ | Maximum processing rate at a concrete or flow-control node |
-| `back` | $\tau$ | Maximum quantity waiting in the node's buffer |
-| `delay` | seconds | Maximum permitted wait before capacity rejection. Defaults to 2 s |
-| `limit` | $\tau/s$ | Maximum rate admitted by an `f` node with `kind: rate_limiter`. The excess is rejected immediately |
+| cap | $\tau/s$ | Processing ceiling for a concrete or flow-control vertex |
+| back | $\tau$ | Waiting quantity limit |
+| delay | seconds | Maximum wait; defaults to 2 s for Flow |
+| limit | $\tau/s$ | Immediate admission limit for f with kind rate_limiter |
 
-A node without `cap` adds no processing limit. With `cap`, the effective buffer is the smaller of `back` and `cap × delay`. Omitting `back` uses `cap × delay`. At `cap: 0`, `back: 0`, or `delay: 0`, there is no waiting buffer. A limiter around an inline child applies its admission rate before the child's processing policy.
+With cap, effective waiting capacity is $\min(\mathrm{back},\mathrm{cap}\cdot\mathrm{delay})$ (omitted back uses the second term). Zero cap/back/delay means no waiting buffer. If offered current exceeds processing capacity, forwarded current is bounded, backlog grows at the excess rate, then excess is rejected when the buffer/wait limit is reached. A limiter rejects above its admission limit immediately, before a wrapped core's processing. A neutral area or boundary pin does not imply extra processing or capacity. Capacity of a typed area is modeled on its explicit black-box vertex; no automatic attribution of its capacity to descendants or duplicate charging at both faces is inferred. A traffic profile must diagnose a path with ambiguous typed-composite processing policy rather than invent a scheduler.
 
-For a steady arrival rate above capacity, the node forwards at most its capacity. The queue grows at the excess arrival rate until it reaches the effective buffer limit. The hotspot reports the growth rate, maximum wait, time to fill from empty, and the excess rate rejected once the wait limit or buffer is reached. Time to fill is an estimate under constant input. For `7 τ/s` offered at `cap: 5` with an effective buffer of `10 τ`, the queue grows at `2 τ/s`, takes 5 s to fill, and caps the estimated wait at 2 s. A limiter of `5 τ/s` rejects `2 τ/s` immediately at the same offered rate.
-
-Flow shares each node's capacity across all active paths and divides the outgoing current in proportion to the incoming rates. The paths in a single Flow must form an acyclic network. Its inputs are steady scenario values, and its estimates are distinct from Walk's packet-by-packet timeline. Trace-level `send` and `recv` continue to describe static channel rates.
-
-## 8. Capacity mathematics
+### 8.4 Capacity mathematics
 
 Capacity metadata is static design information, not measured throughput. For a logical channel let $s$ be the offered send demand and $r$ the allocated receive capacity, expressed in packets per second ($\tau/s$). Both are nonnegative and optional. Missing information is distinct from zero.
 
@@ -834,199 +435,137 @@ $$
 \sum_{e\in E_{\mathrm{in}}(v)}r_{v,e}\le\mu_v.
 $$
 
-Compare only allocations in compatible units and for a genuinely shared resource. An absent cap means there is no declared shared ceiling. The engine does not propagate demand through the graph, infer queue evolution, prove end-to-end throughput, or implement a scheduler. The reported accumulation is a potential rate deficit, not a measured number of queued items.
+Compare only allocations in compatible units and for a genuinely shared resource. An absent cap means there is no declared shared ceiling. This static channel calculation does not propagate demand through the graph, infer queue evolution, prove end-to-end throughput, or implement a scheduler. The separate Flow profile defines steady scenario propagation. The reported accumulation is a potential rate deficit, not a measured number of queued items.
 
 Warnings include `capacity_deficit`, `capacity_blocked` and `vertex_capacity_exceeded`. They are non-fatal engine analysis results; MSU may treat them as failures with `--strict-capacity`.
 
-## 9. Complete schematics
+## 9. Canonical grammar (draft)
 
-### 9.1 Booking
-
-Booking uses a Ship perimeter, a transaction wrapper with a concrete adapter inside it, and synchronous and asynchronous packet edges. The root enables vector symbols and the incoming handler selects its letter. The command from the validator to the service carries both send and receive rates.
-
-![Booking Ship with a letter-marked handler, vector symbols, and a transaction wrapper.](assets/booking-v120.svg)
-
-### 9.2 Walks
-
-The Booking and Inventory demo follows a request across a Ship boundary, into a nested service grid, out to Inventory and back, and finally to the response pin. The second walk repeats the Inventory round trip on the same physical trace. It uses a walk-level packet label throughout.
-
-![Booking and Inventory with the traces used by both walks.](assets/walks-v120.svg)
-
-### 9.3 Quantized Checkout
-
-A checkout service with two entry paths shares the same charge capacity. Load **Quantized Walks (Checkout Peak)** to compare the peak and off-peak schedules.
-
-![Checkout service with an ingress path and a retry path sharing the charge node.](assets/quantized-walks-v120.svg)
-
-### 9.4 Flow checkout
-
-In **Flow (Checkout Current)**, enable both entry paths and compare **Queue and timeout** with **Rate limiter**. In both scenarios the steady current delivered downstream is `5 τ/s`.
-
-![Two checkout scenarios with the same offered current.](assets/flows-v120.svg)
-
-### 9.5 Microshop (historical)
-
-The Microshop schematic shows how the v0.4.0 edition describes a larger architecture. Select the matching engine edition in Studio to explore its interior.
-
-![Microshop architecture: official v0.4.0 example.](assets/microshop-v040.svg)
-
-*Microshop architecture: official v0.4.0 example.*
-
-The example catalog evolves independently of the specification; examples in this edition's tagged source remain reproducible even when the live catalog adds more examples later.
-
-## 10. Lexical and syntactic reference
-
-MSN uses Go's `text/scanner` for identifiers, integers, floats, quoted strings and comments. Whitespace separates tokens; braces delimit scopes. Strings are double-quoted with Go-style escapes; line and block comments are supported. Trace operator characters must be adjacent. Positions use signed integer pairs, with bounds checked semantically. Rates and capacities are nonnegative numbers. The version directive accepts a three-part semantic version with optional leading v.
-
-The EBNF describes the canonical v1.2.0 syntax. The parser also accepts historical syntax and aliases. Validation applies structural constraints including positive shape, positioned children, and wrapper exclusivity.
+The following EBNF specifies the core and optional profile syntax together. Semantic checks enforce the applicability of properties and uniqueness. Whitespace separates tokens, braces delimit scopes, strings use double-quoted Go-style escapes, comments use // or /* */. Identifiers start with a Unicode letter or underscore, followed by letters, digits or underscores. Integers and finite numbers use decimal notation. Coordinates are integer pairs; capacity values are nonnegative. A 2.0.0 document begins with the explicit version directive. No implicit legacy version is permitted.
 
 ~~~ebnf
-document       = { version | tau-definition }, area, EOF ;
-version        = "msn", string ;  (* at most once *)
+document       = "msn", '"2.0.0"', { tau-definition }, area, EOF ;
+area           = "area", identifier, "{", { area-item }, "}" ;
+area-item      = area | vertex | pin | trace | walk | flow | area-property ;
+area-property  = placement | "space", ":", ("shared" | "local")
+               | "shape", ":", pair | "scale", ":", scale
+               | "nature", ":", nature | "symbols", ":", boolean
+               | semantic-property ;
+vertex         = nature, identifier, "{", { vertex-item }, "}" ;
+vertex-item    = placement | semantic-property | pin | wrapped
+               | "wraps", ":", reference | "stack", ":", side ;
+wrapped        = "wrapped", nature, identifier, "{", { vertex-item }, "}" ;
+nature         = "i" | "c" | "f" ;
+placement      = ("at" | "span"), ":", pair ;
+scale          = "identity" | "iso" | "aniso" ;
+semantic-property = "kind", ":", identifier
+               | ("label" | "sub"), ":", string
+               | ("effect" | "entity"), ":", scalar
+               | "symbol", ":", boolean
+               | ("cap" | "back" | "delay" | "limit"), ":", number ;
+pin            = "pin", identifier, [ "{", { pin-property }, "}" ] ;
+pin-property   = "role", ":", ("generic" | "input" | "output")
+               | "side", ":", side | "offset", ":", integer
+               | ("label" | "sub"), ":", string
+               | ("effect" | "entity"), ":", scalar ;
+side           = "north" | "east" | "south" | "west" ;
+trace          = reference, trace-step, { trace-step } ;
+trace-step     = operator, reference, [ ":", string ],
+                 [ "{", { trace-property }, "}" ] ;
+operator       = "->" | "--" | "..>" | ".." ;
+trace-property = "label", ":", string | channel-property | channel | geometry ;
+geometry       = "geometry", "{", { geometry-property }, "}" ;
+geometry-property = ("from" | "to"), ":", side
+               | "route", ":", "[", pair, ",", pair, { ",", pair }, "]" ;
+channel        = ("fwd" | "rev"), "{", { channel-property }, "}" ;
+channel-property = "tau", ":", packet | ("send" | "recv"), ":", number ;
 tau-definition = "tau", identifier, "{", { tau-property }, "}" ;
-tau-property   = "kind", ":", identifier
-               | ("label" | "param"), ":", string ;
-
-area           = area-kind, identifier, "{", { area-item }, "}" ;
-area-kind      = "grid" | "family" | "ship" ;
-area-item      = area | node | pin | trace | walk | flow | area-property ;
+tau-property   = "kind", ":", identifier | ("label" | "param"), ":", string ;
+packet         = identifier, [ "(", [ scalar ], ")" ] ;
 walk           = "walk", identifier, "{", { walk-property }, "}" ;
 walk-property  = "label", ":", string | "tau", ":", packet
                | "path", ":", waypoints | named-path ;
 named-path     = "path", identifier, "{", { path-item }, "}" ;
 path-item      = "waypoints", ":", waypoints | quantized-packet ;
 quantized-packet = "packet", identifier, "{", { packet-property }, "}" ;
-packet-property  = "quantity", ":", integer | "at", ":", number | "tau", ":", packet ;
+packet-property = "quantity", ":", integer | "at", ":", number
+               | "tau", ":", packet ;
 waypoints      = "[", reference, ",", waypoint, { ",", waypoint }, [ "," ], "]" ;
 waypoint       = reference, [ "via", operator ] ;
 flow           = "flow", identifier, "{", { flow-item }, "}" ;
 flow-item      = "label", ":", string | flow-path ;
 flow-path      = "path", identifier, "{", { flow-property }, "}" ;
 flow-property  = "waypoints", ":", waypoints | "current", ":", number ;
-pin            = ("input" | "output"), identifier,
-                 [ "{", { pin-property }, "}" ] ;
-pin-property   = ("label" | "sub"), ":", string
-               | ("effect" | "entity"), ":", scalar ;
-
-node           = node-kind, identifier, "{", { node-item }, "}" ;
-node-kind      = "i" | "c" | "f" ;
-node-item      = node | area | trace | node-property ;
-area-property  = layout-property | "symbols", ":", boolean ;
-layout-property = "label", ":", string
-               | ("shape" | "at" | "span"), ":", pair
-               | "scale", ":", scale ;
-node-property  = layout-property
-               | "sub", ":", string
-               | "kind", ":", identifier
-               | "symbol", ":", boolean
-               | ("effect" | "entity"), ":", scalar
-               | "port", ":", ("in" | "out")
-               | "cap", ":", number
-               | ("back" | "delay" | "limit"), ":", number
-               | "stack", ":", stack
-               | "wraps", ":", reference ;
-
-trace          = reference, trace-step, { trace-step } ;
-trace-step     = operator, reference, [ ":", string ],
-                 [ "{", { trace-property }, "}" ] ;
-operator       = "->" | "--" | "..>" | ".." ;
-trace-property = "label", ":", string | channel-property | channel ;
-channel        = ("fwd" | "rev"), "{", { channel-property }, "}" ;
-channel-property = "tau", ":", packet
-                 | ("send" | "recv"), ":", number ;
-packet         = identifier, [ "(", [ scalar ], ")" ] ;
 reference      = identifier, { ".", identifier } ;
 pair           = "[", integer, ",", integer, "]" ;
 scalar         = identifier | string ;
 boolean        = "true" | "false" ;
-scale          = "iso" | "aniso" | "expand" ;
-stack          = "left" | "right" | "top" | "bottom" | "up" | "down" ;
 ~~~
 
-Pins belong to Ships. The root area may set `symbols`, and ICF nodes may set `symbol`. Omit `at` and `span` on the root and inline wrapper children. Shape belongs to areas or composites. Stack requires an inline child. Port belongs to interfaces and cap belongs to concrete or flow-control nodes. Declare a composite's shape before its children. The reference implementation defines the exact lexical forms and diagnostics.
+Declaration ordering of properties is not semantic. A property can occur at most once per applicable block, apart from repeated named child/pin/edge/path declarations. Wrapped children have no placement, own pins or direct external references; wrapper stack is applicable only with an inline child (west default). Walk, Flow and trace chains are normalized into explicit hops/edges. The document's root is local; only local areas may own traces, walks or flows. A bare root has no parent span. A trace label is at most 24 Unicode characters. A route must be orthogonal and contain no adjacent duplicate points; implementations may impose and document resource limits.
 
-## 11. Validation and diagnostics
+## 10. Validation and interoperability
 
-Parsing and validation are independent of visual theme. Examples of errors include:
-
-| Invalid design | Reason |
+| Invalid state | Required result |
 | --- | --- |
-| Root with at, span or scale | Root establishes the coordinate system |
-| Missing or nonpositive shape | Layout requires positive dimensions |
-| Child outside bounds or overlapping sibling | Invalid placement |
-| Duplicate name in local scope | Ambiguous identity |
-| Unknown or ambiguous reference | Endpoint cannot be resolved |
-| Trace to an area or itself | Invalid communication endpoint |
-| Duplicate trace identity | Redundant relation with same endpoint/operator/channel signature |
-| Walk without a traversable trace between two waypoints | Choose consecutive connected endpoints in the permitted direction |
-| Ambiguous walk hop | Use `via` or specify a matching packet to identify one channel |
-| Named path without a packet or an explicit positive quantity | Every path must submit at least one quantized packet |
-| Mixed step-by-step and named paths in a walk | Choose one walk syntax per declaration |
-| External trace directly into a Ship's interior | Violates the perimeter |
-| External trace directly to an enclosed wrapper child | Bypasses the wrapper |
-| Inline wrapper chain ending in a flow-control node | In MSN 1.2.0, use an interface or concrete core |
-| Invalid effect or stack | Unsupported annotation |
-| `symbols` outside the root area or `symbol` outside an ICF node | Visual setting is in the wrong scope |
-| A non-boolean visual setting | Use `true` or `false` |
-| Negative capacity or rate | Invalid capacity metadata |
-| Implicit directional rates on a headless trace | Explicit channels required |
-| Mixing direct and explicit channel fields | Ambiguous channel declaration |
-| Old keywords op, ct, a, b in explicit 0.4 | Use ICF spelling |
+| Missing/unknown edition | Reject or explicit historical edition selection |
+| Missing/nonpositive local shape, out-of-bounds allocation | Reject |
+| Overlap of exclusive siblings | Reject |
+| Shared area with own shape, scale, owned children or edges | Reject |
+| Identity with shape different from span | Reject |
+| Atomic vertex with local shape | Use a typed area instead |
+| Duplicate scoped identifier | Reject |
+| Unknown pin, deep/bypassed boundary endpoint, ambiguous bare endpoint | Reject |
+| Neutral area as a bare endpoint | Declare and reference a pin |
+| Explicit duplicate pin face and offset | Reject |
+| Distinct entity shapes with coincident visual pins | Diagnose or disambiguate presentation |
+| Unsupported profile | Explicit diagnostic; no lossy conversion |
+| Invalid manual geometry | Diagnostic; preserve route intent |
+| Invalid traffic metadata, unresolved path, ambiguous hop | Reject analysis of affected declaration |
+| Visual routing failure | Diagnostic; preserve semantic edge |
 
-Node labels are limited to three Unicode characters, subtitles to 28, entities to 20, trace labels to 24, and packet parameters to 28. Ship pins have their own label/entity checks. A wrapper cycle through reference wrapping is rejected. Diagnostics carry a source position when available. Capacity warnings are returned separately from parsing errors.
+Implementation-specific limits (grid size, depth, memory, routing budget, precision) must be declared and reported. The existing Live engine limits dimensions to 1000 and nesting to 128; those are implementation limits, not claims that this draft has been implemented. Core source must be round-trippable semantically: parse, serialize, parse preserves identities, ownership, nature, pins, scoped edges and local transforms; formatting and ordinary nonsemantic comments need not be preserved.
 
-## 12. Rendering, inspection and execution
+### 10.1 Profiles and shared fixtures
 
-The reference renderer measures and places nested layouts, computes transforms, and routes traces orthogonally with PCB-style routing. SVG carries semantic data attributes for node identity, family, kind, effect, entity, pin role, scale, and edges. Native and WASM builds share the Go implementation. The analysis model includes root, engine and notation versions, nodes, edges, channel analyses, resolved walk hops, packet timelines, and warnings. A standard subkind's node record carries its canonical `kind` and human-readable `kindDescription`.
-
-| Render dimension | Values / default |
+| Profile | Capability |
 | --- | --- |
-| routing | rounded (default), chamfer, sharp |
-| arrows | sleek (default), open, classic, diamond |
-| crossings | hop (default), gap, plain |
-| board | pcb (default), dots, grid, clean |
-| density | compact, balanced (default), spacious |
-| subtitles, pads, guides | enabled by default |
-| showPackets, showRates | enabled by default |
-| capacityColoring | disabled by default |
-| traceWidth | 1.0–3.5, default 1.9 |
-| cornerSize | 4–18, default 10 |
+| Spatial Core | Areas, ICF, cells, transforms, universal pins and scoped edges |
+| Geometry | Explicit attachment and manual route intent |
+| Wrapper | Inline and reference behavioral wrappers |
+| Traffic | Packet/channel metadata and static capacity analysis |
+| Walk | Traversable paths and quantized packet timeline; depends on Traffic |
+| Flow | Continuous scenario analysis; depends on Traffic |
 
-These are rendering options, not MSN source properties. The inherited palette used for this specification allows MSD's copper themes to determine presentation.
+Spatial Core is the common target for both Render and Live. A build must advertise the edition and supported profiles independently of its commercial product name. Render and Live should share language conformance fixtures for canonical syntax, valid/invalid allocations, pin incidence, transforms, reference resolution and round trips; their rendering screenshots and interaction tests can remain separate. They need not share a rendering implementation or use the same release numbers.
 
-Studio Live provides version selection, vector zoom, and semantic inspection. To preview the engine checkout before tagging, run the MSU development workflow from `sdk/toolkit/msu`. [Hosted Studio Live](https://studio.microships.org/live/).
+### 10.2 Migration from 1.x
 
-~~~sh
-node bin/msu.js live --engine-dir ../msn-engine --studio-dir ../msn-studio
-node bin/msu.js vet ../msn-examples/v1.2.0/quantized-walks.msn --engine-dir ../msn-engine --json
-~~~
-
-Managed installs require an Engine tag and a Studio release that declares support for the edition. With those prerequisites, use `msu tags`, `msu add v1.2.0`, and `msu select v1.2.0`, then `msu render`, `msu vet`, or `msu live`. MSU, Engine, and Studio have independent release versions.
-
-## 13. Edition compatibility and limits
-
-Begin schematics for this edition with `msn "1.2.0"`. The `f` keyword means Flow Control in this edition and in explicit 0.4.x. Earlier notation used it for factories.
-
-| Edition | Canonical model |
+| Historical form | Proposed 2.0.0 representation |
 | --- | --- |
-| 0.1.0 / 0.2.0 | Earlier grid-centric notation, i/c/a/ct/f/b |
-| 0.3.0 | i/c/op/ct; typed packets, rates and capacity analysis |
-| 0.4.0 | ICF + GSF, IO pins, direct composition, onion stacks, micro-composites |
-| 1.0.0 | Canonical subkinds, letter and vector marks, visual settings, and lexical-first references |
-| 1.1.0 | Packet walks over existing traces, with route playback in Studio |
-| 1.2.0 | Semicircular interface wrappers, quantized Walks, and continuous Flow scenarios with queues, timeouts, and rate limits |
+| grid/family with independent shape | Neutral local area |
+| family used only as visual group | Shared area, only if original coordinates and ownership can be preserved |
+| ship | Local area with named input/output pins |
+| c composite with shape | Local area, nature c |
+| Atomic i/c/f | Same atomic spelling |
+| Legacy expand | Explicit identity only when shape equals span; otherwise choose explicit iso/aniso or revise parent allocation |
+| Legacy input/output declarations | pin with role input/output |
+| Pro @pro-group | Shared area with equivalent allocation, nature and pins |
+| Pro @pro-pin / @pro-edge | Native pin and scoped edge declarations |
+| Pro @pro-nature | Native nature or identity scale |
+| Pro @pro-ports / manual route | Geometry profile |
+| Legacy deep or ancestor lookup | Explicit scoped pins and edges; requires semantic review |
+| Inline onion stack | Explicit wrapped chain in Wrapper profile |
 
-When migrating earlier notation, use `c` with the appropriate kind for adapters, mappers, factories, and builders. Use `f` for controllers and operators that regulate flow. When moving from v0.4.0 to v1.0.0, check references whose first segment is shared by a local component and a root component. Run historical schematics with their exact engine edition. The published documentation selector lists editions with their own documentation tags.
+Conversion is not guaranteed lossless when legacy natural track expansion, implicit deep access, wrappers, or crossing traffic metadata cannot be mapped unambiguously. Reject ambiguous conversions instead of inventing contracts, capacity or endpoint equivalences. Historical edition readers remain independent and immutable. The 1.2.0 reference, including complete historical grammar, simulation examples and figures, is retained in [legacy-1.2.0.md](legacy-1.2.0.md). Existing 1.2.1 implementations may have additional behavior not captured by that historical reference.
 
-MSN describes architecture. Walk timelines model traffic under the declared quantities and capacities. They do not execute the system or measure runtime traffic. SVG scale is abstract. The code's validation and renderer are authoritative where this descriptive reference and the parser differ. Future protocol formalization, arbitrary perimeter sizing, more detailed behavioral analyses and relation indexing are separate work.
+## 11. Implementation boundary and publication
 
-## 14. Reproducibility
+MSN 2.0.0 is a **draft**, not the version of either executable. Render currently supports the 1.x language with SVG rendering and analysis; Live currently supports a strict subset of 1.2.1 plus Pro annotations and interactive editing. Neither currently implements this canonical core. Both must be migrated, tested against shared fixtures, and release compatible editions before claiming 2.0.0 support. Live-specific edit operations, local persistence, themes and camera controls are not required of Render.
 
-- Reference implementation and regression fixtures. [MSN Engine](https://github.com/microships/msn-engine).
-- Booking, the ontology laboratory, Walks, and historical schematics. [MSN Examples](https://github.com/microships/msn-examples).
-- HTML and PDF compiler. [MSD](https://github.com/microships/msd).
+This specification owns the common model and syntax, not product-specific rendering and distribution. Product-specific documentation and examples may be maintained alongside their respective versioned engines. The shared specification remains the authority for language conformance once ratified.
 
-Build the figures using the exact reference engine, then compile with MSD. The version builder generates HTML/PDF for this checkout and previously published documentation tags. Studio Site consumes those static artifacts without modifying its private runtime catalog or database.
+The figures in this draft are explanatory SVG diagrams adapted from the Live ontology, not executable engine renderings. Existing 1.2.0 figures remain unchanged. Generate HTML/PDF with MSD independently of engine assets; do not regenerate 2.0.0 engine figures or publish this as a released edition before a compatible implementation exists.
 
 ---
 

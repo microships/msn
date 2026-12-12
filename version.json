@@ -1,6 +1,7 @@
 {
-  "version": "1.2.0",
-  "label": "MSN 1.2.0 · Quantized Walks and Flow",
+  "version": "2.0.0",
+  "label": "MSN 2.0.0 · Spatial Incidence (draft)",
+  "status": "draft",
   "msp": "0.1.1",
-  "mspStatus": "Historical baseline. The ICF and GSF ontologies are defined by this MSN edition."
+  "mspStatus": "Historical baseline; draft is a proposed shared notation, not an amendment of MSP or a released engine edition."
 }
