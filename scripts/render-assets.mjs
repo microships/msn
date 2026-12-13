@@ -1,3 +1,4 @@
+import { symbolLibrary } from './symbols.mjs';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -39,11 +40,12 @@ for (const name of ['universal-pins', 'interface-wrappers', 'checkout']) {
   figures.set(name + suffix, readFileSync(join(examplesDir, name + '.msn'), 'utf8'));
 }
 
+const symbols = 'roles' + suffix;
 const references = [...specification.matchAll(/!\[[^\r\n\]]*\]\(assets\/([\w-]+)\.svg\)/g)]
   .map(([, name]) => name)
   .filter(name => name.endsWith(suffix));
 for (const name of references) {
-  if (!figures.has(name)) throw new Error('No MSN source for figure ' + name);
+  if (name !== symbols && !figures.has(name)) throw new Error('No MSN source for figure ' + name);
 }
 
 
@@ -57,6 +59,9 @@ for (const [name, source] of figures) {
     throw new Error('Failed rendering ' + name + ': ' + JSON.stringify(result.diagnostic));
   }
   rendered.set(name, result.svg);
+}
+if (specification.includes(`assets/${symbols}.svg`)) {
+  rendered.set(symbols, symbolLibrary(specification, version, globalThis.msnRender));
 }
 // Do not write partial figure sets if any source fails.
 mkdirSync(assetsDir, { recursive: true });

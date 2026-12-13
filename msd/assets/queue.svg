@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="lesson experiment" viewBox="0 0 660 286" role="img">
+<title>Checkout buffer at three demand levels</title>
+<desc>With service capacity five and ten available slots, the queue remains empty at two or five per second. At eight, ten slots fill in ten thirds of a second.</desc>
+<rect width="660" height="286" rx="12" fill="var(--surface)"/>
+<g class="tag">
+ <text x="29" y="35">WAITING  /  τ</text>
+ <text x="457" y="35">DELIVERED</text>
+ <text x="457" y="118">QUEUE GROWTH</text>
+ <text x="457" y="201">TIME TO FILL</text>
+</g>
+<path class="grid" d="M56 67H403 M56 144H403 M56 221H403 M56 67V221 M143 67V221 M230 67V221 M317 67V221 M403 67V221"/>
+<g class="mono" text-anchor="end">
+ <text x="43" y="73">10</text><text x="43" y="150">5</text><text x="43" y="227">0</text>
+</g>
+<g class="mono" text-anchor="middle">
+ <text x="56" y="249">0</text><text x="143" y="249">1</text><text x="230" y="249">2</text><text x="317" y="249">3</text><text x="403" y="249">4 s</text>
+</g>
+<g class="peak">
+ <path d="M56 221L345.17 67H403V221Z" fill="var(--accent)" fill-opacity=".12"/>
+ <path class="wire" d="M56 221L345.17 67H403"/>
+ <path d="M345.17 67V221" class="guide"/>
+ <circle cx="345.17" cy="67" r="5" class="pin"/>
+ <circle cx="56" cy="221" r="6" class="signal queue-motion"/>
+ <text x="340" y="54" text-anchor="end" class="mono">full · 3.33 s</text>
+ <g class="stat"><text x="457" y="76">5 τ/s</text><text x="457" y="159">+3 τ/s</text><text x="457" y="242">3.33 s</text></g>
+</g>
+<g class="stable">
+ <path class="wire" d="M56 221H403"/>
+ <text x="75" y="199" class="mono">empty queue</text>
+ <g class="stat"><text x="457" y="76" class="low">2 τ/s</text><text x="457" y="76" class="even">5 τ/s</text>
+ <text x="457" y="159">0 τ/s</text><text x="457" y="242">Never</text></g>
+</g>
+</svg>

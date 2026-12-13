@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 235" role="img" class="lesson">
+<title>Reading a request across the boundary of core</title>
+<desc>The same pin is named core.ingress by the caller and ingress by the service. A request travels two hops.</desc>
+<defs>
+ <pattern id="hop-grid" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="var(--border)"/></pattern>
+</defs>
+<rect width="660" height="235" rx="12" fill="var(--surface)"/>
+<rect width="660" height="235" fill="url(#hop-grid)"/>
+<rect x="333" y="16" width="308" height="203" rx="7" class="zone"/>
+<text x="25" y="43" class="tag">01  /  BOARD</text>
+<text x="360" y="43" class="tag">02  /  CORE</text>
+<g class="wire">
+ <path d="M123 118H333 M333 118H512"/>
+ <path d="M311 112l9 6-9 6m183-12 9 6-9 6"/>
+</g>
+<g class="part">
+ <rect x="51" y="82" width="72" height="72" rx="5"/>
+ <rect x="512" y="82" width="72" height="72" rx="5"/>
+</g>
+<use href="#msn-role-c-service" x="63" y="94" width="48" height="48"/>
+<use href="#msn-role-c-service" x="524" y="94" width="48" height="48"/>
+<g class="pin"><circle cx="123" cy="118" r="6"/><circle cx="333" cy="118" r="8"/></g>
+<g text-anchor="middle">
+ <text x="87" y="181">caller</text><text x="548" y="181">service</text>
+ <text x="223" y="97" class="mono">caller.request</text><text x="421" y="97" class="mono">ingress</text>
+ <text x="239" y="149" class="mono">core.ingress</text>
+ <text x="226" y="203" class="tag">HOP 1</text><text x="418" y="203" class="tag">HOP 2</text>
+</g>
+<path d="M291 144 L322 127" class="guide"/>
+<circle cx="123" cy="118" r="6" class="signal hop-motion"/>
+</svg>

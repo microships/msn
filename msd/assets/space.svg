@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 260" class="lesson" role="img">
+<title>Parent allocation and local coordinates</title>
+<desc>A two by two region starting at column two and row one in the parent grid has its own six by six local grid.</desc>
+<rect width="660" height="260" rx="12" fill="var(--surface)"/>
+<g class="tag"><text x="30" y="32">PARENT  /  6 × 4</text><text x="431" y="32">LOCAL  /  6 × 6</text></g>
+<g class="grid">
+ <path d="M52 64h240v160H52Z M92 64v160 M132 64v160 M172 64v160 M212 64v160 M252 64v160 M52 104h240 M52 144h240 M52 184h240"/>
+ <path d="M431 54h180v180H431Z M461 54v180 M491 54v180 M521 54v180 M551 54v180 M581 54v180 M431 84h180 M431 114h180 M431 144h180 M431 174h180 M431 204h180"/>
+</g>
+<g text-anchor="middle" class="mono">
+ <text x="72" y="56">0</text><text x="112" y="56">1</text><text x="152" y="56">2</text><text x="192" y="56">3</text><text x="232" y="56">4</text><text x="272" y="56">5</text>
+ <text x="32" y="89">0</text><text x="32" y="129">1</text><text x="32" y="169">2</text><text x="32" y="209">3</text>
+</g>
+<path class="guide" d="M212 104L431 54 M212 184L431 234"/>
+<rect x="132" y="104" width="80" height="80" class="zone"/>
+<rect x="431" y="54" width="180" height="180" class="zone"/>
+<path class="pin" d="M132 104h40v40h-40ZM431 54h30v30h-30Z"/>
+<g text-anchor="middle">
+ <text x="360" y="131" class="mono">at [2,1]</text><text x="360" y="160" class="mono">span [2,2]</text>
+ <text x="523" y="76" class="mono">[0,0]</text>
+</g>
+</svg>

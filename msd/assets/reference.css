@@ -1,0 +1,95 @@
+.msd-chapter { --sea: color-mix(in srgb, var(--text) 47%, #1bac9e); }
+.msd-chapter h1 {font: 720 clamp(1.85em,4vw,2.65em)/1.12 system-ui,sans-serif;letter-spacing:-.05em;margin-bottom:.32em}
+.msd-chapter h2 {border-top:1px solid var(--border);padding-top:1em;font:700 1.7em/1.2 system-ui,sans-serif;letter-spacing:-.035em}
+.msd-chapter h3 {font-size:1.08em;color:var(--accent)}
+.msd-chapter ul {padding-left:1.4em}
+.msd-chapter li {margin:.24em 0}
+.msd-chapter li::marker, .msd-chapter summary {color:var(--accent)}
+.msd-chapter details {margin:1em 0;border-left:2px solid var(--border);padding-left:1em}
+.msd-chapter summary {cursor:pointer;font-weight:600}
+.msd-chapter details pre {font-size:.94em}
+.msd-chapter :is(h2,h3) {scroll-margin-top:1em}
+.msd-chapter .contents {display:flex;flex-wrap:wrap;gap:.3em 1.3em;margin:1.1em 0}
+.msd-chapter .contents a {text-decoration:none;border-bottom:1px solid var(--border)}
+.msd-chapter .contents a:hover {border-color:currentColor}
+.msd-chapter .edition {color:var(--muted);font-size:.93em}
+.msd-chapter .msd-svg:has(> svg[aria-hidden="true"]) {position:absolute}
+.msd-chapter .motion {display:flex;gap:.55em;align-items:center;font-size:.86em;cursor:pointer;width:fit-content}
+.msd-chapter input {accent-color:var(--accent)}
+.msd-chapter .role {width:2.5em;height:2.5em;vertical-align:middle;margin-right:.5em;color:var(--text);background:var(--surface);border:1.5px solid var(--accent);padding:2px}
+.role.i {border-radius:100%;border-color:var(--sea)}
+.role.c {border-radius:4px}
+.role.f {transform:rotate(45deg) scale(.77);border-radius:3px}
+.role.f use {transform:rotate(-45deg) scale(1.16);transform-origin:50% 50%}
+.msd-chapter table:has(.role) td:first-child {white-space:nowrap}
+.msd-chapter .lesson {font:600 18px system-ui,sans-serif;fill:var(--text)}
+.lesson .zone {stroke:var(--accent);fill:var(--accent);fill-opacity:.085;stroke-width:1.7}
+.lesson .tag {font:650 15px ui-monospace,monospace;letter-spacing:1.1px;fill:var(--accent)}
+.lesson .mono {font:16px ui-monospace,monospace;fill:var(--muted)}
+.lesson .stat {font-size:29px;font-weight:680}
+.lesson .grid,.lesson .guide {fill:none;stroke:var(--muted);stroke-width:1.35;stroke-opacity:.5}
+.lesson .guide {stroke-dasharray:4 4}
+.lesson .wire {fill:none;stroke:var(--accent);stroke-width:2.4;stroke-linejoin:round}
+.lesson .part {fill:var(--background);stroke:var(--accent);stroke-width:2}
+.lesson .pin, .lesson .signal {fill:var(--sea);stroke:var(--surface);stroke-width:1.5}
+.lesson .signal {fill:var(--text)}
+.msd-chapter fieldset {display:flex;gap:.5em;flex-wrap:wrap;margin:1.4em 0 .6em;padding:0;border:0;min-width:0}
+.msd-chapter legend {font-weight:bold;padding:0 0 .5em}
+.msd-chapter fieldset label {border:1px solid var(--border);border-radius:6px;padding:.36em .6em;cursor:pointer}
+.msd-chapter fieldset label:has(:checked){border-color:var(--accent);color:var(--accent)}
+.stable,.stable .even {display:none}
+.msd-chapter:has(#low:checked,#even:checked) .stable,.msd-chapter:has(#even:checked) .even {display:inline}
+.msd-chapter:has(#low:checked,#even:checked) .peak,.msd-chapter:has(#even:checked) .low {display:none}
+@keyframes msn-hop {0%{transform:translateX(0)}45%{transform:translateX(210px)}90%,100%{transform:translateX(389px)}}
+@keyframes msn-forward {to{transform:translateX(412px)}}
+@keyframes msn-stack {to{transform:translateX(176px)}}
+@keyframes msn-clock {to{transform:translateX(480px)}}
+@keyframes msn-queue {0%{transform:translate(0,0)}83.333%{transform:translate(289.17px,-154px)}100%{transform:translate(347px,-154px)}}
+@media screen and (prefers-reduced-motion:no-preference){
+ .hop-motion {animation:msn-hop 2.534s linear infinite}
+ .stack-motion {animation:msn-stack 1.4s ease-in-out infinite}
+ .forward {animation:msn-forward 2.6s linear infinite}
+ .reverse {animation:msn-forward 2.6s linear infinite reverse}
+ .sweep {animation:msn-clock 3.2s linear infinite}
+ .queue-motion {animation:msn-queue 4s linear infinite}
+ .msd-chapter:has(#stop-motion:checked) .lesson * {animation-play-state:paused}
+}
+@media (prefers-reduced-motion:reduce),print{
+ .lesson .signal,.lesson .sweep,.msd-chapter .motion {display:none}
+}
+@media screen and (max-width:600px){
+ .msd-chapter :is(td,th) {padding:.5em .27em;overflow-wrap:anywhere}
+ .msd-chapter .role {margin-right:0}
+ .msd-chapter .lesson {font-size:20px}
+ .lesson .tag {font-size:17px;letter-spacing:.5px}
+ .lesson .mono {font-size:18px}
+ .msd-chapter .katex-display {font-size:.88em}
+}
+@media print{
+ .msd-chapter {font-size:11px;line-height:1.42}
+ .msd-ui,.msd-chapter .contents {display:none}
+ .msd-chapter h1 {margin-top:0}
+ .msd-chapter .lesson {max-height:195px}
+ .msd-chapter h3 {margin:1.15em 0 .35em}
+ .msd-chapter :is(p,ul,ol,table,details,.katex-display) {margin:.65em 0}
+ .msd-chapter :is(h3,.katex-display) {break-after:avoid}
+ .msd-chapter :is(
+   .print-page,
+   [id$="-flow-control-f"],
+   [id$="-one-allocation-one-public-target"],
+   [id$="-static-channel-capacity"],
+   [id$="-flow-change-the-demand"],
+   [id$="-checkout-open-in-either-studio"]
+ ) {break-before:page}
+ .msd-chapter details::details-content {display:block;content-visibility:visible}
+ .msd-chapter details {border:0;padding:0}
+ .msd-chapter summary {break-after:avoid;list-style:none}
+ .msd-chapter h2 {break-before:page;margin-top:0}
+ .msd-chapter h2:first-of-type {break-before:auto}
+ .msd-chapter pre,.katex-display {break-inside:avoid}
+ .msd-chapter pre {font-size:10px;padding:.6em}
+ .msd-chapter .checkout-source pre {font-size:9px;line-height:1.29}
+ .msd-chapter :is(th,td) {padding:.25em .55em}
+ .msd-chapter .role {width:2.1em;height:2.1em}
+ .msd-chapter table, .msd-chapter .msd-svg {break-inside:avoid}
+}

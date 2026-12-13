@@ -1,12 +1,40 @@
+<link rel="stylesheet" href="assets/reference.css">
+
 # Microship Schematic Notation
 
-**MSN 2.1.0 · Pins, wrappers and traffic**
+<div class="edition">MSN 2.1.0  ·  Render + Live  ·  MSP 0.1.1</div>
 
-Render and Live accept the same schematic. A developer can draw a boundary with pins, trace a request through a wrapper and evaluate a backlog without maintaining a second source file. This edition defines the document and its analysis. Editors choose their own layout, interaction and playback controls. MSP 0.1.1 remains the independent protocol baseline.
+<nav class="contents" aria-label="Jump to a topic">
+<a href="#1-read-a-schematic">Start</a><a href="#2-space-and-ownership">Space</a><a href="#3-symbols">Symbols</a><a href="#4-wrappers">Wrappers</a><a href="#5-pins-and-traces">Pins</a><a href="#6-packets-and-channels">Channels</a><a href="#7-walks-and-flows">Traffic</a><a href="#8-exchange-and-migration">Exchange</a>
+</nav>
+
+<label class="motion"><input type="checkbox" id="stop-motion"> Pause animations</label>
+<img alt="MSN vector symbol definitions" src="assets/roles-v210.svg">
 
 ## 1. Read a schematic
 
-The caller below sends a request through a named pin. The family exposes the other end of that connection. Inside the family, the same pin starts a second edge to a service. Following the two edges crosses one boundary and traverses exactly two hops.
+### Two hops, one boundary
+
+![Explanatory diagram of two hops through one pin](assets/hops.svg)
+
+1. `caller.request → core.ingress` reaches the boundary.
+2. `ingress → service` continues inside `core`.
+
+**One pin, two names.** Crossing between its faces adds zero hops.
+
+$$
+t_{\mathrm{travel}}=2\times1.14\,\mathrm{s}=2.28\,\mathrm{s}
+$$
+
+### File structure
+
+- Start with `msn "2.1.0"`. Declare optional named packets, then one root.
+- Use `{ … }` for blocks, `field: value` for properties and `"…"` for strings.
+- Names are case-sensitive. A dot qualifies a reference.
+- Whitespace, line comments and block comments carry no meaning.
+
+<details class="print-page">
+<summary>Compare the two-hop source with Render</summary>
 
 ~~~msn
 msn "2.1.0"
@@ -30,26 +58,47 @@ grid board {
 }
 ~~~
 
-![Two edges meet at one pin on the core boundary](assets/universal-pins-v210.svg)
+![Render output of two edges meeting at the core boundary](assets/universal-pins-v210.svg)
 
-The first declaration selects the edition. Use exactly **msn "2.1.0"** for new documents. Optional named packets precede one root. Braces delimit declarations. Fields use a name and value separated by a colon. Whitespace and normal line and block comments have no semantic role. Names are case-sensitive identifiers. Double quotes delimit strings. A dot separates names in a qualified reference.
+</details>
 
 ## 2. Space and ownership
 
-A local space has a rectangular matrix of cells. In **shape**, the first integer counts columns and the second counts rows. Each dimension ranges from 1 through 1000. The top left cell is [0, 0], x increases toward the right and y increases downward. The root owns the first space and has no parent allocation.
+![Explanatory diagram of a 2 by 2 allocation with a 6 by 6 local grid](assets/space.svg)
 
-A child declares **at** in its parent. Its **span** defaults to [1, 1]. Both span dimensions must be positive. A child at [x, y] with span [w, h] covers cells from x through x + w − 1 and y through y + h − 1. Its entire allocation must fit inside its parent. Exclusive siblings cannot overlap. A child may refine one cell into a much larger internal matrix.
+- **shape** counts columns and rows, each from 1 to 1000.
+- **at** locates a child in its parent. The root has no allocation.
+- **span** defaults to `[1,1]`. Exclusive siblings cannot overlap.
+- **Origin** is the top left. $x$ increases rightward and $y$ downward.
 
-| Declaration | Coordinate system | Boundary |
+### Fit inside a parent of size $W\times H$
+
+$$
+\begin{aligned}
+0\le x &< x+w\le W\\
+0\le y &< y+h\le H
+\end{aligned}
+$$
+
+The last occupied cell is $(x+w-1,\,y+h-1)$.
+
+### Who owns the cells?
+
+| Declaration | Coordinates | Boundary |
 | --- | --- | --- |
-| grid | Own shape | Optional generic pins |
-| area with space local | Equivalent to grid | Optional generic pins |
-| family | Own shape, nested domains | Optional generic pins |
-| ship | Own shape, private internals | Declared input and output contracts |
-| area with space shared | Inherits parent space | Optional generic pins |
-| i, c or f with shape | Own local refinement | Optional generic pins on the outer component |
+| `grid`, `area` with `space: local` | Own | Generic pins |
+| `family` | Own, nested domains | Generic pins |
+| `ship` | Own, private | Inputs and outputs |
+| `area` with `space: shared` | Parent | Generic pins |
+| `i`, `c` or `f` with `shape` | Own | Outer pins |
 
-A shared area is a non-owning selection of parent cells. Its members are the exclusive siblings fully enclosed by its rectangle. It may overlap other allocations. It has no shape, scale, children or internal traces. Moving the boundary changes membership without reparenting any object. A grid, family, ship or area can carry an optional **nature** of i, c or f. This classification has no implicit effect on routing or capacity.
+- A shared rectangle groups fully enclosed exclusive siblings. It can overlap other allocations.
+- Moving it changes membership. Children and traces stay in the parent.
+- Omit `shape`, `scale`, children and internal traces on shared areas.
+- Optional `nature` on a grid, family, ship or area assigns `i`, `c` or `f` without changing routing or capacity.
+
+<details class="print-page">
+<summary>Open a shared area with an audit pin</summary>
 
 ~~~msn
 msn "2.1.0"
@@ -70,70 +119,98 @@ area app {
 }
 ~~~
 
-A nested local space may declare **scale**. Use **iso** to preserve cell proportions, **aniso** to fill the allocation independently on each axis, **expand** for natural expansion and **identity** when shape equals span. Write the scale explicitly when presentation matters. Render sizes the printed board, while Live projects a movable canvas. Cell addresses, connectivity and packet times are independent of display size.
+</details>
 
-## 3. Interface, Concrete and Flow Control
+### Scale
 
-An interface (i) describes a contract. A concrete component (c) performs work or stores state. A flow control component (f) regulates passage or execution. Use **kind** to select a role within the family. The tables give the conventional letter marks and representative symbols. A viewer can simplify the artwork at low zoom.
+| Mode | Projection |
+| --- | --- |
+| `iso` | Preserve cell proportions |
+| `aniso` | Fill width and height independently |
+| `identity` | Require `shape` = `span` |
+| `expand` | Allow natural expansion |
+
+Declare `scale` on nested local spaces. Zoom and layout leave addresses, connectivity and packet times unchanged.
+
+## 3. Symbols
+
+- **I** defines a contract. **C** does work or stores state. **F** controls execution.
+- Choose a `kind` within its family. Render 2.1.0 supplies the marks below.
+- At low zoom a viewer may show the letter alone.
 
 ### Interface (`i`)
 
-| Identifier | Letter | Vector symbol | Semantic role |
-| --- | --- | --- | --- |
-| `repository` | R | Persistence cylinder | A contract for accessing stored domain information |
-| `client` | C | Outbound socket and arrow | An outbound contract to another component or service |
-| `command` | M | Forward triangle | A contract for requesting a change |
-| `query` | Q | Precision probe | A contract for requesting information |
-| `event` | E | Lightning impulse | A contract for announcing an occurrence |
+| Mark | Kind | Role |
+| --- | --- | --- |
+| <svg class="role i" aria-hidden="true"><use href="#msn-role-i-repository"/></svg> R | `repository` | Read or write a store |
+| <svg class="role i" aria-hidden="true"><use href="#msn-role-i-client"/></svg> C | `client` | Call another service |
+| <svg class="role i" aria-hidden="true"><use href="#msn-role-i-command"/></svg> M | `command` | Request a change |
+| <svg class="role i" aria-hidden="true"><use href="#msn-role-i-query"/></svg> Q | `query` | Ask for data |
+| <svg class="role i" aria-hidden="true"><use href="#msn-role-i-event"/></svg> E | `event` | Announce an event |
 
 ### Concrete (`c`)
 
-| Identifier | Letter | Vector symbol | Semantic role |
-| --- | --- | --- | --- |
-| `handler` | H | Entry bracket and arrow | Receives and handles an incoming request or message |
-| `service` | S | Silicon die | Groups related application operations |
-| `rule` | R | Logic fork | Expresses a domain decision or invariant |
-| `adapter` | A | Opposing terminals | Connects components with different interfaces |
-| `factory` | F | Construction stem | Creates instances using a construction policy |
-| `builder` | B | Stacked layers | Assembles an object in successive steps |
-| `mapper` | M | Mapping arrow | Transforms information between representations |
-| `worker` | W | Rotor | Performs a unit of background work |
-| `validator` | V | Checkmark | Checks information against declared constraints |
-| `database` | D | Persistence cylinder | Stores and retrieves persistent information |
-| `job` | J | Calendar | Represents a scheduled unit of work |
-| `flow` | O | Origin terminal and arrow | Coordinates steps in an application operation |
+| Mark | Kind | Role |
+| --- | --- | --- |
+| <svg class="role c" aria-hidden="true"><use href="#msn-role-c-handler"/></svg> H | `handler` | Handle a request |
+| <svg class="role c" aria-hidden="true"><use href="#msn-role-c-service"/></svg> S | `service` | Run an operation |
+| <svg class="role c" aria-hidden="true"><use href="#msn-role-c-rule"/></svg> R | `rule` | Decide a policy |
+| <svg class="role c" aria-hidden="true"><use href="#msn-role-c-adapter"/></svg> A | `adapter` | Bridge interfaces |
+| <svg class="role c" aria-hidden="true"><use href="#msn-role-c-factory"/></svg> F | `factory` | Create an instance |
+| <svg class="role c" aria-hidden="true"><use href="#msn-role-c-builder"/></svg> B | `builder` | Assemble in steps |
+| <svg class="role c" aria-hidden="true"><use href="#msn-role-c-mapper"/></svg> M | `mapper` | Transform data |
+| <svg class="role c" aria-hidden="true"><use href="#msn-role-c-worker"/></svg> W | `worker` | Run background work |
+| <svg class="role c" aria-hidden="true"><use href="#msn-role-c-validator"/></svg> V | `validator` | Check constraints |
+| <svg class="role c" aria-hidden="true"><use href="#msn-role-c-database"/></svg> D | `database` | Persist data |
+| <svg class="role c" aria-hidden="true"><use href="#msn-role-c-job"/></svg> J | `job` | Schedule work |
+| <svg class="role c" aria-hidden="true"><use href="#msn-role-c-flow"/></svg> O | `flow` | Coordinate steps |
 
-### Flow Control (`f`)
+### Flow control (`f`)
 
-| Identifier | Letter | Vector symbol | Semantic role |
-| --- | --- | --- | --- |
-| `timeout` | T | Clock | Bounds the time allowed for an operation |
-| `retry` | R | Circular retry arrow | Allows another attempt after a failure |
-| `rate_limiter` | L | Threshold gauge | Constrains the rate at which work is admitted |
-| `circuit_breaker` | B | Open switch | Interrupts calls to a failing dependency |
-| `lock` | K | Padlock | Grants exclusive access to a resource |
-| `cache` | C | Memory plates | Reuses previously retrieved or computed information |
-| `dispatcher` | D | Directed branches | Hands work or messages to recipients |
-| `router` | O | Destination switch | Chooses a destination for a message |
-| `fanin` | I | Converging paths | Converges multiple incoming paths into one |
-| `fanout` | F | Diverging paths | Branches one incoming path into multiple paths |
-| `transaction` | X | Opposing arrows | Groups changes under an atomic outcome |
-| `auth` | A | Key | Applies an authentication or authorization policy |
-| `semaphore` | S | Permit slots | Grants access through a bounded set of permits |
-| `idempotency` | Y | Deduplication mark | Suppresses duplicate effects of equivalent operations |
-| `bulkhead` | H | Isolation partitions | Isolates groups of work or resources |
-| `recover` | V | Shield | Contains or handles a failure |
-| `mux` | M | Input selector | Selects one of several inputs |
-| `demux` | U | Output selector | Selects which output receives a single input |
-
+| Mark | Kind | Role |
+| --- | --- | --- |
+| <svg class="role f" aria-hidden="true"><use href="#msn-role-f-timeout"/></svg> T | `timeout` | Bound the wait |
+| <svg class="role f" aria-hidden="true"><use href="#msn-role-f-retry"/></svg> R | `retry` | Try again |
+| <svg class="role f" aria-hidden="true"><use href="#msn-role-f-rate_limiter"/></svg> L | `rate_limiter` | Limit admissions |
+| <svg class="role f" aria-hidden="true"><use href="#msn-role-f-circuit_breaker"/></svg> B | `circuit_breaker` | Stop failing calls |
+| <svg class="role f" aria-hidden="true"><use href="#msn-role-f-lock"/></svg> K | `lock` | Enforce exclusive access |
+| <svg class="role f" aria-hidden="true"><use href="#msn-role-f-cache"/></svg> C | `cache` | Reuse a result |
+| <svg class="role f" aria-hidden="true"><use href="#msn-role-f-dispatcher"/></svg> D | `dispatcher` | Assign recipients |
+| <svg class="role f" aria-hidden="true"><use href="#msn-role-f-router"/></svg> O | `router` | Choose a destination |
+| <svg class="role f" aria-hidden="true"><use href="#msn-role-f-fanin"/></svg> I | `fanin` | Merge paths |
+| <svg class="role f" aria-hidden="true"><use href="#msn-role-f-fanout"/></svg> F | `fanout` | Branch paths |
+| <svg class="role f" aria-hidden="true"><use href="#msn-role-f-transaction"/></svg> X | `transaction` | Commit atomically |
+| <svg class="role f" aria-hidden="true"><use href="#msn-role-f-auth"/></svg> A | `auth` | Check identity or rights |
+| <svg class="role f" aria-hidden="true"><use href="#msn-role-f-semaphore"/></svg> S | `semaphore` | Bound concurrency |
+| <svg class="role f" aria-hidden="true"><use href="#msn-role-f-idempotency"/></svg> Y | `idempotency` | Suppress duplicate effects |
+| <svg class="role f" aria-hidden="true"><use href="#msn-role-f-bulkhead"/></svg> H | `bulkhead` | Isolate resources |
+| <svg class="role f" aria-hidden="true"><use href="#msn-role-f-recover"/></svg> V | `recover` | Contain failure |
+| <svg class="role f" aria-hidden="true"><use href="#msn-role-f-mux"/></svg> M | `mux` | Select an input |
+| <svg class="role f" aria-hidden="true"><use href="#msn-role-f-demux"/></svg> U | `demux` | Select an output |
 
 ### Metadata
 
-An ICF component can carry a short **label** of up to three Unicode characters and a **sub** title of up to 28 characters. An area title uses its label. The **effect** letters r, w and x describe read, write and execute effects. The **entity** names their subject in up to 20 characters. An interface may use **port** in or out. A root **symbols** boolean and a component **symbol** boolean guide glyph selection. These are presentation preferences.
+| Field | Meaning |
+| --- | --- |
+| `label` | Up to 3 Unicode characters on ICF components. Area labels supply titles. |
+| `sub` | Subtitle, up to 28 characters |
+| `effect` | `r` read · `w` write · `x` execute |
+| `entity` | Subject of the effect, up to 20 characters |
+| `port` | Interface direction, `in` or `out` |
+| `symbols` / `symbol` | Boolean glyph preference at root / component |
 
 ## 4. Wrappers
 
-An inline chain occupies the allocation of its outermost node. The outer node owns the connection target and any pins. Each layer encloses one unallocated ICF child. The last child must be concrete or an interface. No enclosed child declares at, span, shape or pins. The optional **wrapped** marker before a child makes containment explicit. The **stack** direction may be left, right, top or bottom. It determines the side occupied by successive bands. The outer layer sits farthest from the core. A concrete core uses equal-height strips in a horizontal stack. An interface core uses curved bands around the circle.
+![Explanatory cross-section of an interface stack and a concrete stack](assets/stack.svg)
+
+### Read from the outside in
+
+- **Deadline** encloses retry, then a repository. Interface cores use curved bands.
+- **Transaction** encloses an adapter. Horizontal stacks on concrete cores use equal-height strips.
+- **Stack** points `left`, `right`, `top` or `bottom`. The outermost layer sits farthest from the core.
+
+<details>
+<summary>Open both stacks in MSN</summary>
 
 ~~~msn
 msn "2.1.0"
@@ -151,30 +228,70 @@ grid policies {
 }
 ~~~
 
-![Interface and concrete wrappers with a shared external target](assets/interface-wrappers-v210.svg)
+</details>
 
-The separate **wraps** reference on a flow controller names an already allocated concrete or flow-control target. A reference cannot form a cycle or accompany an inline child or composite layout. Inline policies participate in analysis at their external waypoint. A nested space, a shared area and a behavioral wrapper each have distinct ownership rules.
+### One allocation, one public target
+
+- The outer node owns the allocation, pins and external waypoint.
+- Each layer encloses one ICF child. The chain ends in `i` or `c`.
+- Omit `at`, `span`, `shape` and pins on enclosed children. The `wrapped` marker is optional.
+- Connect to the outer waypoint. Inline policies participate there in traffic analysis.
+
+### Separate reference
+
+- A flow controller can name an allocated concrete or flow-control target with `wraps`.
+- Exclude cycles, inline children and composite layouts on that controller.
+
+<details>
+<summary>View the Render example with four stack directions</summary>
+
+![Interface and concrete wrappers from the shared catalog](assets/interface-wrappers-v210.svg)
+
+</details>
 
 ## 5. Pins and traces
 
-A generic pin declaration takes a name, **side** and **offset**. The optional role is generic. The four sides are north, east, south and west. An integer offset from 1 through 999 gives thousandths of side length. Measure from left to right on a horizontal side and top to bottom on a vertical side. Thus east at 500 means the middle of the right edge. Pin names share a scope with child names. Two pins cannot occupy the same side and offset on one object.
+### Place a pin
 
-Ships use **input name** and **output name**. Inputs appear on the west face and outputs on the east face. An optional block carries contract metadata. Only the declared pins provide access across a ship boundary.
+`pin request { side: east offset: 500 }`
 
-An inner trace names a local pin directly. An outer trace qualifies a direct child's pin with the child name. Both references denote the same endpoint. The inner face points opposite the outer face. A qualified path can descend through a grid or family to an atomic leaf. A composite boundary requires a declared pin. A trace cannot target private ship internals, an enclosed wrapper child or itself.
+$$
+p=A+\frac{k}{1000}(B-A),\qquad 1\le k\le999
+$$
 
-| Operator | Timing | Initiation |
+- $A,B$ are side endpoints. Measure `north` and `south` left to right, `west` and `east` top to bottom.
+- Use an integer offset $k$. The example sits halfway down the right edge.
+- The role defaults to generic. Pins and children share names in one scope. Each side/offset pair must be unique per object.
+- Ships expose `input name` on the west and `output name` on the east. Optional blocks carry contract metadata.
+
+### Follow a trace
+
+| Operator | Timing | Initiator |
 | --- | --- | --- |
-| -> | Synchronous | Left initiates |
-| -- | Synchronous | Either initiates |
-| ..> | Asynchronous | Left initiates |
-| .. | Asynchronous | Either initiates |
+| `->` | Synchronous | Left |
+| `--` | Synchronous | Either |
+| `..>` | Asynchronous | Left |
+| `..` | Asynchronous | Either |
 
-A sequence such as **a -> b -> c** expands to two traces. Each segment may carry a quoted label and a block of channel attributes. Trace labels have at most 24 characters. An edge crossing in the drawing adds no connection.
+- `a -> b -> c` expands into two traces. A visual crossing adds no connection.
+- Qualify a child pin with its owner. Inside, use its bare name and the opposite face.
+- Descend through grids and families to atomic leaves. Cross composite boundaries at declared pins.
+- Exclude self-links, private ship internals and enclosed wrapper children.
+- Each segment accepts a quoted label of up to 24 characters, channel attributes, then optional `geometry`.
 
-### Geometry
+### Manual geometry
 
-An optional **geometry** block follows the channel block on a segment. It requires both **from** and **to** sides. A side attached to a pin must match the relevant face. A manual route between unpinned endpoints may contain 2 through 256 points. Each integer coordinate is expressed in eighths of a cell from 0 through 8000. Consecutive points must differ on exactly one axis.
+$$
+(x,y)=\left(\frac{u}{8},\frac{v}{8}\right),\quad u,v\in\{0,\ldots,8000\}
+$$
+
+- Specify both `from` and `to` sides. Match the relevant pin face.
+- Between unpinned endpoints, use 2–256 points. Change exactly one axis per step.
+- Live uses clear manual routes and recomputes blocked ones. Render preserves geometry and draws its own path from the sides.
+- Route length has no effect on travel time.
+
+<details>
+<summary>Open a two-point manual route</summary>
 
 ~~~msn
 msn "2.1.0"
@@ -187,11 +304,22 @@ grid lane {
 }
 ~~~
 
-Live can use an obstacle-free manual route and otherwise recomputes the projection. Render retains the route in its model and computes SVG paths for its own layout using the endpoint sides. Route length never changes a traffic result.
+</details>
 
 ## 6. Packets and channels
 
-The unit $\tau$ is a logical information quantity, not a byte size. Preserve req/res, cmd/qry, de/ie, data/msg/sig packet kinds and named/custom packets. Named definitions are document-scoped. A label/parameter is at most 28 Unicode characters. A trace can use direct tau/send/recv metadata (directed operator) or explicit fwd/rev channel blocks, never both. A headless edge with directional rates requires explicit channels. Send and receive are nonnegative quantities per second; omission is different from zero. Explicit channels define traversability; for a directed edge a reverse traversal needs a rev channel.
+![Explanatory diagram of forward and reverse channel allocations](assets/channels.svg)
+
+### One trace, two directions
+
+- $\tau$ measures logical information. Rates use $\tau/\mathrm{s}$.
+- Use `req/res`, `cmd/qry`, `de/ie`, `data/msg/sig` or custom packets. Labels and parameters allow 28 Unicode characters.
+- Declare `tau bookingRequest { kind: req label: "Booking" }` before the root. Reuse it with `tau: bookingRequest`.
+- Directed traces accept direct `tau`, `send` and `recv` **or** explicit `fwd` and `rev` blocks.
+- Explicit channels determine traversal. Use `rev` to return on a directed trace. Headless traces need explicit channels for directional rates.
+
+<details>
+<summary>Open the Book request and Booking response</summary>
 
 ~~~msn
 msn "2.1.0"
@@ -207,28 +335,111 @@ area channels {
 }
 ~~~
 
-Declare a reusable packet before the root, for example **tau bookingRequest { kind: req label: "Booking" }**. Reference it with **tau: bookingRequest**. A reverse channel carries traffic from the target back to the source. A static warning describes a channel allocation independently of any timed scenario.
+</details>
+
+### Static channel capacity
+
+Let $s\ge0$ denote demand and $r\ge0$ the receive allocation.
+
+$$
+\Delta=r-s,\quad a=\max(0,-\Delta),\quad u=\max(0,\Delta)
+$$
+
+$$
+w=\begin{cases}0&s=r=0\\ \Delta/\max(r,s)&\text{otherwise}\end{cases}
+$$
+
+$$
+\rho=\begin{cases}s/r&r>0\\0&s=r=0\\+\infty&r=0,\ s>0\end{cases}
+$$
+
+| Send | Receive | Weight $w$ | State |
+| ---: | ---: | ---: | --- |
+| — | — | — | Unspecified |
+| 100 | — | — | Partial |
+| 0 | 0 | 0 | Idle |
+| 100 | 100 | 0 | Equilibrium |
+| 100 | 200 | +0.50 | Spare |
+| 200 | 150 | −0.25 | Deficit |
+| 20 | 0 | −1.00 | Blocked |
+
+- $a$ is potential deficit, $u$ spare capacity, $-1\le w\le 1$ the normalized weight and $\rho$ utilization. A dash means omitted.
+- At a concrete or flow-control node with explicit `cap`, warn when compatible incoming allocations exceed its shared ceiling. Count `rev` at its receiving end.
+
+$$
+\sum_{e\in E_{\mathrm{in}}(v)}r_{v,e}>\mu_v
+$$
+
+- Without `cap` there is no declared shared ceiling. Static allocations alone cannot predict queue length or end-to-end throughput.
 
 ## 7. Walks and flows
 
-A walk follows existing traces. A simple walk declares **path: [a, b, c]** and may include a label and a packet type. Each destination may select a parallel trace with **via** followed by the operator. Consecutive waypoints must be traversable in that direction. A route may revisit the same trace. The path is relative to the declaring scope and may identify internal hops with qualified names. Crossing from one face of a pin to the other consumes no hop.
+### Walk · follow packets in time
 
-A timed walk instead declares named paths with **waypoints** and named packets. Each packet specifies a positive integer quantity, optional nonnegative start time **at** in seconds (default zero) and optional **tau**. The variants cannot be mixed. Each traversal takes 1.14 seconds. A batch of quantity q at capacity μ takes q/μ seconds to process. Capacity is shared in arrival order, with declaration order breaking ties. Backlog limits apply to waiting quantities. A packet that cannot fit is rejected as a whole. The timeline distinguishes travel, processing, queued, blocked and rejected states.
+- **Simple** — `path: [a, b, c]`. Optional label and packet type. Repeated hops are allowed.
+- **Timed** — named paths with `waypoints` and named packets. Choose one walk form.
+- Each destination must be reachable. Use qualified names relative to the declaring scope and `via` plus an operator to select a parallel trace.
+- A timed packet carries positive integer `quantity`, optional `tau` and nonnegative `at` in seconds, default 0.
 
-A flow declares named paths with waypoints and nonnegative **current** per second. Active paths form an acyclic directed network. Their incoming rates share capacity proportionally. A viewer may evaluate different currents without rewriting the scenario.
+$$
+t_{\mathrm{travel}}=1.14\,n_{\mathrm{hops}}\ \mathrm{s}
+\qquad t_{\mathrm{service}}=\frac{q}{\mu}\quad(\mu>0)
+$$
 
-| Property | Unit | Rule |
+![Explanatory timing diagram of the two Checkout batches at process](assets/burst.svg)
+
+- **Checkout → Payment burst** sends 12 units and then 4, half a second apart.
+- The second batch waits $2.4-0.5=1.9$ seconds. Arrival order wins, then declaration order.
+- Waiting limits apply to whole batches. A batch that cannot fit is rejected in full.
+- Timeline states include travel, processing, queued, blocked and rejected.
+
+### Flow · change the demand
+
+<fieldset><legend>Checkout → Peak demand</legend>
+<label><input type="radio" id="low" name="demand"> 2 τ/s</label>
+<label><input type="radio" id="even" name="demand"> 5 τ/s</label>
+<label><input type="radio" id="high" name="demand" checked> 8 τ/s</label>
+</fieldset>
+
+![Explanatory model of a ten-slot buffer at a capacity of five per second](assets/queue.svg)
+
+- Set `current` per named path in $\tau/\mathrm{s}$, starting at zero or above.
+- Active paths form an acyclic directed network. They share service proportionally.
+- Boundaries add no processing time. Current overrides leave the source unchanged.
+
+| Field | Unit | Meaning |
 | --- | --- | --- |
-| cap | $\tau/s$ | Processing ceiling for a concrete or flow-control vertex |
-| back | $\tau$ | Waiting quantity limit |
-| delay | seconds | Maximum wait; defaults to 2 s for Flow |
-| limit | $\tau/s$ | Immediate admission limit for f with kind rate_limiter |
+| `cap` | $\tau/\mathrm{s}$ | Concrete or flow-control ceiling $\mu$ |
+| `back` | $\tau$ | Waiting limit $b$ |
+| `delay` | $\mathrm{s}$ | Maximum wait $d$, default 2 for Flow |
+| `limit` | $\tau/\mathrm{s}$ | Immediate admission limit on `f rate_limiter` |
 
-With capacity μ, the effective waiting buffer is the smaller of back and μ times delay. An omitted back uses the time bound. The default Flow delay is two seconds. A rate limiter rejects excess immediately. When input exceeds capacity, the queue grows until it fills. The model reports the limiting node, delivered current, queue growth, time to fill and rejected current as applicable. Boundaries add no implicit service time.
+### When does the queue fill?
 
-### Worked example
+Assume constant demand $\lambda$ and an initially empty queue.
 
-Open **Checkout** in either Studio. A batch passes through a timeout and retry wrapper, then through a service and a transaction. At the declared demand of 8 per second, the service forwards 5 and accumulates 3 per second. Ten waiting places fill in about 3.33 seconds. At 2 per second the service forwards all 2. The packet timeline and the continuous rate estimate describe separate experiments.
+$$
+B=\min(b,\mu d),\quad g=\max(0,\lambda-\mu)
+$$
+
+$$
+Q(t)=\min(B,gt),\qquad t_{\mathrm{full}}=\frac{B}{g}\quad(g>0)
+$$
+
+- Omitted `back` gives $B=\mu d$. A limiter rejects excess immediately.
+- At the Checkout service, $\mu=5$, $b=10$, $d=2$. Demand 8 delivers 5 and grows the queue by 3 per second.
+- Once full, excess is rejected. At demand 2 or 5 the queue stays empty.
+
+$$
+t_{\mathrm{full}}=\frac{10}{8-5}\,\mathrm{s}\approx3.33\,\mathrm{s}
+$$
+
+### Checkout · open in either Studio
+
+![Render output of Checkout with both wrapper shapes](assets/checkout-v210.svg)
+
+<details class="checkout-source">
+<summary>Open the complete Checkout example</summary>
 
 ~~~msn
 msn "2.1.0"
@@ -288,66 +499,38 @@ ship checkout {
 }
 ~~~
 
-![Checkout crosses the service boundary twice and uses both wrapper shapes](assets/checkout-v210.svg)
-
-### Channel capacity
-
-Capacity metadata is static design information, not measured throughput. For a logical channel let $s$ be the offered send demand and $r$ the allocated receive capacity, expressed in packets per second ($\tau/s$). Both are nonnegative and optional. Missing information is distinct from zero.
-
-When both are declared, the engine computes
-
-$$
-\Delta=r-s,\qquad
-a=\max(0,s-r),\qquad
-u=\max(0,r-s).
-$$
-
-$$
-w=\begin{cases}0&s=r=0\\(r-s)/\max(r,s)&\text{otherwise}\end{cases}
-\qquad -1\le w\le 1.
-$$
-
-For $r>0$, utilization $\rho=s/r$. Both zero is idle with $\rho=0$; positive demand and zero receive capacity produces a blocked state with infinite utilization represented explicitly in the model.
-
-| Send | Receive | Weight | State |
-| ---: | ---: | ---: | --- |
-| omitted | omitted | — | unspecified |
-| 100 | omitted | — | partial |
-| 0 | 0 | 0 | idle |
-| 100 | 100 | 0 | equilibrium |
-| 100 | 200 | +0.50 | spare |
-| 200 | 150 | −0.25 | deficit |
-| 20 | 0 | −1.00 | blocked |
-
-For a concrete or flow-control node with an explicit `cap`, the engine sums incoming declared receive allocations (reversing channel destination for rev) and warns if their sum exceeds the node ceiling.
-
-$$
-\sum_{e\in E_{\mathrm{in}}(v)}r_{v,e}\le\mu_v.
-$$
-
-Compare only allocations in compatible units and for a genuinely shared resource. An absent cap means there is no declared shared ceiling. This static channel calculation does not propagate demand through the graph, infer queue evolution, prove end-to-end throughput, or implement a scheduler. The separate Flow profile defines steady scenario propagation. The reported accumulation is a potential rate deficit, not a measured number of queued items.
-
+</details>
 
 ## 8. Exchange and migration
 
-MSN 2.1.0 is the common baseline for the two engines and their Studios. A valid round trip preserves the graph, ordered wrapper layers, pins, channels, packet timing and flow results. A writer may normalize whitespace, expand trace chains, omit an explicit generic role, remove the optional wrapped marker or spell a local area as grid. Line comments and formatting are outside the exchange contract.
+### Round trip
 
-Both engines read the 1.2.1 example corpus, including the historical Live annotations. Live preserves the source edition when saving a legacy document. Use the following translations when migrating a file. Change the header after translating all annotations. A header change alone risks losing information in older tools.
+- **Preserve** the graph, layer order, pins, channels, packet timing and flow results.
+- **Allow** whitespace changes, expanded trace chains, implicit generic roles, optional `wrapped` and `grid` for local areas.
+- **Expect** comments and formatting to change. Layout, playback and interaction belong to each editor.
+- **Reject** invalid geometry, overlaps between exclusive siblings, missing references and untraversable paths. Failed edits preserve the previous valid graph.
+- **Report** capacity warnings separately from validation errors.
 
-| Historical construct | MSN 2.1.0 form |
+### From 1.2.1 to 2.1.0
+
+Both engines read the legacy examples. Live retains their edition on save. Translate annotations before changing the header.
+
+| Historical form | MSN 2.1.0 |
 | --- | --- |
-| @pro-pin | Named pin with side and offset |
-| @pro-edge | Ordinary scoped trace between the same endpoints |
-| @pro-group | Shared area with its original at, span, nature and pins |
-| @pro-nature | Nature field or identity scale |
-| @pro-ports | Geometry block after the segment attributes |
-| Ship input and output | Keep the contract declarations |
-| Inline wrapper | Keep the nested ICF chain and stack |
-| Deep access into private space | Declare boundary pins and split the trace into scoped hops |
+| `@pro-pin` | Named pin with side and offset |
+| `@pro-edge` | Scoped trace with the same endpoints |
+| `@pro-group` | Shared area retaining at, span, nature and pins |
+| `@pro-nature` | Nature field or identity scale |
+| `@pro-ports` | Geometry after segment attributes |
+| Ship inputs and outputs | Preserve the contract |
+| Inline wrapper | Preserve chain and stack |
+| Private access | Split into scoped hops at boundary pins |
 
-Treat invalid geometry, overlap, missing references and untraversable paths as errors. Capacity warnings are analysis results. A failed edit must preserve the previous valid graph. The shared catalog includes ten schematics. The exchange checks import each into Live, export and re-open it, then compare both analysis models and the two SVG renderings from the same Render build.
+### Compatibility
 
-The 2.0.0 draft remains an archived proposal. This edition defines the implemented syntax above. Engine, Studio and language releases may advance independently.
+- The ten shared schematics round-trip through Live and the same Render build. Compare analysis models and SVGs.
+- The 2.0.0 draft remains archived. Engine, Studio and language versions advance independently.
+- MSP 0.1.1 remains the independent protocol baseline.
 
 ---
 

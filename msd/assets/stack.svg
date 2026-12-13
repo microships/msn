@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 194" role="img" class="lesson">
+<title>One endpoint per stack</title>
+<desc>Timeout and retry enclose a repository. A transaction encloses an adapter. Only deadline and transaction can be addressed.</desc>
+<rect width="660" height="194" rx="12" fill="var(--surface)"/>
+<g text-anchor="middle">
+<text x="161" y="31" class="tag">deadline</text><text x="514" y="31" class="tag">transaction</text>
+<path d="M47 51A161 161 0 0 0 47 143H99A117 117 0 0 1 99 51Z" class="zone"/>
+<path d="M99 51A117 117 0 0 0 99 143H196A46 46 0 0 1 196 51Z" class="zone"/>
+<circle cx="196" cy="97" r="46" class="part"/>
+<path d="M242 97H427m-10-6 10 6-10 6" class="wire"/>
+<rect x="430" y="51" width="92" height="92" rx="4" class="part"/>
+<rect x="522" y="51" width="78" height="92" class="zone"/>
+<use href="#msn-role-f-timeout" x="47" y="79" width="36" height="36"/>
+<use href="#msn-role-f-retry" x="100" y="79" width="36" height="36"/>
+<use href="#msn-role-i-repository" x="169" y="70" width="54" height="54"/>
+<use href="#msn-role-c-adapter" x="449" y="70" width="54" height="54"/>
+<use href="#msn-role-f-transaction" x="539" y="75" width="44" height="44"/>
+<text x="144" y="172" class="mono">timeout → retry → store</text>
+<text x="513" y="172" class="mono">write ← transaction</text>
+<circle cx="245" cy="97" r="6" class="signal stack-motion"/>
+</g>
+</svg>

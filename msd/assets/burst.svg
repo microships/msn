@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="lesson" viewBox="0 0 660 210" role="img">
+<title>Checkout’s timed walk at the service</title>
+<desc>Relative to the first arrival, twelve units occupy the service from zero to 2.4 seconds. Four units arrive at 0.5, wait 1.9 seconds and finish at 3.2.</desc>
+<defs><pattern id="burst-wait" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="3" height="8" fill="var(--muted)" opacity=".45"/></pattern></defs>
+<rect width="660" height="210" rx="12" fill="var(--surface)"/>
+<text x="23" y="32" class="tag">PROCESS  /  TIME SINCE FIRST ARRIVAL</text>
+<g class="grid"><path d="M150 54V163M225 54V163M510 54V163M630 54V163"/></g>
+<text x="23" y="86">12 τ</text><text x="23" y="143">4 τ</text>
+<rect x="150" y="58" width="360" height="42" rx="4" class="zone"/>
+<rect x="225" y="115" width="285" height="42" rx="4" fill="url(#burst-wait)"/>
+<rect x="510" y="115" width="120" height="42" rx="4" class="zone"/>
+<g text-anchor="middle"><text x="330" y="85">Process 2.4 s</text>
+<rect x="294" y="121" rx="4" width="147" height="30" fill="var(--surface)"/>
+<text x="367" y="143">Wait 1.9 s</text><text x="570" y="143">0.8 s</text>
+<g class="mono"><text x="150" y="188">0</text><text x="225" y="188">0.5</text><text x="510" y="188">2.4</text><text x="621" y="188">3.2 s</text></g></g>
+<path d="M150 48V164" stroke="var(--text)" stroke-width="2" class="sweep"/>
+</svg>
