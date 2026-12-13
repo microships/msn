@@ -1,0 +1,221 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1064 566" width="1064" height="566" role="img" aria-label="checkout" data-engine-version="2.1.0" data-routing="rounded" data-board="pcb" style="display:block;margin:auto;max-width:100%;height:auto">
+<title>checkout</title>
+<defs>
+<pattern id="msn-dot-matrix" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="0.85" fill="var(--border, currentColor)" fill-opacity="0.45"/></pattern>
+</defs>
+<rect x="0.00" y="0.00" width="1064.00" height="566.00" rx="14" fill="var(--background, transparent)" stroke="none"/>
+<rect x="0" y="0" width="1064" height="566" rx="14" fill="url(#msn-dot-matrix)" aria-hidden="true"/>
+<g fill="none" stroke="var(--border, currentColor)" aria-hidden="true">
+<rect x="1.5" y="1.5" width="1061.0" height="563.0" rx="13" stroke-opacity="0.55" stroke-width="1"/>
+<circle cx="11.0" cy="11.0" r="2.6" stroke="var(--accent, currentColor)" stroke-opacity="0.55" stroke-width="1"/>
+<circle cx="11.0" cy="11.0" r="0.9" fill="var(--accent, currentColor)" fill-opacity="0.7" stroke="none"/>
+<circle cx="1053.0" cy="11.0" r="2.6" stroke="var(--accent, currentColor)" stroke-opacity="0.55" stroke-width="1"/>
+<circle cx="1053.0" cy="11.0" r="0.9" fill="var(--accent, currentColor)" fill-opacity="0.7" stroke="none"/>
+<circle cx="11.0" cy="555.0" r="2.6" stroke="var(--accent, currentColor)" stroke-opacity="0.55" stroke-width="1"/>
+<circle cx="11.0" cy="555.0" r="0.9" fill="var(--accent, currentColor)" fill-opacity="0.7" stroke="none"/>
+<circle cx="1053.0" cy="555.0" r="2.6" stroke="var(--accent, currentColor)" stroke-opacity="0.55" stroke-width="1"/>
+<circle cx="1053.0" cy="555.0" r="0.9" fill="var(--accent, currentColor)" fill-opacity="0.7" stroke="none"/>
+</g>
+<g class="msn-grid msn-ship" data-name="checkout" data-depth="0" data-shape="5x3" data-path="checkout" data-family="ship">
+<rect x="52.00" y="22.00" width="960.00" height="522.00" rx="4" fill="var(--background, transparent)" fill-opacity="0.92" stroke="none"/>
+<rect x="52.00" y="22.00" width="960.00" height="522.00" rx="4" fill="var(--accent, currentColor)" fill-opacity="0.03" stroke="var(--accent, currentColor)" stroke-width="1.8"/>
+</g>
+<g class="msn-scale-group" data-name="service" data-scale-mode="iso" data-scale="0.996078" data-world-scale="0.996078" transform="translate(278.00 143.58) scale(0.996078)">
+<g class="msn-grid" data-name="service" data-depth="1" data-shape="3x2" data-path="service" data-family="grid">
+<rect x="0.00" y="0.00" width="510.00" height="298.00" rx="2" fill="var(--accent, currentColor)" fill-opacity="0.025" stroke="var(--accent, currentColor)" stroke-opacity="0.58" stroke-width="1.1" vector-effect="non-scaling-stroke"/>
+<g fill="none" stroke="var(--accent, currentColor)" stroke-opacity="0.52" stroke-width="1" aria-hidden="true">
+<path d="M 176.00 36.00 v 244.00"/>
+<path d="M 334.00 36.00 v 244.00"/>
+<path d="M 18.00 158.00 h 474.00"/>
+</g>
+</g>
+<g class="msn-trace" data-from="service.ingress" data-to="service.guard" data-kind="-&gt;" data-id="e0" data-state="unspecified">
+<title>service.ingress -&gt; service.guard</title>
+<path fill="none" stroke="var(--text, currentColor)" stroke-width="1.90" stroke-linejoin="round" d="M 5.00 149.00 L 108.28 149.00 Q 118.00 149.00 118.00 139.28 L 118.00 128.59"/>
+<circle cx="5.00" cy="149.00" r="2.30" fill="var(--text, currentColor)" stroke="var(--background, transparent)" stroke-width="1.00"/>
+<polygon fill="var(--text, currentColor)" points="118.00,121.75 122.28,131.25 118.00,128.59 113.72,131.25"/>
+<g data-msn-walk-track="e0" data-walk-accent="var(--accent, currentColor)" fill="none" stroke="none" pointer-events="none" aria-hidden="true">
+<path data-walk-phase="exit" d="M 0.00 149.00 L 5.00 149.00"/>
+<path data-walk-phase="trace" d="M 5.00 149.00 L 108.28 149.00 Q 118.00 149.00 118.00 139.28 L 118.00 128.59"/>
+<path data-walk-phase="enter" d="M 118.00 128.59 L 118.00 121.75 L 118.00 91.75"/>
+</g>
+</g>
+<g class="msn-trace" data-from="service.guard" data-to="service.process" data-kind="-&gt;" data-id="e1" data-state="unspecified">
+<title>service.guard -&gt; service.process</title>
+<path fill="none" stroke="var(--text, currentColor)" stroke-width="1.90" stroke-linejoin="round" d="M 148.00 91.75 L 223.16 91.75"/>
+<circle cx="148.00" cy="91.75" r="2.30" fill="var(--text, currentColor)" stroke="var(--background, transparent)" stroke-width="1.00"/>
+<polygon fill="var(--text, currentColor)" points="230.00,91.75 220.50,96.03 223.16,91.75 220.50,87.47"/>
+<g data-msn-walk-track="e1" data-walk-accent="var(--accent, currentColor)" fill="none" stroke="none" pointer-events="none" aria-hidden="true">
+<path data-walk-phase="exit" d="M 118.00 91.75 L 148.00 91.75"/>
+<path data-walk-phase="trace" d="M 148.00 91.75 L 223.16 91.75"/>
+<path data-walk-phase="enter" d="M 223.16 91.75 L 230.00 91.75 L 255.00 91.75"/>
+</g>
+</g>
+<g class="msn-trace" data-from="service.process" data-to="service.commit" data-kind="-&gt;" data-id="e2" data-state="unspecified">
+<title>service.process -&gt; service.commit</title>
+<path fill="none" stroke="var(--text, currentColor)" stroke-width="1.90" stroke-linejoin="round" d="M 280.00 91.75 L 366.16 91.75"/>
+<circle cx="280.00" cy="91.75" r="2.30" fill="var(--text, currentColor)" stroke="var(--background, transparent)" stroke-width="1.00"/>
+<polygon fill="var(--text, currentColor)" points="373.00,91.75 363.50,96.03 366.16,91.75 363.50,87.47"/>
+<g data-msn-walk-track="e2" data-walk-accent="var(--accent, currentColor)" fill="none" stroke="none" pointer-events="none" aria-hidden="true">
+<path data-walk-phase="exit" d="M 255.00 91.75 L 280.00 91.75"/>
+<path data-walk-phase="trace" d="M 280.00 91.75 L 366.16 91.75"/>
+<path data-walk-phase="enter" d="M 366.16 91.75 L 373.00 91.75 L 398.00 91.75"/>
+</g>
+</g>
+<g class="msn-trace" data-from="service.commit" data-to="service.reply" data-kind="-&gt;" data-id="e3" data-state="unspecified">
+<title>service.commit -&gt; service.reply</title>
+<path fill="none" stroke="var(--text, currentColor)" stroke-width="1.90" stroke-linejoin="round" d="M 398.00 116.75 L 398.00 139.00 Q 398.00 149.00 408.00 149.00 L 498.16 149.00"/>
+<circle cx="398.00" cy="116.75" r="2.30" fill="var(--text, currentColor)" stroke="var(--background, transparent)" stroke-width="1.00"/>
+<polygon fill="var(--text, currentColor)" points="505.00,149.00 495.50,153.28 498.16,149.00 495.50,144.72"/>
+<g data-msn-walk-track="e3" data-walk-accent="var(--accent, currentColor)" fill="none" stroke="none" pointer-events="none" aria-hidden="true">
+<path data-walk-phase="exit" d="M 398.00 91.75 L 398.00 116.75"/>
+<path data-walk-phase="trace" d="M 398.00 116.75 L 398.00 139.00 Q 398.00 149.00 408.00 149.00 L 498.16 149.00"/>
+<path data-walk-phase="enter" d="M 498.16 149.00 L 505.00 149.00 L 510.00 149.00"/>
+</g>
+</g>
+<g class="msn-node" data-name="guard" data-path="service.guard" data-family="flow_control" data-kind="timeout" data-effect="r" data-entity="Order" transform="translate(118.00 91.75)">
+<title>guard[timeout] ⊃ retry[retry] ⊃ store[interface:repository] · effect:r · entity:Order</title>
+<g class="msn-wrapper-arc" data-name="guard" data-path="service.guard" data-family="flow_control" data-kind="timeout" data-stack="left">
+<title>service.guard (flow_control · timeout wrapper)</title>
+<path d="M 65.4523 -30.00 A 72.00 72.00 0 0 1 65.4523 30.00 H 43.6921 A 53.00 53.00 0 0 0 43.6921 -30.00 Z" transform="rotate(180)" fill="var(--background, transparent)" stroke="none"/>
+<path d="M 65.4523 -30.00 A 72.00 72.00 0 0 1 65.4523 30.00 H 43.6921 A 53.00 53.00 0 0 0 43.6921 -30.00 Z" transform="rotate(180)" fill="var(--accent, currentColor)" fill-opacity=".08" stroke="var(--accent, currentColor)" stroke-width="1.25"/>
+<polygon points="-62.50,1.80 -57.30,7.00 -62.50,12.20 -67.70,7.00" fill="var(--accent, currentColor)"/>
+<g class="msn-kind-symbol" data-symbol="timeout" transform="translate(-62.50 -7.00) scale(0.680)" aria-hidden="true"><g fill="none" stroke="var(--text, currentColor)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="0" cy="0" r="5.6"/>
+<path d="M 0 -3.2 V 0.4 L 2.8 2"/>
+</g>
+</g>
+</g>
+<g class="msn-wrapper-arc" data-name="retry" data-path="service.guard.retry" data-family="flow_control" data-kind="retry" data-stack="left">
+<title>service.guard.retry (flow_control · retry wrapper)</title>
+<path d="M 43.6921 -30.00 A 53.00 53.00 0 0 1 43.6921 30.00 H 16.0000 A 34.00 34.00 0 0 0 16.0000 -30.00 Z" transform="rotate(180)" fill="var(--background, transparent)" stroke="none"/>
+<path d="M 43.6921 -30.00 A 53.00 53.00 0 0 1 43.6921 30.00 H 16.0000 A 34.00 34.00 0 0 0 16.0000 -30.00 Z" transform="rotate(180)" fill="var(--accent, currentColor)" fill-opacity=".08" stroke="var(--accent, currentColor)" stroke-width="1.25"/>
+<polygon points="-43.50,1.80 -38.30,7.00 -43.50,12.20 -48.70,7.00" fill="var(--accent, currentColor)"/>
+<g class="msn-kind-symbol" data-symbol="retry" transform="translate(-43.50 -7.00) scale(0.680)" aria-hidden="true"><g fill="none" stroke="var(--text, currentColor)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M 4.5 -2.2 A 5 5 0 1 0 4.8 2"/>
+<path d="M 2.2 -4.6 L 4.9 -2.2 L 2.2 -0.6"/>
+</g>
+</g>
+</g>
+<circle r="30.0" fill="var(--background, transparent)" stroke="none"/>
+<circle r="30.0" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6"/>
+<g class="msn-kind-symbol" data-symbol="repository" transform="translate(0.00 0.00) scale(1.429)" aria-hidden="true"><g fill="none" stroke="var(--text, currentColor)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="0" cy="-4.5" rx="6.5" ry="2.4"/><path d="M -6.5 -4.5 V 4.5 A 6.5 2.4 0 0 0 6.5 4.5 V -4.5 M -6.5 0 A 6.5 2.4 0 0 0 6.5 0"/></g></g>
+<text x="18.6" y="-16.8" fill="var(--accent, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="9.2" font-weight="600" text-anchor="end">r</text>
+<text x="0.0" y="21.6" fill="var(--accent, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="8.8" font-weight="550" text-anchor="middle">Order</text>
+</g>
+<g class="msn-node" data-name="process" data-path="service.process" data-family="concrete" data-kind="service" transform="translate(255.00 91.75)">
+<title>service.process (concrete · service) · cap=5 τ/s (alloc=0)</title>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--background, transparent)" stroke="none"/>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6"/>
+<g class="msn-kind-symbol" data-symbol="service" transform="translate(0.00 0.00) scale(1.190)" aria-hidden="true"><g fill="none" stroke="var(--text, currentColor)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<rect x="-5" y="-5" width="10" height="10" rx="1.6"/>
+<rect x="-2" y="-2" width="4" height="4" rx="0.6" fill="var(--accent, currentColor)" stroke="none"/>
+</g>
+</g>
+</g>
+<g class="msn-node" data-name="commit" data-path="service.commit" data-family="flow_control" data-kind="transaction" transform="translate(398.00 91.75)">
+<title>commit[transaction] ⊃ save[concrete:adapter]</title>
+<g class="msn-wrapper-rect" data-name="commit" data-path="service.commit" data-family="flow_control" data-kind="transaction" data-stack="right">
+<title>service.commit (flow_control · transaction wrapper)</title>
+<rect x="25.00" y="-25.00" width="30.00" height="50.00" fill="var(--background, transparent)" stroke="none"/>
+<rect x="25.00" y="-25.00" width="30.00" height="50.00" fill="var(--accent, currentColor)" fill-opacity="0.095" stroke="none"/>
+<path fill="none" stroke="var(--accent, currentColor)" stroke-opacity="0.5" stroke-width="1.15" d="M 25.00 -25.00 H 55.00 M 25.00 25.00 H 55.00"/>
+<line x1="55.00" y1="-25.00" x2="55.00" y2="25.00" stroke="var(--accent, currentColor)" stroke-width="1.75"/>
+<polygon points="40.00,-15.70 45.20,-10.50 40.00,-5.30 34.80,-10.50" fill="var(--accent, currentColor)"/>
+<g class="msn-kind-symbol" data-symbol="transaction" transform="translate(40.00 10.00) scale(0.760)" aria-hidden="true"><g fill="none" stroke="var(--text, currentColor)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M -5 -2.2 H 4.6 M 2.2 -4.6 L 4.8 -2.2 L 2.2 0.2"/>
+<path d="M 5 2.2 H -4.6 M -2.2 -0.2 L -4.8 2.2 L -2.2 4.6"/>
+</g>
+</g>
+</g>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--background, transparent)" stroke="none"/>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6"/>
+<g class="msn-kind-symbol" data-symbol="adapter" transform="translate(0.00 0.00) scale(1.190)" aria-hidden="true"><g fill="none" stroke="var(--text, currentColor)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M -6 0 H -2 M -2 -4 V 4 M 2 -4 V 4 M 2 0 H 6"/></g></g>
+</g>
+<g class="msn-pin" data-role="generic" data-path="service.ingress" data-side="west" data-offset="500"><title>service.ingress</title><circle cx="0.00" cy="149.00" r="5.00" fill="var(--background, transparent)" stroke="var(--accent, currentColor)" stroke-width="2"/></g><g class="msn-pin" data-role="generic" data-path="service.reply" data-side="east" data-offset="500"><title>service.reply</title><circle cx="510.00" cy="149.00" r="5.00" fill="var(--background, transparent)" stroke="var(--accent, currentColor)" stroke-width="2"/></g></g>
+<g class="msn-trace" data-from="request" data-to="caller.submit" data-kind="-&gt;" data-id="e4" data-state="unspecified">
+<title>request -&gt; caller.submit</title>
+<path fill="none" stroke="var(--text, currentColor)" stroke-width="1.90" stroke-linejoin="round" d="M 63.00 286.75 L 135.00 286.75 Q 145.00 286.75 145.00 276.75 L 145.00 261.75 Q 145.00 251.75 155.00 251.75 L 207.50 251.75 Q 217.50 251.75 217.50 261.75 L 217.50 281.42 Q 217.50 285.12 213.80 285.12 L 209.73 285.12"/>
+<circle cx="63.00" cy="286.75" r="2.30" fill="var(--text, currentColor)" stroke="var(--background, transparent)" stroke-width="1.00"/>
+<polygon fill="var(--text, currentColor)" points="209.73,285.12 219.23,280.85 216.57,285.12 219.23,289.40"/>
+<g data-msn-walk-track="e4" data-walk-accent="var(--accent, currentColor)" fill="none" stroke="none" pointer-events="none" aria-hidden="true">
+<path data-walk-phase="exit" d="M 52.00 286.75 L 63.00 286.75"/>
+<path data-walk-phase="trace" d="M 63.00 286.75 L 135.00 286.75 Q 145.00 286.75 145.00 276.75 L 145.00 261.75 Q 145.00 251.75 155.00 251.75 L 207.50 251.75 Q 217.50 251.75 217.50 261.75 L 217.50 281.42 Q 217.50 285.12 213.80 285.12 L 209.73 285.12"/>
+<path data-walk-phase="enter" d="M 209.73 285.12 L 209.73 285.12 L 205.00 286.75"/>
+</g>
+</g>
+<g class="msn-trace" data-from="caller.submit" data-to="service.ingress" data-kind="-&gt;" data-id="e5" data-state="deficit" data-weight="-0.38">
+<title>caller.submit -&gt; service.ingress · [fwd: τc(Checkout), send=8 τ/s, recv=5 τ/s, w=-0.38, Δ=-3, deficit]</title>
+<path fill="none" stroke="var(--text, currentColor)" stroke-width="1.90" stroke-linejoin="round" d="M 209.73 288.38 L 263.82 288.38 Q 265.55 288.38 265.55 290.10 L 265.55 290.27 Q 265.55 292.00 267.28 292.00 L 273.02 292.00"/>
+<circle cx="209.73" cy="288.38" r="2.30" fill="var(--text, currentColor)" stroke="var(--background, transparent)" stroke-width="1.00"/>
+<polygon fill="var(--text, currentColor)" points="273.02,292.00 263.56,296.26 266.21,292.00 263.56,287.74"/>
+<g data-msn-walk-track="e5" data-walk-accent="var(--accent, currentColor)" fill="none" stroke="none" pointer-events="none" aria-hidden="true">
+<path data-walk-phase="exit" d="M 205.00 286.75 L 209.73 288.38"/>
+<path data-walk-phase="trace" d="M 209.73 288.38 L 263.82 288.38 Q 265.55 288.38 265.55 290.10 L 265.55 290.27 Q 265.55 292.00 267.28 292.00 L 273.02 292.00"/>
+<path data-walk-phase="enter" d="M 273.02 292.00 L 273.02 292.00 L 278.00 292.00"/>
+</g>
+</g>
+<g class="msn-trace" data-from="service.reply" data-to="receipt" data-kind="-&gt;" data-id="e6" data-state="unspecified">
+<title>service.reply -&gt; receipt</title>
+<path fill="none" stroke="var(--text, currentColor)" stroke-width="1.90" stroke-linejoin="round" d="M 790.98 292.00 L 845.50 292.00 Q 848.00 292.00 848.00 289.50 L 848.00 288.73 Q 848.00 286.75 849.98 286.75 L 852.16 286.75"/>
+<circle cx="790.98" cy="292.00" r="2.29" fill="var(--text, currentColor)" stroke="var(--background, transparent)" stroke-width="1.00"/>
+<polygon fill="var(--text, currentColor)" points="859.00,286.75 849.50,291.02 852.16,286.75 849.50,282.48"/>
+<g data-msn-walk-track="e6" data-walk-accent="var(--accent, currentColor)" fill="none" stroke="none" pointer-events="none" aria-hidden="true">
+<path data-walk-phase="exit" d="M 786.00 292.00 L 790.98 292.00"/>
+<path data-walk-phase="trace" d="M 790.98 292.00 L 845.50 292.00 Q 848.00 292.00 848.00 289.50 L 848.00 288.73 Q 848.00 286.75 849.98 286.75 L 852.16 286.75"/>
+<path data-walk-phase="enter" d="M 852.16 286.75 L 859.00 286.75 L 884.00 286.75"/>
+</g>
+</g>
+<g class="msn-trace" data-from="receipt" data-to="result" data-kind="-&gt;" data-id="e7" data-state="unspecified">
+<title>receipt -&gt; result</title>
+<path fill="none" stroke="var(--text, currentColor)" stroke-width="1.90" stroke-linejoin="round" d="M 909.00 286.75 L 994.16 286.75"/>
+<circle cx="909.00" cy="286.75" r="2.30" fill="var(--text, currentColor)" stroke="var(--background, transparent)" stroke-width="1.00"/>
+<polygon fill="var(--text, currentColor)" points="1001.00,286.75 991.50,291.02 994.16,286.75 991.50,282.48"/>
+<g data-msn-walk-track="e7" data-walk-accent="var(--accent, currentColor)" fill="none" stroke="none" pointer-events="none" aria-hidden="true">
+<path data-walk-phase="exit" d="M 884.00 286.75 L 909.00 286.75"/>
+<path data-walk-phase="trace" d="M 909.00 286.75 L 994.16 286.75"/>
+<path data-walk-phase="enter" d="M 994.16 286.75 L 1001.00 286.75 L 1012.00 286.75"/>
+</g>
+</g>
+<g class="msn-node" data-name="caller" data-path="caller" data-family="concrete" data-kind="handler" transform="translate(180.00 286.75)">
+<title>caller (concrete · handler)</title>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--background, transparent)" stroke="none"/>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6"/>
+<g class="msn-kind-symbol" data-symbol="handler" transform="translate(0.00 0.00) scale(1.190)" aria-hidden="true"><g fill="none" stroke="var(--text, currentColor)" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M -6.2 -5.2 H -2.2 V 5.2 H -6.2"/>
+<path d="M -1.5 0 H 6.2 M 3 -3.2 L 6.2 0 L 3 3.2"/>
+</g>
+</g>
+</g>
+<g class="msn-node" data-name="receipt" data-path="receipt" data-family="concrete" data-kind="builder" transform="translate(884.00 286.75)">
+<title>receipt (concrete · builder)</title>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--background, transparent)" stroke="none"/>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6"/>
+<g class="msn-kind-symbol" data-symbol="builder" transform="translate(0.00 0.00) scale(1.190)" aria-hidden="true"><g fill="none" stroke="var(--text, currentColor)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M -5 3.6 H 5 M -3.6 0 H 3.6 M -2.2 -3.6 H 2.2"/></g></g>
+</g>
+<g class="msn-pin" data-role="generic" data-path="caller.submit" data-side="east" data-offset="500"><title>caller.submit</title><circle cx="205.00" cy="286.75" r="5.00" fill="var(--background, transparent)" stroke="var(--accent, currentColor)" stroke-width="2"/></g><g class="msn-pin" data-name="request" data-path="request" data-family="pin" data-role="input">
+<title>request (input IO pin)</title>
+<path fill="none" stroke="var(--accent, currentColor)" stroke-width="1.90" d="M 13.00 286.75 L 34.75 286.75"/>
+<polygon fill="var(--accent, currentColor)" points="40.00,286.75 31.93,290.38 34.19,286.75 31.93,283.12"/>
+<circle cx="52.00" cy="286.75" r="11.00" fill="var(--accent, currentColor)" stroke="var(--accent, currentColor)" stroke-width="1.3"/>
+<text x="52.00" y="287.05" fill="var(--background, transparent)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="9.2" font-weight="750" letter-spacing="-0.03em" text-anchor="middle" dominant-baseline="central">IO</text>
+</g>
+<g class="msn-pin" data-name="result" data-path="result" data-family="pin" data-role="output">
+<title>result (output IO pin)</title>
+<path fill="none" stroke="var(--accent, currentColor)" stroke-width="1.90" d="M 1024.00 286.75 L 1045.75 286.75"/>
+<polygon fill="var(--accent, currentColor)" points="1051.00,286.75 1042.92,290.38 1045.19,286.75 1042.92,283.12"/>
+<circle cx="1012.00" cy="286.75" r="11.00" fill="var(--accent, currentColor)" stroke="var(--accent, currentColor)" stroke-width="1.3"/>
+<text x="1012.00" y="287.05" fill="var(--background, transparent)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="9.2" font-weight="750" letter-spacing="-0.03em" text-anchor="middle" dominant-baseline="central">IO</text>
+</g>
+<g class="msn-grid-header" data-name="checkout">
+<text x="532.00" y="43.50" fill="var(--accent, currentColor)" stroke="var(--background, transparent)" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="12.5" font-weight="650" letter-spacing="0.06em" text-anchor="middle">SHIP · CHECKOUT</text>
+</g>
+<g class="msn-grid-header msn-scaled-header" data-name="service">
+<text x="532.00" y="137.08" fill="var(--accent, currentColor)" stroke="var(--background, transparent)" stroke-width="3.5" paint-order="stroke" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="10.5" font-weight="650" letter-spacing="0.05em" text-anchor="middle">SERVICE · 3×2</text>
+<text x="532.00" y="453.42" fill="var(--accent, currentColor)" fill-opacity="0.82" stroke="var(--background, transparent)" stroke-width="3" paint-order="stroke" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="9.5" font-weight="600" text-anchor="middle">ISO</text>
+</g>
+<g class="msn-trace-label msn-trace-minimal" data-from="caller.submit" data-to="service.ingress" data-id="e5">
+<text x="237.64" y="274.88" fill="var(--text, currentColor)" stroke="var(--background, transparent)" stroke-width="3.6" paint-order="stroke" stroke-linejoin="round" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="13.50" font-weight="600" text-anchor="middle" dominant-baseline="central">τ<tspan baseline-shift="sub" font-size="8.50">cmd</tspan></text>
+<text x="237.64" y="300.88" fill="var(--muted, currentColor)" stroke="var(--background, transparent)" stroke-width="3.4" paint-order="stroke" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="10.20" font-weight="600" text-anchor="middle" dominant-baseline="central">−0.38</text>
+</g>
+</svg>

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1840 1034" width="1840" height="1034" role="img" aria-label="board" data-engine-version="2.1.0" data-routing="rounded" data-board="pcb" style="display:block;margin:auto;max-width:100%;height:auto">
+<title>board</title>
+<defs>
+<pattern id="msn-dot-matrix" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="0.85" fill="var(--border, currentColor)" fill-opacity="0.45"/></pattern>
+</defs>
+<rect x="0.00" y="0.00" width="1840.00" height="1034.00" rx="14" fill="var(--background, transparent)" stroke="none"/>
+<rect x="0" y="0" width="1840" height="1034" rx="14" fill="url(#msn-dot-matrix)" aria-hidden="true"/>
+<g fill="none" stroke="var(--border, currentColor)" aria-hidden="true">
+<rect x="1.5" y="1.5" width="1837.0" height="1031.0" rx="13" stroke-opacity="0.55" stroke-width="1"/>
+<circle cx="11.0" cy="11.0" r="2.6" stroke="var(--accent, currentColor)" stroke-opacity="0.55" stroke-width="1"/>
+<circle cx="11.0" cy="11.0" r="0.9" fill="var(--accent, currentColor)" fill-opacity="0.7" stroke="none"/>
+<circle cx="1829.0" cy="11.0" r="2.6" stroke="var(--accent, currentColor)" stroke-opacity="0.55" stroke-width="1"/>
+<circle cx="1829.0" cy="11.0" r="0.9" fill="var(--accent, currentColor)" fill-opacity="0.7" stroke="none"/>
+<circle cx="11.0" cy="1023.0" r="2.6" stroke="var(--accent, currentColor)" stroke-opacity="0.55" stroke-width="1"/>
+<circle cx="11.0" cy="1023.0" r="0.9" fill="var(--accent, currentColor)" fill-opacity="0.7" stroke="none"/>
+<circle cx="1829.0" cy="1023.0" r="2.6" stroke="var(--accent, currentColor)" stroke-opacity="0.55" stroke-width="1"/>
+<circle cx="1829.0" cy="1023.0" r="0.9" fill="var(--accent, currentColor)" fill-opacity="0.7" stroke="none"/>
+</g>
+<g class="msn-grid" data-name="board" data-depth="0" data-shape="10x6" data-path="board" data-family="grid">
+<rect x="22.00" y="22.00" width="1796.00" height="990.00" rx="2" fill="var(--accent, currentColor)" fill-opacity="0.025" stroke="var(--accent, currentColor)" stroke-opacity="0.58" stroke-width="1.1"/>
+<g fill="none" stroke="var(--accent, currentColor)" stroke-opacity="0.52" stroke-width="1" aria-hidden="true">
+<path d="M 216.00 58.00 v 936.00"/>
+<path d="M 392.00 58.00 v 936.00"/>
+<path d="M 568.00 58.00 v 936.00"/>
+<path d="M 744.00 58.00 v 936.00"/>
+<path d="M 920.00 58.00 v 936.00"/>
+<path d="M 1096.00 58.00 v 936.00"/>
+<path d="M 1272.00 58.00 v 936.00"/>
+<path d="M 1448.00 58.00 v 936.00"/>
+<path d="M 1624.00 58.00 v 936.00"/>
+<path d="M 40.00 214.00 h 1760.00"/>
+<path d="M 40.00 370.00 h 1760.00"/>
+<path d="M 40.00 526.00 h 1760.00"/>
+<path d="M 40.00 682.00 h 1760.00"/>
+<path d="M 40.00 838.00 h 1760.00"/>
+</g>
+</g>
+<g class="msn-scale-group" data-name="core" data-scale-mode="iso" data-scale="0.923547" data-world-scale="0.923547" transform="translate(615.23 224.00) scale(0.923547)">
+<g class="msn-grid msn-family" data-name="core" data-depth="1" data-shape="6x6" data-path="core" data-family="family">
+<rect x="0.00" y="0.00" width="660.00" height="654.00" rx="3" fill="var(--accent, currentColor)" fill-opacity="0.02" stroke="var(--accent, currentColor)" stroke-opacity="0.68" stroke-width="1.2" stroke-dasharray="6 4" vector-effect="non-scaling-stroke"/>
+</g>
+<g class="msn-trace" data-from="core.ingress" data-to="core.service" data-kind="-&gt;" data-id="e0" data-state="unspecified">
+<title>core.ingress -&gt; core.service</title>
+<path fill="none" stroke="var(--text, currentColor)" stroke-width="1.90" stroke-linejoin="round" d="M 5.00 327.00 L 232.00 327.00 Q 242.00 327.00 242.00 317.00 L 242.00 282.73 Q 242.00 280.75 243.98 280.75 L 246.16 280.75"/>
+<circle cx="5.00" cy="327.00" r="2.30" fill="var(--text, currentColor)" stroke="var(--background, transparent)" stroke-width="1.00"/>
+<polygon fill="var(--text, currentColor)" points="253.00,280.75 243.50,285.02 246.16,280.75 243.50,276.48"/>
+</g>
+<g class="msn-node" data-name="service" data-path="core.service" data-family="concrete" data-kind="service" transform="translate(278.00 280.75)">
+<title>core.service (concrete · service)</title>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--background, transparent)" stroke="none"/>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6"/>
+<text x="0" y="0.6" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="17.0" font-weight="650" text-anchor="middle" dominant-baseline="central">S</text>
+</g>
+<g class="msn-pin" data-role="generic" data-path="core.ingress" data-side="west" data-offset="500"><title>core.ingress</title><circle cx="0.00" cy="327.00" r="5.00" fill="var(--background, transparent)" stroke="var(--accent, currentColor)" stroke-width="2"/></g></g>
+<g class="msn-trace" data-from="caller.request" data-to="core.ingress" data-kind="-&gt;" data-id="e1" data-state="unspecified">
+<title>caller.request -&gt; core.ingress</title>
+<path fill="none" stroke="var(--text, currentColor)" stroke-width="1.90" stroke-linejoin="round" d="M 158.00 442.75 L 593.69 442.75 Q 603.69 442.75 603.69 452.75 L 603.69 522.70 Q 603.69 526.00 606.98 526.00 L 610.61 526.00"/>
+<circle cx="158.00" cy="442.75" r="2.30" fill="var(--text, currentColor)" stroke="var(--background, transparent)" stroke-width="1.00"/>
+<polygon fill="var(--text, currentColor)" points="610.61,526.00 601.84,529.95 604.29,526.00 601.84,522.05"/>
+</g>
+<g class="msn-node" data-name="caller" data-path="caller" data-family="concrete" data-kind="service" transform="translate(128.00 442.75)">
+<title>caller (concrete · service)</title>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--background, transparent)" stroke="none"/>
+<rect x="-25.0" y="-25.0" width="50.0" height="50.0" rx="2" fill="var(--accent, currentColor)" fill-opacity="0.045" stroke="var(--accent, currentColor)" stroke-width="1.6"/>
+<text x="0" y="0.6" fill="var(--text, currentColor)" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="17.0" font-weight="650" text-anchor="middle" dominant-baseline="central">S</text>
+</g>
+<g class="msn-pin" data-role="generic" data-path="caller.request" data-side="east" data-offset="500"><title>caller.request</title><circle cx="153.00" cy="442.75" r="5.00" fill="var(--background, transparent)" stroke="var(--accent, currentColor)" stroke-width="2"/></g><g class="msn-grid-header" data-name="board">
+<text x="920.00" y="43.50" fill="var(--accent, currentColor)" stroke="var(--background, transparent)" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="11.0" font-weight="650" letter-spacing="0.06em" text-anchor="middle">BOARD · 10×6</text>
+</g>
+<g class="msn-grid-header msn-scaled-header" data-name="core">
+<text x="920.00" y="217.50" fill="var(--accent, currentColor)" stroke="var(--background, transparent)" stroke-width="3.5" paint-order="stroke" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="10.5" font-weight="650" letter-spacing="0.05em" text-anchor="middle">CORE</text>
+<text x="920.00" y="841.00" fill="var(--accent, currentColor)" fill-opacity="0.82" stroke="var(--background, transparent)" stroke-width="3" paint-order="stroke" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="9.5" font-weight="600" text-anchor="middle">ISO</text>
+</g>
+</svg>

@@ -9,19 +9,22 @@ import { fileURLToPath } from 'node:url';
  * - Current working checkout -> `msd/dist/` AND `msd/dist/versions/v<current>/`
  * - Every released Git tag `vX.Y.Z` (e.g. `v0.1.0`) -> compiled via `git archive`
  *   in an isolated temp dir into `msd/dist/versions/vX.Y.Z/{index.html, msn.pdf}`
- * - Emits `msd/dist/versions/versions.json` mirroring the msn-engine version catalog.
+ * - Emits `msd/dist/versions/versions.json` mirroring the Render edition catalog.
  */
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const msdBin = resolve(root, process.env.MSD_BIN || '../msd/bin/msd.js');
+const msdBin = resolve(root, process.env.MSD_BIN || '../../msd/bin/msd.js');
 const distDir = join(root, 'msd', 'dist');
 const versionsDir = join(distDir, 'versions');
 
+const meta = JSON.parse(readFileSync(join(root, 'version.json'), 'utf8'));
+if (meta.status === 'draft') {
+  throw new Error('Draft MSN editions cannot enter the release catalog. Use msd dist for a local preview.');
+}
 if (!existsSync(msdBin)) {
   throw new Error(`MSD CLI not found at ${msdBin}. Set MSD_BIN to override.`);
 }
 
-const meta = JSON.parse(readFileSync(join(root, 'version.json'), 'utf8'));
 const currentVersion = meta.version;
 
 const labelsByVersion = {

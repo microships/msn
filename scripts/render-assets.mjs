@@ -6,7 +6,7 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const metadata = JSON.parse(readFileSync(join(root, 'version.json'), 'utf8'));
 if (metadata.status === 'draft') throw new Error('Draft specification: conceptual figures are already committed; build with MSD, not the historical engine renderer.');
 const version = metadata.version;
-const siblingEngineDist = resolve(root, '../msn-engine/dist');
+const siblingEngineDist = resolve(root, '../render/msn-engine-render/dist');
 const versioned = join(siblingEngineDist, 'versions', 'v' + version);
 const currentManifest = join(siblingEngineDist, 'manifest.json');
 const currentMatches = existsSync(currentManifest) && JSON.parse(readFileSync(currentManifest, 'utf8')).version === version;
@@ -16,7 +16,7 @@ const engineDist = process.env.MSN_ENGINE_DIST
 const assetsDir = join(root, 'msd', 'assets');
 
 for (const name of ['msn.wasm', 'wasm_exec.js']) {
-  if (!existsSync(join(engineDist, name))) throw new Error('Missing engine artifact ' + name + ' at ' + engineDist + '. Build msn-engine first.');
+  if (!existsSync(join(engineDist, name))) throw new Error('Missing engine artifact ' + name + ' at ' + engineDist + '. Build msn-engine-render first.');
 }
 await import(pathToFileURL(join(engineDist, 'wasm_exec.js')).href);
 const go = new globalThis.Go();
@@ -34,8 +34,8 @@ for (const [, source, name] of specification.matchAll(inlineFigure)) {
   if (name.endsWith(suffix)) figures.set(name, source);
 }
 
-const examplesDir = resolve(root, process.env.MSN_EXAMPLES_DIR || '../msn-examples', 'v' + version);
-for (const name of ['booking', 'ontology-lab', 'walks', 'quantized-walks', 'flows', 'interface-wrappers']) {
+const examplesDir = resolve(root, process.env.MSN_EXAMPLES_DIR || '../render/msn-examples-render', 'v' + version);
+for (const name of ['universal-pins', 'interface-wrappers', 'checkout']) {
   figures.set(name + suffix, readFileSync(join(examplesDir, name + '.msn'), 'utf8'));
 }
 
@@ -46,7 +46,7 @@ for (const name of references) {
   if (!figures.has(name)) throw new Error('No MSN source for figure ' + name);
 }
 
-const aliases = { 'fractal.svg': 'fractal' + suffix, 'records.svg': 'auth' + suffix };
+
 const rendered = new Map();
 for (const [name, source] of figures) {
   if (!source.startsWith('msn "' + version + '"')) {
@@ -63,9 +63,5 @@ mkdirSync(assetsDir, { recursive: true });
 for (const [name, svg] of rendered) {
   writeFileSync(join(assetsDir, name + '.svg'), svg, 'utf8');
   console.log('Rendered ' + name + '.svg (' + svg.length + ' bytes)');
-}
-for (const [alias, key] of Object.entries(aliases)) {
-  writeFileSync(join(assetsDir, alias), rendered.get(key), 'utf8');
-  console.log('Updated Studio Overview alias ' + alias);
 }
 process.exit(0);

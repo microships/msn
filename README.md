@@ -1,19 +1,20 @@
 # Microship Schematic Notation
 
-**MSN 2.0.0 · Spatial Incidence — draft.** One proposed common language for Render and Live. The draft replaces fundamental GSF area families with independent spatial mode, ICF nature and named incidence. It does not claim current engine compatibility or change MSP 0.1.1.
+[MSN 2.1.0](msd/intro.md) is the shared language reference for Render and Live. The [2.0.0 draft](msd/draft-2.0.0.md) remains a historical proposal. The [1.2.0 reference](msd/legacy-1.2.0.md), earlier tags and their original figures remain available.
 
-- [Current draft](msd/intro.md)
-- [Preserved historical MSN 1.2.0 reference](msd/legacy-1.2.0.md)
-- [Existing Render implementation](https://github.com/microships/msn-engine)
-- [Existing Live implementation](https://github.com/microships/msn-engine-pro)
+## Verify the edition
 
-The engine repositories have independent release cycles. The 2.0.0 edition must not be tagged/published until the draft is reviewed and its canonical core has conformance implementations. The 1.x historical tags and generated figures remain unchanged.
+Run the following in a private workspace with the matching Render and Live engines and both example catalogs. For development across unpublished checkouts, follow the Go workspace instructions in the Live engine README.
 
-## Build draft documentation
+~~~sh
+node scripts/check-conformance.mjs
+make -C ../render/msn-engine-render wasm
+node scripts/render-assets.mjs
+msd dist
+msd pdf --hide-ui -o msd/dist/msn.pdf
+~~~
 
-Run `msd dist` using the repository's MSD configuration. The conceptual SVGs referenced by the draft are committed source assets; no matching 2.0.0 engine build is required. Do not run the historical render-assets generator against this draft. The version catalog is reserved for published compatible editions; avoid synchronizing a draft into the public Studio catalog before ratification.
-
-HTML/PDF outputs are ignored by Git. Historical engine-generated figures remain available in the 1.2.0 reference. [MSD](https://github.com/microships/msd).
+The checker compares the two v2.1.0 catalogs, exercises both engines and checks semantic and SVG stability across Live export. The figure generator uses only matching Render WASM with the inherited palette. MSD builds only the file selected in the MSD configuration. Generated HTML and PDF stay in the ignored build directory. Engine, UI and notation versions can evolve independently after the joint baseline.
 
 ## License
 

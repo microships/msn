@@ -1,7 +1,7 @@
 {
-  "version": "2.0.0",
-  "label": "MSN 2.0.0 · Spatial Incidence (draft)",
-  "status": "draft",
+  "version": "2.1.0",
+  "label": "MSN 2.1.0 · Pins, wrappers and traffic",
+  "status": "released",
   "msp": "0.1.1",
-  "mspStatus": "Historical baseline; draft is a proposed shared notation, not an amendment of MSP or a released engine edition."
+  "mspStatus": "Historical baseline. This notation leaves the protocol unchanged."
 }
