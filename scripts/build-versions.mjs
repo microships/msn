@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
  */
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const msdBin = resolve(root, process.env.MSD_BIN || '../../msd/bin/msd.js');
+const msdBin = resolve(root, process.env.MSD_BIN || '../../documentation/tools/mud/bin/msd.js');
 const distDir = join(root, 'msd', 'dist');
 const versionsDir = join(distDir, 'versions');
 

@@ -8,7 +8,7 @@ Run the following in a private workspace with the matching Render and Live engin
 
 ~~~sh
 node scripts/check-conformance.mjs
-make -C ../render/msn-engine-render wasm
+make -C ../tools/msn-render-engine wasm
 node scripts/render-assets.mjs
 msd dist
 msd pdf --hide-ui -o msd/dist/msn.pdf

@@ -7,7 +7,7 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const metadata = JSON.parse(readFileSync(join(root, 'version.json'), 'utf8'));
 if (metadata.status === 'draft') throw new Error('Draft specification: conceptual figures are already committed; build with MSD, not the historical engine renderer.');
 const version = metadata.version;
-const siblingEngineDist = resolve(root, '../render/msn-engine-render/dist');
+const siblingEngineDist = resolve(root, '../tools/msn-render-engine/dist');
 const versioned = join(siblingEngineDist, 'versions', 'v' + version);
 const currentManifest = join(siblingEngineDist, 'manifest.json');
 const currentMatches = existsSync(currentManifest) && JSON.parse(readFileSync(currentManifest, 'utf8')).version === version;
@@ -35,7 +35,7 @@ for (const [, source, name] of specification.matchAll(inlineFigure)) {
   if (name.endsWith(suffix)) figures.set(name, source);
 }
 
-const examplesDir = resolve(root, process.env.MSN_EXAMPLES_DIR || '../render/msn-examples-render', 'v' + version);
+const examplesDir = resolve(root, process.env.MSN_EXAMPLES_DIR || '../tools/msn-render-examples', 'v' + version);
 for (const name of ['universal-pins', 'interface-wrappers', 'checkout']) {
   figures.set(name + suffix, readFileSync(join(examplesDir, name + '.msn'), 'utf8'));
 }

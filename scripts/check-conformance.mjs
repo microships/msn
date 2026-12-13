@@ -9,8 +9,8 @@ const read = path => readFileSync(path, 'utf8');
 const meta = JSON.parse(read(join(root, 'version.json')));
 assert.equal(meta.version, '2.1.0');
 assert.equal(meta.status, 'released');
-const engine = name => resolve(root, '..', name, 'msn-engine-' + name);
-const dir = name => resolve(root, '..', name, 'msn-examples-' + name, 'v' + meta.version);
+const engine = name => resolve(root, '../tools', 'msn-' + name + '-engine');
+const dir = name => resolve(root, '../tools', 'msn-' + name + '-examples', 'v' + meta.version);
 const [render, live] = ['render','live'].map(name => JSON.parse(read(join(dir(name), 'manifest.json'))));
 assert.equal(live.subset, false);
 for (const catalog of [render, live]) {
