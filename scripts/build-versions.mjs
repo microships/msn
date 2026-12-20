@@ -49,6 +49,8 @@ function compareSemverDesc(a, b) {
 function runMsdBuild(projectDir, outDir) {
   execFileSync(process.execPath, [msdBin, 'dist'], { cwd: projectDir, stdio: 'inherit' });
   const builtDist = join(projectDir, 'msd', 'dist');
+  const refs = join(projectDir, 'msd', 'index.toml');
+  if (existsSync(refs)) copyFileSync(refs, join(builtDist, 'index.toml'));
   execFileSync(
     process.execPath,
     [msdBin, 'pdf', '--hide-ui', '-o', join(builtDist, 'msn.pdf')],
@@ -56,6 +58,8 @@ function runMsdBuild(projectDir, outDir) {
   );
   mkdirSync(outDir, { recursive: true });
   copyFileSync(join(builtDist, 'index.html'), join(outDir, 'index.html'));
+  if (existsSync(refs)) copyFileSync(refs, join(outDir, 'index.toml'));
+  else rmSync(join(outDir, 'index.toml'), { force: true });
   copyFileSync(join(builtDist, 'msn.pdf'), join(outDir, 'msn.pdf'));
 }
 

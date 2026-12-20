@@ -14,7 +14,7 @@ Run the following in a private workspace with the matching Render and Live engin
 node scripts/check-conformance.mjs
 make -C ../tools/msn-render-engine wasm
 node scripts/render-assets.mjs
-msd dist
+make dist
 msd pdf --hide-ui -o msd/dist/msn.pdf
 ~~~
 
@@ -26,6 +26,10 @@ The checker compares the Render v2.1.0 and Live v2.2.0 catalogs, exercises both 
 - Regenerate `roles-v210.svg` with `node scripts/render-assets.mjs`. Each symbol comes from a one-cell MSN example rendered with the matching engine.
 - Check the built HTML with motion enabled and paused. Under **One pin, two faces**, switch between the two scopes. The owner and role of the middle pin stay visible in each view. Under **Walks and flows**, demand of 2 or 5 leaves the queue empty. Demand of 8 fills it in 3.33 seconds.
 - Check the PDF for expanded examples and static diagrams.
+
+## Reference index
+
+[Open the GitHub references](msd/index.toml). Run `make dist` to build `msd/dist/index.html` and `msd/dist/index.toml` together. The source index on `main` supports discovery. Resolve stable Git tags for the actual reading list or use the edition required by the component. See the [developer guide](https://github.com/microships/agents/blob/main/developer.md).
 
 ## License
 
