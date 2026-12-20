@@ -6,7 +6,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const metadata = JSON.parse(readFileSync(join(root, 'version.json'), 'utf8'));
 if (metadata.status === 'draft') throw new Error('Draft specification: conceptual figures are already committed; build with MSD, not the historical engine renderer.');
-const version = metadata.version;
+const version = metadata.engines.render;
 const siblingEngineDist = resolve(root, '../tools/msn-render-engine/dist');
 const versioned = join(siblingEngineDist, 'versions', 'v' + version);
 const currentManifest = join(siblingEngineDist, 'manifest.json');
@@ -51,8 +51,8 @@ for (const name of references) {
 
 const rendered = new Map();
 for (const [name, source] of figures) {
-  if (!source.startsWith('msn "' + version + '"')) {
-    throw new Error('Figure ' + name + ' must declare MSN ' + version);
+  if (!source.startsWith('msn "' + metadata.languageVersion + '"')) {
+    throw new Error('Figure ' + name + ' must declare MSN ' + metadata.languageVersion);
   }
   const result = globalThis.msnRender(name + '.msn', source, 'inherited');
   if (result.diagnostic || typeof result.svg !== 'string') {
@@ -61,7 +61,7 @@ for (const [name, source] of figures) {
   rendered.set(name, result.svg);
 }
 if (specification.includes(`assets/${symbols}.svg`)) {
-  rendered.set(symbols, symbolLibrary(specification, version, globalThis.msnRender));
+  rendered.set(symbols, symbolLibrary(specification, metadata.languageVersion, globalThis.msnRender));
 }
 // Do not write partial figure sets if any source fails.
 mkdirSync(assetsDir, { recursive: true });

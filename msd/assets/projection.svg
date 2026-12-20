@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="lesson" viewBox="0 0 660 237" role="img">
+<title>Explanatory example of two ways to project a four by four local grid</title>
+<desc>The same eight by four allocation contains a four by four grid. Isotropic scaling gives unit square cells. Anisotropic scaling gives cells two units wide and one unit high.</desc>
+<rect width="660" height="237" rx="12" fill="var(--surface)"/>
+<g class="tag" text-anchor="middle"><text x="170" y="30">ISO / 4 × 4</text><text x="490" y="30">ANISO / 4 × 4</text></g>
+<path class="guide" d="M34 51h272v136H34Z"/>
+<path class="zone" d="M102 51h136v136H102Z M354 51h272v136H354Z"/>
+<path class="grid" d="M102 85H238M102 119H238M102 153H238M136 51V187M170 51V187M204 51V187M354 85H626M354 119H626M354 153H626M422 51V187M490 51V187M558 51V187"/>
+<path class="pin" d="M102 51h34v34h-34ZM354 51h68v34h-68Z"/>
+<g text-anchor="middle"><text x="170" y="218">Cell 1 × 1</text><text x="490" y="218">Cell 2 × 1</text></g>
+</svg>

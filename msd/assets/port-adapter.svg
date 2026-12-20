@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="lesson port-example" viewBox="0 0 660 145" role="img">
+<title>Explanatory port and adapter example</title>
+<desc>A repository interface represents the reader port. A concrete SQL adapter implements that contract. The orderStore exit pin is where the call leaves the ship.</desc>
+<rect width="660" height="145" rx="12" fill="var(--surface)"/>
+<g class="tag" text-anchor="middle">
+  <text x="101" y="27">CONTRACT</text>
+  <text x="316" y="27">IMPLEMENTATION</text>
+  <text x="530" y="27">BOUNDARY</text>
+</g>
+<path class="grid" d="M530 39V109" />
+<path class="wire" d="M132 74H285M347 74H630M264 67l10 7-10 7M507 67l10 7-10 7M620 67l10 7-10 7"/>
+<circle cx="101" cy="74" r="31" class="part"/>
+<rect x="285" y="43" width="62" height="62" class="part"/>
+<g class="pin">
+  <circle cx="132" cy="74" r="6"/><circle cx="285" cy="74" r="6"/><circle cx="347" cy="74" r="6"/>
+  <circle cx="530" cy="74" r="13"/>
+</g>
+<g text-anchor="middle">
+  <text x="101" y="84" class="stat">R</text><text x="316" y="84" class="stat">A</text>
+  <text x="101" y="131">Reader port</text><text x="316" y="131">SQL adapter</text><text x="530" y="131">orderStore</text>
+</g>
+</svg>

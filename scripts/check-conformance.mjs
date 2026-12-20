@@ -7,15 +7,15 @@ import {join, resolve} from 'node:path';
 const root = resolve(import.meta.dirname, '..');
 const read = path => readFileSync(path, 'utf8');
 const meta = JSON.parse(read(join(root, 'version.json')));
-assert.equal(meta.version, '2.1.0');
+assert.equal(meta.languageVersion, '2.1.0');
 assert.equal(meta.status, 'released');
 const engine = name => resolve(root, '../tools', 'msn-' + name + '-engine');
-const dir = name => resolve(root, '../tools', 'msn-' + name + '-examples', 'v' + meta.version);
+const dir = name => resolve(root, '../tools', 'msn-' + name + '-examples', 'v' + meta.engines[name]);
 const [render, live] = ['render','live'].map(name => JSON.parse(read(join(dir(name), 'manifest.json'))));
 assert.equal(live.subset, false);
-for (const catalog of [render, live]) {
-  assert.equal(catalog.msnVersion, meta.version);
-  assert.equal(catalog.engineVersion, meta.version);
+for (const [name, catalog] of Object.entries({render, live})) {
+  assert.equal(catalog.msnVersion, meta.languageVersion);
+  assert.equal(catalog.engineVersion, meta.engines[name]);
   assert.equal(new Set(catalog.examples.map(e => e.id)).size, 10);
 }
 assert.deepEqual(render.examples, live.examples);
@@ -28,7 +28,7 @@ const temp = mkdtempSync(join(tmpdir(), 'msn-conformance-'));
 try {
   const binary = join(temp, 'render');
   run('go', ['build', '-o', binary, './cmd/msn'], {cwd: engine('render')});
-  assert.equal(run(binary, ['version'], {encoding:'utf8'}).trim(), meta.version);
+  assert.equal(run(binary, ['version'], {encoding:'utf8'}).trim(), meta.engines.render);
   const sources = [...read(join(root,'msd','intro.md')).matchAll(/^~~~msn\n([\s\S]+?)^~~~/gm)];
   assert.ok(sources.length >= 6);
   for (const [i, [, source]] of sources.entries()) {

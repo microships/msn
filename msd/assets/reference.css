@@ -30,6 +30,11 @@
 .lesson .grid,.lesson .guide {fill:none;stroke:var(--muted);stroke-width:1.35;stroke-opacity:.5}
 .lesson .guide {stroke-dasharray:4 4}
 .lesson .wire {fill:none;stroke:var(--accent);stroke-width:2.4;stroke-linejoin:round}
+.lesson .return {stroke:var(--sea);stroke-width:2;stroke-linejoin:round;fill:none}
+@media screen {
+ .msd-chapter:has(#face-inner:checked) .faces .outside,
+ .msd-chapter:has(#face-outer:checked) .faces .inside {opacity:.18}
+}
 .lesson .part {fill:var(--background);stroke:var(--accent);stroke-width:2}
 .lesson .pin, .lesson .signal {fill:var(--sea);stroke:var(--surface);stroke-width:1.5}
 .lesson .signal {fill:var(--text)}
@@ -67,13 +72,17 @@
 }
 @media print{
  .msd-chapter {font-size:11px;line-height:1.42}
- .msd-ui,.msd-chapter .contents {display:none}
+ .msd-ui,.msd-chapter .contents,.msd-chapter .scope-choice {display:none}
  .msd-chapter h1 {margin-top:0}
  .msd-chapter .lesson {max-height:195px}
  .msd-chapter h3 {margin:1.15em 0 .35em}
  .msd-chapter :is(p,ul,ol,table,details,.katex-display) {margin:.65em 0}
  .msd-chapter :is(h3,.katex-display) {break-after:avoid}
  .msd-chapter :is(
+   [id$="-one-pin-two-faces"],
+   [id$="-file-structure"],
+   [id$="-92-composites"],
+   [id$="-93-packets-walks-and-flows"],
    .print-page,
    [id$="-flow-control-f"],
    [id$="-one-allocation-one-public-target"],
@@ -88,6 +97,9 @@
  .msd-chapter h2:first-of-type {break-before:auto}
  .msd-chapter pre,.katex-display {break-inside:avoid}
  .msd-chapter pre {font-size:10px;padding:.6em}
+ .msd-chapter .trace-legend {max-height:65px}
+ .msd-chapter .port-example {max-height:105px}
+ .msd-chapter .route-source pre {line-height:1.25;font-size:9px}
  .msd-chapter .checkout-source pre {font-size:9px;line-height:1.29}
  .msd-chapter :is(th,td) {padding:.25em .55em}
  .msd-chapter .role {width:2.1em;height:2.1em}

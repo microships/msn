@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="lesson trace-legend" viewBox="0 0 660 116" role="img">
+<title>Explanatory trace legend</title>
+<desc>Solid strokes for synchronous calls. Dashed strokes for asynchronous calls. Arrowheads identify the initiating direction.</desc>
+<rect width="660" height="116" rx="12" fill="var(--surface)"/>
+<g class="tag"><text x="24" y="41">SYNCHRONOUS</text><text x="24" y="86">ASYNCHRONOUS</text></g>
+<g class="wire">
+ <path d="M198 36H345M457 36H604"/>
+ <path stroke-dasharray="8 6" d="M198 81H345M457 81H604"/>
+ <path d="M327 29l10 7-10 7M327 74l10 7-10 7"/>
+</g>
+<g class="pin">
+ <circle cx="198" cy="36" r="6"/><circle cx="345" cy="36" r="6"/><circle cx="457" cy="36" r="6"/><circle cx="604" cy="36" r="6"/>
+ <circle cx="198" cy="81" r="6"/><circle cx="345" cy="81" r="6"/><circle cx="457" cy="81" r="6"/><circle cx="604" cy="81" r="6"/>
+</g>
+<g class="mono">
+ <text x="359" y="41">-&gt;</text><text x="359" y="86">..&gt;</text><text x="618" y="41">--</text><text x="618" y="86">..</text>
+</g>
+</svg>

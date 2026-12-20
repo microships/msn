@@ -1,7 +1,12 @@
 {
-  "version": "2.1.0",
-  "label": "MSN 2.1.0 · Pins, wrappers and traffic",
+  "version": "2.1.1",
+  "label": "MSN 2.1.1 \u00b7 Schematic reference and notation API",
   "status": "released",
   "msp": "0.1.1",
-  "mspStatus": "Historical baseline. This notation leaves the protocol unchanged."
+  "mspStatus": "Historical baseline. This notation leaves the protocol unchanged.",
+  "languageVersion": "2.1.0",
+  "engines": {
+    "render": "2.1.0",
+    "live": "2.2.0"
+  }
 }
